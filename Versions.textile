@@ -1,0 +1,9 @@
+**1.0.0**
+It is the first release of the project. The main contracts of the library ( _OAuthProvider_ interface, _UserProfile_ class, _OAuthCredential_ class, _UserSession_ interface) are expected to be stable up to release 2.x.
+It has six specific providers (Facebook, GitHub, Google, LinkedIn, Twitter and Yahoo). Only the _FacebookProvider_ is completely finished with almost all attributes in user profile and attributes conversion.
+
+**1.0.x**
+It is a bugfix version not created yet.
+
+**1.1.0**
+It is the future version, still under developpement : more providers are expected with more complete profiles...
