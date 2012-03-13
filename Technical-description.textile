@@ -5,21 +5,24 @@ The ScribeUP library has several concepts :
 
 **Provider**
 The main interface of the ScribeUP library is the _OAuthProvider_ interface (org.scribe.up.provider). It represents an OAuth provider client whose role is to authenticate through OAuth protocol and get a user profile (after authentication).
-The init() method is made to init the provider. Each OAuth provider has a type (Facebook, Twitter...) and the getType() method returns this type.
-The getAuthorizationUrl(_UserSession_ session) method is a pure OAuth method to get the authorization url for the provider, the _UserSession_ is used to store request token in OAuth protocol version 1.0.
-The getCredential(Map<String,String[]> parameters) method creates an _OAuthCredential_ from a map of parameters which are the parameters in the HTTP request. The map is used instead of the HTTP request to avoid the dependency on J2E stack.
-The getAccessToken( _UserSession_ session, _OAuthCredential_ credential) is a pure OAuth method to get the access token from the provider, the _UserSession_ is used to retrieve the request token in OAuth protocol version 1.0, the _OAuthCredential_ represents the OAuth credentials given by the provider.
-The getUserProfile(Token accessToken) is the core of the library : its role is to retrieve the profile of the authenticated user by asking the provider with an access token.
+* The init() method is made to init the provider.
+* Each OAuth provider has a type (Facebook, Twitter...) and the getType() method returns this type.
+* The getAuthorizationUrl(_UserSession_ session) method is a pure OAuth method to get the authorization url for the provider, the _UserSession_ is used to store request token in OAuth protocol version 1.0.
+* The getCredential(_UserSession_ session, Map<String,String[]> parameters) method creates an _OAuthCredential_ from a map of parameters which are the parameters in the HTTP request, the _UserSession_ is used to retrieve the request token in OAuth protocol version 1.0. The map is used instead of the HTTP request to avoid the dependency on J2E stack.
+* The getAccessToken(_OAuthCredential_ credential) is a pure OAuth method to get the access token from the provider, the _OAuthCredential_ represents the OAuth credentials given by the provider.
+* The getUserProfile(Token accessToken) is the core of the library : its role is to retrieve the profile of the authenticated user by asking the provider with an access token.
 
 The _BaseOAuthProvider_ is an abstract class implementing common code for all the providers. _BaseOAuth10Provider_ and _BaseOAuth20Provider_ are also abstract classes which implement common logic to provider using a certain version of OAuth protocol : 1.0 or 2.0.
 
 The _*Provider_ classes in org.scribe.up.provider.impl package are the implementations dedicated to specific providers : Facebook, Twitter... Each provider defines a profile url where to retrieve the profile of the authenticated user with an access token, the attributes and the method to retrieve them with the right converters to get the "best" Java object for manipulation (it's easier to manipulate a Locale than a String, a Date than a Long, a Gender enumeration than a String...)
 
 **Credential**
-The _OAuthCredential_ class (org.scribe.up.credential) represents an abstraction of the OAuth credentials which are a code or a token and a verifier depending of the version of the protocol. The type of the provider is also associated to the _OAuthCredential_ to avoid confusion if many providers are used "at the same time".
+The _OAuthCredential_ class (org.scribe.up.credential) represents an abstraction of the OAuth credentials which are a request token, a token and a verifier depending of the version of the protocol. The type of the provider is also associated to the _OAuthCredential_ to avoid confusion if many providers are used "at the same time".
 
 **User profile & Converters**
 The _UserProfile_ class (org.scribe.up.profile) gathers the information of the user stored at the provider : it has an identifier and a map of attributes. The identifier is forced to be a String. The attributes are converted most of the time from String to the most significant type (Date for example) to be easily manipulated. Converters (_*Converter_ classes) make the different conversions of the attributes. Some specific objects dedicated to a provider (_FacebookEducation_ for example) are used to map complex profile hierarchy available at the provider. Since version 1.1.0, specific profiles ( _FacebookProfile_, _TwitterProfile_...) are available with appropriate getters on attributes.
 
 **UserSession**
 The _UserSession_ (org.scribe.up.session) represents the session of the user where to store or retrieve information. The _UserSession_ interface is an abstraction of the HttpSession to make _OAuthProvider_ interface independent from HttpSession (J2E stack). The _HttpUserSession_ is the default implementation using HttpSession.
+
+Why not start with a "sample":https://github.com/leleuj/scribe-up/wiki/Sample ?
