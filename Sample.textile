@@ -20,8 +20,8 @@ In a Spring style :
 response.sendRedirect(redirectUrl);</code></pre>Generally, we use the HTTP session to store OAuth information.
 
 * After the user has authenticated at Facebook, he's redirected to the callback url of the application ( _http://myserver/myapp/callbackUrl_ ). On this particular url, you need to get the OAuth credential, then get the access token and finally the profile of the user.
-<pre><code>OAuthCredential credential = provider.getCredential(request.getParameterMap());
-Token accessToken = provider.getAccessToken(new HttpUserSession(session), credential);
+<pre><code>OAuthCredential credential = provider.getCredential(new HttpUserSession(session), request.getParameterMap());
+Token accessToken = provider.getAccessToken(credential);
 UserProfile profile = provider.getUserProfile(accessToken);</code></pre>
 
 * Finally, with the profile, you can use the information retrieved from the provider :
