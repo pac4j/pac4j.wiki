@@ -23,7 +23,7 @@ The _OAuthCredential_ class (org.scribe.up.credential) represents an abstraction
 The _UserProfile_ class (org.scribe.up.profile) gathers the information of the user stored at the provider : it has an identifier and a map of attributes. The identifier is forced to be a String.
 The attributes are converted most of the time from String to the most significant type (Date for example) to be easily manipulated. Converters (_*Converter_ classes) make the different conversions of the attributes.
 Some specific objects dedicated to a provider (_FacebookEducation_ for example) are used to map complex profile hierarchy available at the provider.
-**Since version 1.1.0, specific profiles ( _FacebookProfile_, _TwitterProfile_...) are available with appropriate getters on attributes and should be used instead of the generic UserProfile**. In these specific profiles, the attributes and their converters are defined with specific attributes definition (subclasses of _AttributesDefinition_ ), all gathered in _ProfileDefinitions_.
+**Since version 1.1.0, specific profiles ( _FacebookProfile_, _TwitterProfile_...) are available with appropriate getters on attributes and should be used instead of the generic UserProfile**. In these specific profiles, the attributes and their converters are defined with specific attributes definition (subclasses of _AttributesDefinition_ ), all gathered in _AttributesDefinitions_.
 
 **UserSession**
 The _UserSession_ (org.scribe.up.session) represents the session of the user where to store or retrieve information. The _UserSession_ interface is an abstraction of the HttpSession to make _OAuthProvider_ interface independent from HttpSession (J2E stack). The _HttpUserSession_ is the default implementation using HttpSession.
