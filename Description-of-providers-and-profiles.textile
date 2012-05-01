@@ -3,7 +3,61 @@
 _Provider_ : **FacebookProvider**
 _Parameters_ : key, secret, callbackUrl, scope
 _Profile_ : **FacebookProfile**
-_Attributes_ : name (String), first_name (String), middle_name (String), last_name (String), gender (Gender), locale (Locale), languages (JsonList<FacebookObject>), link (String), username (String), third_party_id (String), timezone (Integer), updated_time (FormattedDate), verified (Boolean), bio (String), birthday (FormattedDate), education  (JsonList<FacebookEducation>), email (String), hometown (FacebookObject), interested_in (JsonList<String>), location (FacebookObject), political (String), favorite_athletes (JsonList<FacebookObject>), favorite_teams (JsonList<FacebookObject>), quotes (String), relationship_status (FacebookRelationshipStatus), religion (String), significant_other (FacebookObject), website (String) and work (JsonList<FacebookWork>)
+_Attributes (type)_ : name (String), first_name (String), middle_name (String), last_name (String), gender (Gender), locale (Locale), languages (JsonList<FacebookObject>), link (String), username (String), third_party_id (String), timezone (Integer), updated_time (FormattedDate), verified (Boolean), bio (String), birthday (FormattedDate), education  (JsonList<FacebookEducation>), email (String), hometown (FacebookObject), interested_in (JsonList<String>), location (FacebookObject), political (String), favorite_athletes (JsonList<FacebookObject>), favorite_teams (JsonList<FacebookObject>), quotes (String), relationship_status (FacebookRelationshipStatus), religion (String), significant_other (FacebookObject), website (String) and work (JsonList<FacebookWork>)
 _More information_ : http://developers.facebook.com/docs/reference/api/user/
 
 ***
+**GITHUB**
+
+
+_Provider_ : **GitHubProvider**
+_Parameters_ : key, secret, callbackUrl
+_Profile_ : **GitHubProfile**
+_Attributes (type)_ : company (String), name (String), following_count (Integer), blog (String), public_repo_count (Integer), public_gist_count (Integer), disk_usage (Integer), collaborators (Integer), plan (GitHubPlan), owned_private_repo_count (Integer), total_private_repo_count (Integer), private_gist_count (Integer), login (String), followers_count (Integer), created_at (FormattedDate), email (String), location (String), type (String), permission (String) and gravatar_id (String)
+_More information_ : http://develop.github.com/p/general.html
+
+***
+**GOOGLE**
+
+
+_Provider_ : **GoogleProvider**
+_Parameters_ : key, secret, callbackUrl
+_Profile_ : **GoogleProfile**
+_Attributes (type)_ : profileUrl (String), isViewer (Boolean), thumbnailUrl (String), formatted (String), familyName (String), givenName (String), displayName (String), urls (JsonList<GoogleObject>) and photos (JsonList<GoogleObject>)
+_More information_ : http://code.google.com/intl/fr-FR/apis/contacts/docs/poco/1.0/developers_guide.html
+
+***
+**LINKEDIN**
+
+_Provider_ : **LinkedInProvider**
+_Parameters_ : key, secret, callbackUrl
+_Profile_ : **LinkedInProfile**
+_Attributes (type)_ : first-name (String), last-name (String), headline (String) and url (String)
+_More information_ : https://developer.linkedin.com/documents/profile-api
+
+***
+**WINDOWS LIVE**
+
+_Provider_ : **LiveProvider**
+_Parameters_ : key, secret, callbackUrl
+_Profile_ : **LiveProfile**
+_Attributes (type)_ : name (String), first_name (String), last_name (String), link (String), gender (Gender), locale (Locale) and updated_time (FormattedDate)
+_More information_ : http://msdn.microsoft.com/en-us/library/live/hh243641.aspx
+
+***
+**TWITTER**
+
+_Provider_ : **TwitterProvider**
+_Parameters_ : key, secret, callbackUrl
+_Profile_ : **TwitterProfile**
+_Attributes (type)_ : contributors_enabled (Boolean), created_at (FormattedDate), default_profile (Boolean), default_profile_image (Boolean), description (String), favourites_count (Integer), follow_request_sent (Boolean), followers_count (Integer), following (Boolean), friends_count (Integer), geo_enabled (Boolean), is_translator (Boolean), lang (Locale), listed_count (Integer), location (String), name (String), notifications (Boolean), profile_background_color (Color), profile_background_image_url (String), profile_background_image_url_https (String), profile_background_tile (Boolean), profile_image_url (String), profile_image_url_https (String), profile_link_color (Color), profile_sidebar_border_color (Color), profile_sidebar_fill_color (Color), profile_text_color (Color), profile_use_background_image (Boolean), protected (Boolean), screen_name (String), show_all_inline_media (Boolean), statuses_count (Integer), time_zone (String), url (String), utc_offset (Integer) and verified (Boolean)
+_More information_ : https://dev.twitter.com/docs/api/1/get/account/verify_credentials
+
+***
+**YAHOO**
+
+_Provider_ : **YahooProvider**
+_Parameters_ : key, secret, callbackUrl
+_Profile_ : **YahooProfile**
+_Attributes (type)_ : aboutMe (String), addresses (JsonList<YahooAddress>), birthYear (Integer), birthdate (FormattedDate), created (FormattedDate), displayAge (Integer), disclosures (JsonList<YahooDisclosure>), emails (JsonList<YahooEmail>), familyName (String), gender (Gender), givenName (String), image (YahooImage), interests (JsonList<YahooInterest>), isConnected (Boolean), lang (Locale), location (String), memberSince (FormattedDate), nickname (String), profileUrl (String), timeZone (String), updated (FormattedDate) and uri (String) 
+_More information_ : http://developer.yahoo.com/social/rest_api_guide/extended-profile-resource.html
