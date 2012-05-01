@@ -1,0 +1,9 @@
+**FACEBOOK**
+
+_Provider_ : **FacebookProvider**
+_Parameters_ : key, secret, callbackUrl, scope
+_Profile_ : **FacebookProfile**
+_Attributes_ : name (String), first_name (String), middle_name (String), last_name (String), gender (Gender), locale (Locale), languages (JsonList<FacebookObject>), link (String), username (String), third_party_id (String), timezone (Integer), updated_time (FormattedDate), verified (Boolean), bio (String), birthday (FormattedDate), education  (JsonList<FacebookEducation>), email (String), hometown (FacebookObject), interested_in (JsonList<String>), location (FacebookObject), political (String), favorite_athletes (JsonList<FacebookObject>), favorite_teams (JsonList<FacebookObject>), quotes (String), relationship_status (FacebookRelationshipStatus), religion (String), significant_other (FacebookObject), website (String) and work (JsonList<FacebookWork>)
+_More information_ : http://developers.facebook.com/docs/reference/api/user/
+
+***
