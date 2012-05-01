@@ -5,3 +5,5 @@
 * [Versions](https://github.com/leleuj/scribe-up/wiki/Versions)
 
 * [A sample to use directly the library](https://github.com/leleuj/scribe-up/wiki/Sample)
+
+* [Description of providers and profiles](https://github.com/leleuj/scribe-up/wiki/Description-of-providers-and-profiles)
