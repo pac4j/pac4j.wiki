@@ -3,7 +3,7 @@
 _Provider_ : **FacebookProvider**
 _Parameters_ : key, secret, callbackUrl, scope, friendsReturned, moviesReturned, musicReturned, booksReturned, likesReturned
 _Profile_ : **FacebookProfile**
-_Attributes (type)_ : name (String), first_name (String), middle_name (String), last_name (String), gender (Gender), locale (Locale), languages (JsonList<FacebookObject>), link (String), username (String), third_party_id (String), timezone (Integer), updated_time (FormattedDate), verified (Boolean), bio (String), birthday (FormattedDate), education  (JsonList<FacebookEducation>), email (String), hometown (FacebookObject), interested_in (JsonList<String>), location (FacebookObject), political (String), favorite_athletes (JsonList<FacebookObject>), favorite_teams (JsonList<FacebookObject>), quotes (String), relationship_status (FacebookRelationshipStatus), religion (String), significant_other (FacebookObject), website (String) and work (JsonList<FacebookWork>)
+_Attributes (type)_ : name (String), first_name (String), middle_name (String), last_name (String), gender (Gender), locale (Locale), languages (JsonList&lt;FacebookObject&gt;), link (String), username (String), third_party_id (String), timezone (Integer), updated_time (FormattedDate), verified (Boolean), bio (String), birthday (FormattedDate), education  (JsonList&lt;FacebookEducation&gt;), email (String), hometown (FacebookObject), interested_in (JsonList&lt;String&gt;), location (FacebookObject), political (String), favorite_athletes (JsonList&lt;FacebookObject&gt;), favorite_teams (JsonList&lt;FacebookObject&gt;), quotes (String), relationship_status (FacebookRelationshipStatus), religion (String), significant_other (FacebookObject), website (String), work (JsonList&lt;FacebookWork&gt;), friends (JsonList&lt;FacebookObject&gt;), movies (JsonList&lt;FacebookInfo&gt;), music (JsonList&lt;FacebookInfo&gt;), books (JsonList&lt;FacebookInfo&gt;) and likes (JsonList&lt;FacebookInfo&gt;).
 _More information_ : http://developers.facebook.com/docs/reference/api/user/
 
 ***
@@ -23,7 +23,7 @@ _More information_ : http://develop.github.com/p/general.html
 _Provider_ : **GoogleProvider**
 _Parameters_ : key, secret, callbackUrl
 _Profile_ : **GoogleProfile**
-_Attributes (type)_ : profileUrl (String), isViewer (Boolean), thumbnailUrl (String), formatted (String), familyName (String), givenName (String), displayName (String), urls (JsonList<GoogleObject>) and photos (JsonList<GoogleObject>)
+_Attributes (type)_ : profileUrl (String), isViewer (Boolean), thumbnailUrl (String), formatted (String), familyName (String), givenName (String), displayName (String), urls (JsonList&lt;GoogleObject&gt;) and photos (JsonList&lt;GoogleObject&gt;)
 _More information_ : http://code.google.com/intl/fr-FR/apis/contacts/docs/poco/1.0/developers_guide.html
 
 ***
@@ -59,5 +59,5 @@ _More information_ : https://dev.twitter.com/docs/api/1/get/account/verify_crede
 _Provider_ : **YahooProvider**
 _Parameters_ : key, secret, callbackUrl
 _Profile_ : **YahooProfile**
-_Attributes (type)_ : aboutMe (String), addresses (JsonList<YahooAddress>), birthYear (Integer), birthdate (FormattedDate), created (FormattedDate), displayAge (Integer), disclosures (JsonList<YahooDisclosure>), emails (JsonList<YahooEmail>), familyName (String), gender (Gender), givenName (String), image (YahooImage), interests (JsonList<YahooInterest>), isConnected (Boolean), lang (Locale), location (String), memberSince (FormattedDate), nickname (String), profileUrl (String), timeZone (String), updated (FormattedDate) and uri (String) 
+_Attributes (type)_ : aboutMe (String), addresses (JsonList&lt;YahooAddress&gt;), birthYear (Integer), birthdate (FormattedDate), created (FormattedDate), displayAge (Integer), disclosures (JsonList&lt;YahooDisclosure&gt;), emails (JsonList&lt;YahooEmail&gt;), familyName (String), gender (Gender), givenName (String), image (YahooImage), interests (JsonList&lt;YahooInterest&gt;), isConnected (Boolean), lang (Locale), location (String), memberSince (FormattedDate), nickname (String), profileUrl (String), timeZone (String), updated (FormattedDate) and uri (String) 
 _More information_ : http://developer.yahoo.com/social/rest_api_guide/extended-profile-resource.html
