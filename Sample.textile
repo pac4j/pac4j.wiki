@@ -25,6 +25,6 @@ Token accessToken = provider.getAccessToken(credential);
 UserProfile profile = provider.getUserProfile(accessToken);</code></pre>
 
 * Finally, with the profile, you can use the information retrieved from the provider :
-<pre><code>System.out.println("Hello " + profile.getAttributes().get("first_name"));</code></pre>Since version 1.1.0 of the library, a specific profile exists for each provider to ease the use of the attributes :
+<pre><code>System.out.println("Hello " + profile.getAttributes().get("first_name"));</code></pre>**Since version 1.1.0 of the library, a specific profile exists for each provider to ease the use of the attributes :**
 <pre><code>FacebookProfile profile = (FacebookProfile) provider.getUserProfile(accessToken);
 System.out.println("Hello " + profile.getFirstName());</code></pre>
