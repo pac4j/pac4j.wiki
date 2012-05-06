@@ -8,3 +8,7 @@ To add a new OAuth provider to ScribeUP, you have to follow the steps :
 - create an attributes definition with the right converters
 - create a profile based on the previous attributes definition and with the appropriate getters
 - create a provider to return this profile.
+
+## Check if there is an Api in Scribe to work with your provider
+
+In the org.scribe.builder.api, there are all the available OAuth apis supported by Scribe. If you find your provider, you have nothing to do for this step. If you don't find it, you will have to create a specific api...
