@@ -12,7 +12,7 @@ To add a new OAuth provider to ScribeUP, you have to follow the steps :
 **Check if there is an api in Scribe to work with your provider**
 
 In the _org.scribe.builder.api_ package, there are all the available OAuth apis supported by Scribe. If you find your provider, you have nothing to do for this step.
-If you don't find it, you will have to create a specific api which inherits from _org.scribe.builder.api.DefaultApi10_ (OAuth API version 1.0) or _org.scribe.builder.api.DefaultApi20_ (OAuth API version 2.0) : it's not very complicated but the easy way to do that is to copy/paste an already existing api (in the same OAuth version) and adapt it according to the specific urls of the targeted provider. You may encounter some troubles with OAuth version 2.0 provider as the Scribe library needs and will be refactored for this version.
+If you don't find it, you will have to create a specific api which inherits from _org.scribe.builder.api.DefaultApi10_ (OAuth API version 1.0) or _org.scribe.builder.api.DefaultApi20_ (OAuth API version 2.0) : it's not very complicated but the easy way to do that is to copy/paste an already existing api (in the same OAuth version) and adapt it according to the specific urls (request token, authorization and access token urls) of the targeted provider. You may encounter some troubles with OAuth version 2.0 provider as the Scribe library needs and will be refactored for this version.
 The specific OAuth api of ScribeUP (not exiting in Scribe) is for GitHub and located in the _org.scribe.up.builder.api.GitHubApi_ class.
 
 
