@@ -4,7 +4,7 @@ The version **1.0.0** is the first release of the project.
 
 |Version|Status|Major changes|Basic profile (1)|Complete profile (2)|Specific complete profile (3)|Based on Scribe version|Based on Jackson version|
 |1.0.0|Released|x|Google, GitHub, LinkedIn, Twitter, Yahoo|Facebook||1.3.0|1.9.4|
-|1.1.0|Under development|The _OAuthProvider_ interface has changed|||Facebook, GitHub, Google, LinkedIn, Twitter, Yahoo, **Windows Live**|1.3.0|1.9.4|
+|1.1.0|Under development|The _OAuthProvider_ interface has changed|||Facebook, GitHub, Google, LinkedIn, Twitter, Yahoo, **Windows Live**|1.3.1|1.9.4|
 
 (1) : Basic profile means that only some attributes are retrieved from the OAuth provider and no conversion is performed on them.
 (2) : Complete profile means that (almost) all attributes are retrieved from the OAuth provider and converted if necessary (Date instead of String, enumeration instead of String...)
