@@ -1,3 +1,9 @@
+Before presenting technically the ScribeUP library, let's say some words about the development philosophy :
+* **I make an aggressive use of the final keyword**. I don't use it for parameters or variables as it makes the code too verbose (even if generally I consider everything final). I only use it for classes to clearly tell developers using ScribeUP about the design intention : this class is final, it's not made to be inherited, it's not the idea, you should maybe recreate a new class or design the new class by association. I prefer to restrict usage thant allow too much, I'm still though open to discussion to change things...
+* **I always privilege the use of the simplest type for an object**, that's why you can see that *Profile objects only return "simple" types. They return boolean or int even if the property can be missing and that the best type for this behaviour would be an Object (Boolean or Integer). It's a choice, the idea is that generally you just want to get the property, tha'ts it, you don't want to check if it really exists (if != null), you don't care if you get a default value for it, in this case, the "int getCount()" method for the "count" property is the appropriate method which avoids you to check for nullity. Nonetheless, if you really want to check that the property exists, you can use the "boolean isCountDefined()" property which tells you if the property is defined. In the same idea, methods in Profile objects return List instead of JsonList, Date instead of FormattedDate...
+
+***
+
 The ScribeUP library has several concepts :
 * a provider is a web site supporting OAuth protocol where users have accounts and which can be used to delegate authentication and retrieve profile
 * an OAuth credential is the short-lived information given by the provider after authentication to get an access token (long-lived information)
