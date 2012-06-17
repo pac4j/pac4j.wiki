@@ -6,9 +6,9 @@ provider.setKey(MY_KEY);
 provider.setSecret(MY_SECRET);
 provider.setCallbackUrl("http://myserver/myapp/callbackUrl");
 provider.setScope("email");
-provider.init();</code></pre>Some providers support scope and others don't (look at the Javadoc). For Facebook, scope can be used to define what information you really want to retrieve from the provider. Don't forget to init the provider !
+provider.init(); // this call is no more necessary and implicit in version 1.1.0</code></pre>Some providers support scope and others don't (look at the Javadoc). For Facebook, scope can be used to define what information you really want to retrieve from the provider.
 In a Spring style :
-<pre><code><bean id="provider" class="org.scribe.up.provider.impl.FacebookProvider" init-method="init">
+<pre><code><bean id="provider" class="org.scribe.up.provider.impl.FacebookProvider">
   <property name="key" value="MY_KEY" />
   <property name="secret" value="MY_SECRET" />
   <property name="callbackUrl" value="http://myserver/myapp/callbackUrl" />
