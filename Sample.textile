@@ -19,10 +19,13 @@ In a Spring style :
 <pre><code>String redirectUrl = provider.getAuthorizationUrl(new HttpUserSession(session));
 response.sendRedirect(redirectUrl);</code></pre>Generally, we use the HTTP session to store OAuth information.
 
-* After the user has authenticated at Facebook, he's redirected to the callback url of the application ( _http://myserver/myapp/callbackUrl_ ). On this particular url, you need to get the OAuth credential, then get the access token and finally the profile of the user.
-<pre><code>OAuthCredential credential = provider.getCredential(new HttpUserSession(session), request.getParameterMap());
+* After the user has authenticated at Facebook, he's redirected to the callback url of the application ( _http://myserver/myapp/callbackUrl_ ). On this particular url, you need to get the OAuth credential (then get the access token in version 1.0.0) and finally the profile of the user.
+For ScribeUP version 1.0.0 :
+<pre><code>OAuthCredential credential = provider.getCredential(new HttpUserSession(request), request.getParameterMap());
 Token accessToken = provider.getAccessToken(credential);
-UserProfile profile = provider.getUserProfile(accessToken);</code></pre>
+UserProfile profile = provider.getUserProfile(accessToken);</code></pre>**For ScribeUP version 1.1.0 :**
+<pre><code>OAuthCredential credential = provider.getCredential(new HttpUserSession(request), request.getParameterMap());
+UserProfile profile = provider.getUserProfile(credential);</code></pre>
 
 * Finally, with the profile, you can use the information retrieved from the provider :
 <pre><code>System.out.println("Hello " + profile.getAttributes().get("first_name"));</code></pre>**Since version 1.1.0 of the library, a specific profile exists for each provider to ease the use of the attributes :**
