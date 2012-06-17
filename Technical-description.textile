@@ -11,7 +11,6 @@ The ScribeUP library has several concepts :
 
 **Provider**
 The main interface of the ScribeUP library is the _OAuthProvider_ interface (org.scribe.up.provider). It represents an OAuth provider client whose role is to authenticate through OAuth protocol and get a user profile (after authentication).
-* The init() method is made to init the provider.
 * Each OAuth provider has a type (Facebook, Twitter...) and the getType() method returns this type.
 * The getAuthorizationUrl(_UserSession_ session) method is a pure OAuth method to get the authorization url for the provider, the _UserSession_ is used to store request token in OAuth protocol version 1.0.
 * The getCredential(_UserSession_ session, Map<String,String[]> parameters) method creates an _OAuthCredential_ from a map of parameters which are the parameters in the HTTP request, the _UserSession_ is used to retrieve the request token in OAuth protocol version 1.0. The map is used instead of the HTTP request to avoid the dependency on J2E stack.
