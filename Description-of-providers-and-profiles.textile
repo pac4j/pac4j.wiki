@@ -1,3 +1,12 @@
+**DROPBOX**
+
+_Provider_ : **DropBox**
+_Parameters_ : key, secret, callbackUrl
+_Profile_ : **DropBoxProfile**
+_Attributes (type)_ : referral_link (String), display_name (String), country (Locale), shared (Integer), quota (Integer) and normal (Integer)
+_More information_ : https://www.dropbox.com/developers/reference/api#account-info
+
+***
 **FACEBOOK**
 
 _Provider_ : **FacebookProvider**
