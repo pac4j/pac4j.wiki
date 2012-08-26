@@ -25,14 +25,22 @@ _Attributes (type)_ : type (String), blog (String), url (String), public_gists (
 _More information_ : http://developer.github.com/v3/users/
 
 ***
-**GOOGLE**
-
+**GOOGLE (OAuth 1.0) : deprecated**
 
 _Provider_ : **GoogleProvider**
 _Parameters_ : key, secret, callbackUrl
 _Profile_ : **GoogleProfile**
 _Attributes (type)_ : profileUrl (String), isViewer (Boolean), thumbnailUrl (String), formatted (String), familyName (String), givenName (String), displayName (String), urls (JsonList&lt;GoogleObject&gt;) and photos (JsonList&lt;GoogleObject&gt;)
 _More information_ : http://code.google.com/intl/fr-FR/apis/contacts/docs/poco/1.0/developers_guide.html
+
+***
+**GOOGLE (OAuth 2.0)**
+
+_Provider_ : **Google2Provider**
+_Parameters_ : key, secret, callbackUrl, scope
+_Profile_ : **Google2Profile**
+_Attributes (type)_ : email (String), verified_email (Boolean), name (String), given_name (String), family_name (String), link (String), picture (String), gender (Gender) and locale (Locale)
+_More information_ : https://developers.google.com/accounts/docs/OAuth2Login
 
 ***
 **LINKEDIN**
