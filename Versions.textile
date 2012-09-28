@@ -10,4 +10,4 @@ The version **1.1.0** is the last release of the project.
 [1] : Basic profile means that only some attributes are retrieved from the OAuth provider and no conversion is performed on them
 [2] : Specific complete profile means that (almost) all attributes are retrieved from the OAuth provider, converted if necessary (Date instead of String, enumeration instead of String...) and available through a specific profile with appropriate getters (FacebookProfile instead of UserProfile for example)
 [3] : For Facebook, a specific FacebookProfile already exists in version 1.0.0, even if not very complete
-[4] : For Facebook, the complete profile can now be retrieved in just one request (instead of several requests) : great improvment in performance.
+[4] : For Facebook, the complete profile can now be retrieved in just one request (instead of several requests) : great improvment in performance. And the "state" parameter is used for security reinforcement.
