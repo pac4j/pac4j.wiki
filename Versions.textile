@@ -1,9 +1,46 @@
 The version **1.2.0-RC1** is the last release of the project.
 
+*Version 1.3.0* :
+- Create common profile for all profiles
+
+*Version 1.2.0* :
+- Add 2 providers : DropBox and Google (OAuth 2.0)
+- Make provider type settable
+- Make providers cloneable
+- Replace java.awt.Color by a specific Color object to be compatible with Google App Engine
+- Optimize Facebook calls and add more data
+- Hide completely the dependency on scribe
+- Add proxy capabilities for OAuth requests
+- Add state parameter (security) for Facebook
+- Optimize profile creations for none CAS usage
+- Upgrade to scribe 1.3.2, Jackson 2.0.6 and slf4j-api 1.7.0
+- Add dependency on commons-lang3
+
+*Version 1.1.0* :
+- Simplify OAuth provider interface : 4 methods instead of 6, remove explicit dependency on scribe
+- Create specific and more complete profiles for all providers
+- Add 2 more providers : Windows Live and WordPress
+- Refactor profiles to be compatible with "CAS serialization" on client side
+- Add typedId concept to differentiate profiles
+- Make init() calls implicit
+- Add access_token as default attribute of profile
+- Add connect and read timeouts
+- Switch GitHub provider from API v2 to API v3
+- Make profiles serializable
+- Upgrade to scribe 1.3.1 and Jackson 1.9.7
+
+*Version 1.0.0* :
+- This is the first version of the project
+- 6 OAuth providers are available : Google (OAuth 1.0), GitHub, LinkedIn, Twitter, Yahoo and Facebook
+- Each provider returns a generic profile (UserProfile class), except the Facebook one which returns a minimal FacebookProfile
+- Based on scribe 1.3.0, Jackson 1.9.4 and slf4j-api 1.6.4
+
+***
+
 **Versions comparison**
 
 |Version|Status|Major changes|Basic profile [1]|Specific complete profile [2]|Dependencies|
-|1.3.0|Under development|No change||Facebook, GitHub, Google (OAuth 1.0 & 2.0), LinkedIn, Twitter, Yahoo, Windows Live, WordPress, DropBox|Scribe 1.3.2, Jackson 2.0.6, commons-lang3 3.1, slf4j-api 1.7.0|
+|1.3.0|Under development|All profiles share a common profile||Facebook, GitHub, Google (OAuth 1.0 & 2.0), LinkedIn, Twitter, Yahoo, Windows Live, WordPress, DropBox|Scribe 1.3.2, Jackson 2.0.6, commons-lang3 3.1, slf4j-api 1.7.0|
 |1.2.0-RC1|Released|No change||**Facebook** [4], GitHub, **Google (OAuth** 1.0 & **2.0**), LinkedIn, Twitter, Yahoo, Windows Live, WordPress, **DropBox**|Scribe 1.3.2, Jackson 2.0.6, commons-lang3 3.1, slf4j-api 1.7.0|
 |1.1.0|Released|The _OAuthProvider_ interface has changed, not backward compatible||Facebook, GitHub, Google (OAuth 1.0), LinkedIn, Twitter, Yahoo, **Windows Live**, **WordPress**|Scribe 1.3.1, Jackson 1.9.7, slf4j-api 1.6.4|
 |1.0.0|Released|x|Google (OAuth 1.0), GitHub, LinkedIn, Twitter, Yahoo, Facebook [3]||Scribe 1.3.0, Jackson 1.9.4, slf4j-api 1.6.4|
