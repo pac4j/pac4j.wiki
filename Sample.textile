@@ -12,7 +12,7 @@ In a Spring style :
   <property name="key" value="MY_KEY" />
   <property name="secret" value="MY_SECRET" />
   <property name="callbackUrl" value="http://myserver/myapp/callbackUrl" />
-  <property name="scope" value="email" />
+  <property name="scope" value="email" /> <!-- specific to FacebookProvider -->
   <property name="fields" value="id" /> <!-- specific to FacebookProvider -->
 </bean></code></pre>
 
