@@ -5,7 +5,7 @@ If you want to use directly the ScribeUP library, it is certainly in a web appli
 provider.setKey(MY_KEY);
 provider.setSecret(MY_SECRET);
 provider.setCallbackUrl("http://myserver/myapp/callbackUrl");
-provider.setScope("email");
+provider.setScope("email"); // specific to FacebookProvider
 provider.setFields("id"); // specific to FacebookProvider</code></pre>Some providers support scope and others don't (look at the Javadoc). For Facebook, scope can be used to define what information you really want to retrieve from the provider.
 In a Spring style :
 <pre><code><bean id="provider" class="org.scribe.up.provider.impl.FacebookProvider">
