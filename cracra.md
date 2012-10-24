@@ -6,3 +6,6 @@
 
 [text](http://url)
 
+<table>
+<tr><td>Test</td></tr>
+</table>
