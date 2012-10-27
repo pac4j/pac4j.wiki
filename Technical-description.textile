@@ -1,16 +1,17 @@
-Before presenting technically the ScribeUP library, let's say some words about the development philosophy :
-* **I make an aggressive use of the final keyword**. I don't use it for parameters or variables as it makes the code too verbose (even if generally I consider everything final). I only use it for classes to clearly tell developers using ScribeUP about the design intention : this class is final, it's not made to be inherited, it's not the idea, you should maybe recreate a new class or design the new class by association. I prefer to restrict usage thant allow too much, I'm still though open to discussion to change things...
+Before presenting technically the scribe-up library, let's say some words about the development philosophy :
+* **I make an aggressive use of the final keyword**. The idea is to clearly tell developers using scribe-up about the design intention : this class is final, it's not made to be inherited, you should maybe recreate a new class or design the new class by association. I prefer to restrict usage thant allow too much, I'm still though open to discussion to change things...
 * **I always privilege the use of the simplest type for an object**, that's why you can see that *Profile objects only return "simple" types. They return boolean or int even if the property can be missing and that the best type for this behaviour would be an Object (Boolean or Integer). It's a choice, the idea is that generally you just want to get the property, tha'ts it, you don't want to check if it really exists (if != null), you don't care if you get a default value for it, in this case, the "int getCount()" method for the "count" property is the appropriate method which avoids you to check for nullity. Nonetheless, if you really want to check that the property exists, you can use the "boolean isCountDefined()" property which tells you if the property is defined. In the same idea, methods in Profile objects return List instead of JsonList, Date instead of FormattedDate...
 
 ***
 
-The ScribeUP library has several concepts :
+The scribe-up library has several concepts :
 * a provider is a web site supporting OAuth protocol where users have accounts and which can be used to delegate authentication and retrieve profile
 * an OAuth credential is the short-lived information given by the provider after authentication (to get an access token which is a long-lived information) to get the user profile
 * a user profile is an identifier and a map of attributes retrieved from the provider.
 
-**Provider**
-The main interface of the ScribeUP library is the _OAuthProvider_ interface (org.scribe.up.provider). It represents an OAuth provider client whose role is to authenticate through OAuth protocol and get a user profile (after authentication).
+h2. Provider
+
+The main interface of the scribe-up library is the _OAuthProvider_ interface (org.scribe.up.provider). It represents an OAuth provider client whose role is to authenticate through OAuth protocol and get a user profile (after authentication).
 * Each OAuth provider has a type (Facebook, Twitter...) and the getType() method returns this type.
 * The getAuthorizationUrl(_UserSession_ session) method is a pure OAuth method to get the authorization url for the provider, the _UserSession_ is used to store request token in OAuth protocol version 1.0.
 * The getCredential(_UserSession_ session, Map<String,String[]> parameters) method creates an _OAuthCredential_ from a map of parameters which are the parameters in the HTTP request, the _UserSession_ is used to retrieve the request token in OAuth protocol version 1.0. The map is used instead of the HTTP request to avoid the dependency on J2E stack.
@@ -20,16 +21,18 @@ The _BaseOAuthProvider_ is an abstract class implementing common code for all th
 
 The _*Provider_ classes in org.scribe.up.provider.impl package are the implementations dedicated to specific providers : Facebook, Twitter... Each provider defines a profile url where to retrieve the profile of the authenticated user, the attributes and the method to retrieve them with the right converters to get the "best" Java object for manipulation (it's easier to manipulate a Locale than a String, a Date than a Long, a Gender enumeration than a String...)
 
-**Credential**
+h2. Credential
+
 The _OAuthCredential_ class (org.scribe.up.credential) represents an abstraction of the OAuth credentials which are a request token, a token and a verifier depending of the version of the protocol. The type of the provider is also associated to the _OAuthCredential_ to avoid confusion if many providers are used "at the same time".
 
-**User profile, attributes definition & converters**
+h2. User profile, attributes definition & converters
+
 The _UserProfile_ class (org.scribe.up.profile) gathers the information of the user stored at the provider : it has an identifier and a map of attributes. The identifier is forced to be a String.
 The attributes are converted most of the time from String to the most significant type (Date for example) to be easily manipulated. Converters (_*Converter_ classes) make the different conversions of the attributes.
 Some specific objects dedicated to a provider (_FacebookEducation_ for example) are used to map complex profile hierarchy available at the provider.
-**Since version 1.1.0, specific profiles ( _FacebookProfile_, _TwitterProfile_...) are available with appropriate getters on attributes and should be used instead of the generic UserProfile**. In these specific profiles, the attributes and their converters are defined with specific attributes definition (subclasses of _AttributesDefinition_ ), all gathered in _AttributesDefinitions_.
+Each provider has a specific profile class : _FacebookProfile_, _TwitterProfile_... with appropriate getters. In these specific profiles, the attributes and their converters are defined with specific attributes definition (subclasses of _OAuthAttributesDefinition_ ), all gathered in _AttributesDefinitions_.
+All profiles implement the _CommonProfile_ interface and return the most usual attributes : getEmail(), getFirstName()...
 
-**UserSession**
+h2. UserSession
+
 The _UserSession_ (org.scribe.up.session) represents the session of the user where to store or retrieve information. The _UserSession_ interface is an abstraction of the HttpSession to make _OAuthProvider_ interface independent from HttpSession (J2E stack). The _HttpUserSession_ is the default implementation using HttpSession.
-
-Why not start with a "sample":https://github.com/leleuj/scribe-up/wiki/Sample ?
