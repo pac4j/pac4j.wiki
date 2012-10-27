@@ -1,6 +1,6 @@
 Adding or extending a provider is not as easy as using scribe-up so if you don't feel comfortable with it, **don't hesitate to ask me** (leleuj@gmail.com). If you want to do it on your own, follow the guide...
 
-***
+
 ## Add a new OAuth provider
 
 To do this in scribe-up, you have to follow the steps :
@@ -39,7 +39,7 @@ The getProfileUrl method is overriden by the url of the OAuth provider to retrie
 The init method must initialize the service (**org.scribe.oauth.OAuthService**) parameter for OAuth communication.
 The extractUserProfile method is dedicated to parse the retrieved response from the OAuth provider and transformed it into a specific user profile (like in **org.scribe.up.provider.impl.TwitterProvider**, **org.scribe.up.provider.impl.GoogleProvider**...)<br />
 
-***
+
 ## Extend an existing provider
 
 It's generally less work than adding a new one : it's all about extending the specific attributes definition and enhancing the retrieval and creation of the specific user profile in the specific provider (look at the previous steps).
