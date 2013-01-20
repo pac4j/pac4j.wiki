@@ -1,16 +1,19 @@
-The version **1.3.1** is the last release of the project.
+The version **scribe-up 1.3.1** is the last release of the project.
 
-*Version 1.3.1* :
+*pac4j 1.4.0* :
+- Rebuilding of the project to support also CAS, HTTP (form & basic auth), OpenID (myopenid.com)... protocols
+
+*scribe-up 1.3.1* :
 - Bug fix the CAS OAuth wrapping
 
-*Version 1.3.0* :
+*scribe-up 1.3.0* :
 - Create common profile for all profiles
 - Add providers definition with specific mechanism to handle redirection to and from OAuth provider when having multiples providers with only one callback url
 - Add the ability to handle HTTP exceptions when requesting a user profile (use <i>BaseOAuthProvider.retrieveUserProfile</i> method instead of <i>OAuthProvider.getUserProfile</i> method)
 - Add the ability to handle credential exceptions when retriving credentials (use <i>BaseOAuthProvider.retrieveCredential</i> method instead of <i>OAuthProvider.getCredential</i> method)
 - Add support for CAS OAuth wrapper
 
-*Version 1.2.0* :
+*scribe-up 1.2.0* :
 - Add 2 providers : DropBox and Google (OAuth 2.0)
 - Make provider type settable
 - Make providers cloneable
@@ -23,7 +26,7 @@ The version **1.3.1** is the last release of the project.
 - Upgrade to scribe 1.3.2, Jackson 2.0.6 and slf4j-api 1.7.0
 - Add dependency on commons-lang3
 
-*Version 1.1.0* :
+*scribe-up 1.1.0* :
 - Simplify OAuth provider interface : 4 methods instead of 6, remove explicit dependency on scribe
 - Create specific and more complete profiles for all providers
 - Add 2 more providers : Windows Live and WordPress
@@ -36,7 +39,7 @@ The version **1.3.1** is the last release of the project.
 - Make profiles serializable
 - Upgrade to scribe 1.3.1 and Jackson 1.9.7
 
-*Version 1.0.0* :
+*scribe-up 1.0.0* :
 - This is the first version of the project
 - 6 OAuth providers are available : Google (OAuth 1.0), GitHub, LinkedIn, Twitter, Yahoo and Facebook
 - Each provider returns a generic profile (UserProfile class), except the Facebook one which returns a minimal FacebookProfile
@@ -47,10 +50,11 @@ The version **1.3.1** is the last release of the project.
 **Versions comparison**
 
 |Version|Status|Major changes|Basic profile [1]|Specific complete profile [2]|Dependencies|
-|1.3.1|Released|All profiles share a common profile||Facebook, GitHub, Google (OAuth 1.0 & 2.0), LinkedIn, Twitter, Yahoo, Windows Live, WordPress, DropBox, **OAuth wrapper for CAS server**|Scribe 1.3.2, Jackson 2.0.6, commons-lang3 3.1, slf4j-api 1.7.0|
-|1.2.0|Released|No change||**Facebook** [4], GitHub, **Google (OAuth** 1.0 & **2.0**), LinkedIn, Twitter, Yahoo, Windows Live, WordPress, **DropBox**|Scribe 1.3.2, Jackson 2.0.6, commons-lang3 3.1, slf4j-api 1.7.0|
-|1.1.0|Released|The _OAuthProvider_ interface has changed, not backward compatible||Facebook, GitHub, Google (OAuth 1.0), LinkedIn, Twitter, Yahoo, **Windows Live**, **WordPress**|Scribe 1.3.1, Jackson 1.9.7, slf4j-api 1.6.4|
-|1.0.0|Released|x|Google (OAuth 1.0), GitHub, LinkedIn, Twitter, Yahoo, Facebook [3]||Scribe 1.3.0, Jackson 1.9.4, slf4j-api 1.6.4|
+|pac4j 1.4.0|Under development|**No backward compatibility** due to enormous changes : naming (packages and classes), new web context, ClientException returned...||Facebook, GitHub, Google (OAuth 1.0 & 2.0), LinkedIn, Twitter, Yahoo, Windows Live, WordPress, DropBox, OAuth wrapper for CAS server, **CAS, form & basic authentications (HTTP), MyOpenID**|Scribe 1.3.2, Jackson 2.0.6, commons-lang3 3.1, slf4j-api 1.7.0, **Jasig CAS client 3.2.1, commons-codec 1.7, openid4java 0.9.5**|
+|scribe-up 1.3.1|Released|All profiles share a common profile||Facebook, GitHub, Google (OAuth 1.0 & 2.0), LinkedIn, Twitter, Yahoo, Windows Live, WordPress, DropBox, **OAuth wrapper for CAS server**|Scribe 1.3.2, Jackson 2.0.6, commons-lang3 3.1, slf4j-api 1.7.0|
+|scribe-up 1.2.0|Released|No change||**Facebook** [4], GitHub, **Google (OAuth** 1.0 & **2.0**), LinkedIn, Twitter, Yahoo, Windows Live, WordPress, **DropBox**|Scribe 1.3.2, Jackson 2.0.6, commons-lang3 3.1, slf4j-api 1.7.0|
+|scribe-up 1.1.0|Released|The _OAuthProvider_ interface has changed, not backward compatible||Facebook, GitHub, Google (OAuth 1.0), LinkedIn, Twitter, Yahoo, **Windows Live**, **WordPress**|Scribe 1.3.1, Jackson 1.9.7, slf4j-api 1.6.4|
+|scribe-up 1.0.0|Released|x|Google (OAuth 1.0), GitHub, LinkedIn, Twitter, Yahoo, Facebook [3]||Scribe 1.3.0, Jackson 1.9.4, slf4j-api 1.6.4|
 
 [1] : Basic profile means that only some attributes are retrieved from the OAuth provider and no conversion is performed on them
 [2] : Specific complete profile means that (almost) all attributes are retrieved from the OAuth provider, converted if necessary (Date instead of String, enumeration instead of String...) and available through a specific profile with appropriate getters (FacebookProfile instead of UserProfile for example)
