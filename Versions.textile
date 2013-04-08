@@ -2,6 +2,8 @@ The version **scribe-up 1.3.1** is the last release of the project.
 
 *pac4j 1.4.0* :
 - Rebuilding of the project to support also CAS, HTTP (form & basic auth), OpenID (myopenid.com)... protocols
+- "Cancel" actions are/can now properly handled
+- Indirect redirection urls (OAuth 1.0, myopenid.com) are integrated within the library
 
 *scribe-up 1.3.1* :
 - Bug fix the CAS OAuth wrapping
