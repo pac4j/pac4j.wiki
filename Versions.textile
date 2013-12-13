@@ -2,6 +2,7 @@ The version **1.4.1** is the last release of the project.
 
 *pac4j 1.5.0-SNAPSHOT*
 - callback urls can be dynamically computed according to the current host and port
+- added PayPal support (OAuth 2.0)
 
 *pac4j 1.4.1* :
 - Add LinkedIn OAuth 2.0 protocol support
