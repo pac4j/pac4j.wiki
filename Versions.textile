@@ -9,6 +9,7 @@ The version **1.4.1** is the last release of the project.
 - add Vk.com support
 - add Foursquare support
 - add SAML support
+- authorizations support: roles, permissions and a "remembered" status are now available in all user profiles
 
 *pac4j 1.4.1* :
 - Add LinkedIn OAuth 2.0 protocol support
