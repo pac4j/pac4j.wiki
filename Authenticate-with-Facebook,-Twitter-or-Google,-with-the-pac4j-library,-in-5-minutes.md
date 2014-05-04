@@ -83,14 +83,14 @@ To make the authentication works (by defining the callback url), we need to add 
     <filter>
       <filter-name>CallbackFilter</filter-name>
       <filter-class>org.pac4j.j2e.filter.CallbackFilter</filter-class>
-        <init-param>
-          <param-name>clientsFactory</param-name>
-          <param-value>org.leleuj.config.MyClientsFactory</param-value>
-        </init-param>
-        <init-param>
-          <param-name>defaultUrl</param-name>
-          <param-value>/</param-value>
-        </init-param>
+      <init-param>
+        <param-name>clientsFactory</param-name>
+        <param-value>org.leleuj.config.MyClientsFactory</param-value>
+      </init-param>
+      <init-param>
+        <param-name>defaultUrl</param-name>
+        <param-value>/</param-value>
+      </init-param>
     </filter>
     <filter-mapping>
       <filter-name>CallbackFilter</filter-name>
