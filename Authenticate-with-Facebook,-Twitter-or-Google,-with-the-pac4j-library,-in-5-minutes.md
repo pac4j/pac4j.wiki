@@ -14,3 +14,16 @@ This ecosystem is composed of:
 - a set of web application demos (for JEE, Spring-Security, Shiro, Play, ...) showing the most common use cases.
 
 <a href="http://www.pac4j.org/img/vue_globale.png" target="_blank"><img src="http://www.pac4j.org/img/vue_globale.png" /></a>
+
+At the moment, pac4j supports 5 protocols and 18 identity providers:
+- OAuth : Facebook, GitHub, Google, LinkedIn, Twitter, Yahoo, Windows Live, WordPress, DropBox, PayPal, Vk.com, Foursquare, an OAuth wrapper for the CAS server;
+- CAS : CAS servers;
+- OpenID : Google;
+- SAML : SAML 2 IdP;
+- HTTP : authentication by form or basic auth.
+
+# Protect your J2E application
+
+The first step to add the Facebook authentication in a J2E application is to add the following dependencies:
+- pac4j-oauth (protocol used by Facebook);
+- j2e-pac4j (for a J2E application).
