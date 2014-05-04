@@ -27,3 +27,16 @@ At the moment, pac4j supports 5 protocols and 18 identity providers:
 The first step to add the Facebook authentication in a J2E application is to add the following dependencies:
 - pac4j-oauth (protocol used by Facebook);
 - j2e-pac4j (for a J2E application).
+
+For Maven for example, you would need to add the following dependencies to the pom.xml file:
+
+    <dependency>
+      <groupId>org.pac4j</groupId>
+      <artifactId>j2e-pac4j</artifactId>
+      <version>1.0.2</version>
+    </dependency>
+    <dependency>
+      <groupId>org.pac4j</groupId>
+      <artifactId>pac4j-oauth</artifactId>
+      <version>1.5.0</version>
+    </dependency>
