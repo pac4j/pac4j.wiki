@@ -45,6 +45,8 @@ For Maven for example, you would need to add the following dependencies to the p
 
 The second step is to define, for each identity provider, the right client to perform the authentication. For Facebook, Twitter and Google (OAuth providers), you need to create an OAuth application at every identity provider to be able to authenticate with it. For each OAuth application, a key and a "secret" is provided by the identity provider. So we will create a specific class to define all these clients:
 
+**MyClientsFactory.java**
+
     public class MyClientsFactory implements ClientsFactory {
       @Override
       public Clients build() {
@@ -59,6 +61,8 @@ The second step is to define, for each identity provider, the right client to pe
 In this example, the "http://localhost:8080/callback" url is the callback url inside the application, which will be used by the identity providers to finish the authentication process.
 
 To protect all urls starting with "/facebook" and trigger an authentication with Facebook, we need to define the "RequiresAuthenticationFilter" filter in the "web.xml" file:
+
+**web.xml**
 
     <filter>
       <filter-name>FacebookFilter</filter-name>
@@ -81,6 +85,8 @@ To protect all urls starting with "/facebook" and trigger an authentication with
 In this example, the application will intercept all requests starting with "/facebook" and proceed them in the appropriate filter. This filter will let the user go through it (if the user is already authenticated) or redirect him to a login page.
 
 To make the authentication works (by defining the callback url), we need to add the "CallbackFilter" in the "web.xml" file:
+
+**web.xml**
 
     <filter>
       <filter-name>CallbackFilter</filter-name>
