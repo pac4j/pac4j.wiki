@@ -105,3 +105,12 @@ To make the authentication works (by defining the callback url), we need to add 
       <url-pattern>/callback</url-pattern>
       <dispatcher>REQUEST</dispatcher>
     </filter-mapping>
+
+We must notice that the user can start willingly or not the authentication process. He starts an authentication when he tries to access a protected area, but he can also start it by clicking on a "Login" button. By the way, for a lot of web sites (Gmail, Hotmail, ...), it's often the only possible action.
+
+If we want to start the authentication process (for Facebook for example), we just need to compute the appropriate redirection url (to Facbeook):
+
+**Redirection computation**
+
+    FacebookClient facebookClient = (FacebookClient) clients.findClient("FacebookClient");
+    String redirectionUrl = facebookClient.getRedirectAction(context, false, false).getLocation();
