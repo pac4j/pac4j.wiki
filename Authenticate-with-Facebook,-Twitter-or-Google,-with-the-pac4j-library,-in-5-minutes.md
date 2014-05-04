@@ -75,3 +75,25 @@ To protect all urls starting with "/facebook" and trigger an authentication with
       <url-pattern>/facebook/*</url-pattern>
       <dispatcher>REQUEST</dispatcher>
     </filter-mapping>
+
+In this example, the application will intercept all requests starting with "/facebook" and proceed them in the appropriate filter. This filter will let the user go through it (if the user is already authenticated) or redirect him to a login page.
+
+To make the authentication works (by defining the callback url), we need to add the "CallbackFilter" in the "web.xml" file:
+
+    <filter>
+      <filter-name>CallbackFilter</filter-name>
+      <filter-class>org.pac4j.j2e.filter.CallbackFilter</filter-class>
+        <init-param>
+          <param-name>clientsFactory</param-name>
+          <param-value>org.leleuj.config.MyClientsFactory</param-value>
+        </init-param>
+        <init-param>
+          <param-name>defaultUrl</param-name>
+          <param-value>/</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+      <filter-name>CallbackFilter</filter-name>
+      <url-pattern>/callback</url-pattern>
+      <dispatcher>REQUEST</dispatcher>
+    </filter-mapping>
