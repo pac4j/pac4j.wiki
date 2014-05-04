@@ -40,3 +40,16 @@ For Maven for example, you would need to add the following dependencies to the p
       <artifactId>pac4j-oauth</artifactId>
       <version>1.5.0</version>
     </dependency>
+
+The second step is to define, for each identity provider, the right client to perform the authentication. For Facebook, Twitter and Google (OAuth providers), you need to create an OAuth application at every identity provider to be able to authenticate with it. For each OAuth application, a key and a "secret" is provided by the identity provider. So we will create a specific class to define all these clients:
+
+    public class MyClientsFactory implements ClientsFactory {
+      @Override
+      public Clients build() {
+        final FacebookClient facebookClient = new FacebookClient("fbKey", "fbSecret");
+        final TwitterClient twitterClient = new TwitterClient("twKey", "twSecret");
+        final Google2Client googleClient = new Google2Client("gooKey", "gooSecret");
+        return new Clients("http://localhost:8080/callback", facebookClient, twitterClient, googleClient);
+        return clients;
+      }
+    }
