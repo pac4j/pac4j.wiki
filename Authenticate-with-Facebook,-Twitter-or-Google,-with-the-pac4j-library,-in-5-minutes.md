@@ -13,4 +13,4 @@ This ecosystem is composed of:
 - a set of libraries dedicated to different JVM frameworks: j2e-pac4j for a simple J2E application, spring-security-pac4j for a Spring-Security application, buji-pac4j for a Shiro application, play-pac4j for the Play framework... The developer will choose the appropriate library for his application;
 - a set of web application demos (for JEE, Spring-Security, Shiro, Play, ...) showing the most common use cases.
 
-![Global overview](http://www.pac4j.org/img/vue_globale.png)
+<a href="http://www.pac4j.org/img/vue_globale.png"><img src="http://www.pac4j.org/img/vue_globale.png" /></a>
