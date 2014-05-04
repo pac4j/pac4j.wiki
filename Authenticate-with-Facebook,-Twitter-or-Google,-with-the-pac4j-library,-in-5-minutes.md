@@ -53,3 +53,25 @@ The second step is to define, for each identity provider, the right client to pe
         return clients;
       }
     }
+
+In this example, the "http://localhost:8080/callback" url is the callback url inside the application, which will be used by the identity providers to finish the authentication process.
+
+To protect all urls starting with "/facebook" and trigger an authentication with Facebook, we need to define the "RequiresAuthenticationFilter" filter in the "web.xml" file:
+
+    <filter>
+      <filter-name>FacebookFilter</filter-name>
+      <filter-class>org.pac4j.j2e.filter.RequiresAuthenticationFilter</filter-class>
+      <init-param>
+        <param-name>clientsFactory</param-name>
+        <param-value>org.leleuj.config.MyClientsFactory</param-value>
+      </init-param>
+      <init-param>
+        <param-name>clientName</param-name>
+        <param-value>FacebookClient</param-value>
+      </init-param>
+    </filter>
+    <filter-mapping>
+      <filter-name>FacebookFilter</filter-name>
+      <url-pattern>/facebook/*</url-pattern>
+      <dispatcher>REQUEST</dispatcher>
+    </filter-mapping>
