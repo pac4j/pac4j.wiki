@@ -30,7 +30,7 @@ The first step to add the Facebook authentication in a J2E application is to add
 
 For Maven for example, you would need to add the following dependencies to the pom.xml file:
 
-    **pom.xml**
+**pom.xml**
     <dependency>
       <groupId>org.pac4j</groupId>
       <artifactId>j2e-pac4j</artifactId>
