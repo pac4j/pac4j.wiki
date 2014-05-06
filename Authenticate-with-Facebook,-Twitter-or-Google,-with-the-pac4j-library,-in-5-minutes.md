@@ -54,7 +54,6 @@ The second step is to define, for each identity provider, the right client to pe
         final TwitterClient twitterClient = new TwitterClient("twKey", "twSecret");
         final Google2Client googleClient = new Google2Client("gooKey", "gooSecret");
         return new Clients("http://localhost:8080/callback", facebookClient, twitterClient, googleClient);
-        return clients;
       }
     }
 
