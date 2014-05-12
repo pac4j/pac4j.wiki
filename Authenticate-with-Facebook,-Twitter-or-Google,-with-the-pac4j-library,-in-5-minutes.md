@@ -263,3 +263,16 @@ A user profile is defined by an identifier, a list of attributes, roles, permiss
         
         ...
 
+Thus, for any new identity provider, you need to create your "MyProviderClient", handling the "MyProviderCredentials" specific information and returning the "MyProviderProfile" user profile...
+
+If you have all the required identity providers, but that your framework does not have any pac4j implementation available, you can still create your "myframework-pac4j" library.
+
+This library will be built on the last version of the "pac4j-core" module, which is the core (independent from protocols) of pac4j. For Maven, you would have the following dependencies in your pom.xml file:
+
+**pom.xml**
+
+    <dependency>
+      <groupId>org.pac4j</groupId>
+      <artifactId>pac4j-core</artifactId>
+      <version>1.5.0</version>
+    </dependency>
