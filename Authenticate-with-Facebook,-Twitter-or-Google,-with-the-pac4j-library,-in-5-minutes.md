@@ -224,4 +224,12 @@ To start the authentication process with Facebook for example, the "redirect" me
 
 With these "credentials", the application finally retrieves the profile of the authenticated user by calling the "getUserProfile" method. Here again, we have a complete hierachy of profils:
 
-<a href="http://www.pac4j.org/img/hierarchie_profils.png" target="_blank"><img src="http://www.pac4j.org/img/hierarchie_profils.png" /></a>
+<img src="http://www.pac4j.org/img/hierarchie_profils.png" />
+
+All user profiles inherit from the same "org.pac4j.core.profil.CommonProfile" class, which gathers all the common methods: getEmail, getFirstName, getLastName...
+
+A user profile is defined by an identifier, a list of attributes, roles, permissions and a "remember-me" status. These attributes are retrieved from the identity provider 
+Tous les profils util
+isateurs héritent de la classe « org.pac4j.core.profil.CommonProfile », qui regroupe un ensemble de méthodes habituelles : getEmail, getFirstName, getLastName…
+
+Un profil utilisateur est défini par un identifiant, une liste d'attributs, des rôles, des permissions et un statut « remember-me ». Ces attributs sont récupérés du fournisseur d'identité et peuvent être définis précisément en implémentant l'interface « org.pac4j.core.profile.AttributesDefinition » qui donne les conversions à effectuer pour chacun des attributs récupérés. Par exemple, voici la définition d'attributs pour Facebook :
