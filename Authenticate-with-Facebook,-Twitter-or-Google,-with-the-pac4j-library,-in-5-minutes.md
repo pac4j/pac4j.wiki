@@ -218,3 +218,6 @@ Therefore, all clients like Facebook, Twitter, Google, ... (defined by the Faceb
 
 <a href="http://www.pac4j.org/img/hierarchie_clients.png" target="_blank"><img src="http://www.pac4j.org/img/hierarchie_clients.png" /></a>
 
+To start the authentication process with Facebook for example, the "redirect" method of the FacebookClient client must be called to redirect the user to the identity provider for authentication. After a successful authentication, the user is redirected back to the callback url of the application on which the "getCredentials" must be called to retrieve some specific information ("credentials") returned by the identiy provider. There are different types of "credentials" depending on the protocols:
+
+<a href="http://www.pac4j.org/img/hierarchie_credentials.png" target="_blank"><img src="http://www.pac4j.org/img/hierarchie_credentials.png" /></a>
