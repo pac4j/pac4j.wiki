@@ -228,8 +228,38 @@ With these "credentials", the application finally retrieves the profile of the a
 
 All user profiles inherit from the same "org.pac4j.core.profil.CommonProfile" class, which gathers all the common methods: getEmail, getFirstName, getLastName...
 
-A user profile is defined by an identifier, a list of attributes, roles, permissions and a "remember-me" status. These attributes are retrieved from the identity provider 
-Tous les profils util
-isateurs héritent de la classe « org.pac4j.core.profil.CommonProfile », qui regroupe un ensemble de méthodes habituelles : getEmail, getFirstName, getLastName…
+A user profile is defined by an identifier, a list of attributes, roles, permissions and a "remember-me" status. These attributes are retrieved from the identity provider and may be defined with accuracy by implementing the "org.pac4j.core.profile.AttributesDefinition" interface which gives the conversions to perform for each of the retrieved attribute. For example, here is the Facebook attributes definition:
 
-Un profil utilisateur est défini par un identifiant, une liste d'attributs, des rôles, des permissions et un statut « remember-me ». Ces attributs sont récupérés du fournisseur d'identité et peuvent être définis précisément en implémentant l'interface « org.pac4j.core.profile.AttributesDefinition » qui donne les conversions à effectuer pour chacun des attributs récupérés. Par exemple, voici la définition d'attributs pour Facebook :
+**For Facebook**
+
+    public class FacebookAttributesDefinition extends OAuthAttributesDefinition {
+      
+      public static final String NAME = "name";
+      public static final String FIRST_NAME = "first_name";
+      public static final String MIDDLE_NAME = "middle_name";
+      public static final String LAST_NAME = "last_name";
+      public static final String GENDER = "gender";
+      public static final String LOCALE = "locale";
+      public static final String LANGUAGES = "languages";
+      
+      ...
+      
+      public FacebookAttributesDefinition() {
+        final String[] names = new String[] { 
+          NAME, FIRST_NAME, MIDDLE_NAME, LAST_NAME, LINK, USERNAME, THIRD_PARTY_ID, 
+          BIO, EMAIL, POLITICAL, QUOTES, RELIGION, WEBSITE };
+        
+        for (final String name : names) {
+          addAttribute(name, Converters.stringConverter);
+        }
+        addAttribute(TIMEZONE, Converters.integerConverter);
+        addAttribute(VERIFIED, Converters.booleanConverter);
+        addAttribute(GENDER, Converters.genderConverter);
+        addAttribute(LOCALE, Converters.localeConverter);
+        addAttribute(UPDATED_TIME, Converters.dateConverter);
+        addAttribute(BIRTHDAY, FacebookConverters.birthdayConverter);
+        addAttribute(RELATIONSHIP_STATUS, FacebookConverters.relationshipStatusConverter);
+        addAttribute(LANGUAGES, FacebookConverters.listObjectConverter);
+        
+        ...
+
