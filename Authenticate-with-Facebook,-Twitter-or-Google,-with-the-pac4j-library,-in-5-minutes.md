@@ -113,3 +113,88 @@ If we want to start the authentication process (for Facebook for example), we ju
 
     FacebookClient facebookClient = (FacebookClient) clients.findClient("FacebookClient");
     String redirectionUrl = facebookClient.getRedirectAction(context, false, false).getLocation();
+
+# Protect your Spring Security application
+
+Spring-Security is certainly one of the most famous libraries to manage the security of a web site. In this part, we will see how to mix pac4j and Spring-Security, because it's a bit specific.
+
+The first step to integrate the Facebook authentication in a Spring-Security application is to add (once again) the required dependencies:
+- pac4j-oauth (protocol used by Facebook);
+- spring-security-pac4j (because it's a Spring-Security application).
+
+For Maven for example, you would need to add the following dependencies to the pom.xml file:
+
+**pom.xml**
+
+    <dependency>
+      <groupId>org.pac4j</groupId>
+      <artifactId>spring-security-pac4j</artifactId>
+      <version>1.2.2</version>
+    </dependency>
+    <dependency>
+      <groupId>org.pac4j</groupId>
+      <artifactId>pac4j-oauth</artifactId>
+      <version>1.5.0</version>
+    </dependency>
+
+In a Spring-Security application, the clients are defined in the Spring context:
+
+**beans.xml**
+
+    <bean id="facebookClient" class="org.pac4j.oauth.client.FacebookClient">
+      <property name="key" value="fbKey" />
+      <property name="secret" value="fbSecret" />
+    </bean>
+    <bean id="twitterClient" class="org.pac4j.oauth.client.TwitterClient">
+      <property name="key" value="twKey" />
+      <property name="secret" value="twSecret" />
+    </bean>
+    <bean id="googleClient" class="org.pac4j.oauth.client.Google2Client">
+      <property name="key" value="gooKey" />
+      <property name="secret" value="gooSecret" />
+    </bean>
+    <bean id="clients" class="org.pac4j.core.client.Clients">
+      <property name="callbackUrl" value="http://localhost:8080/callback" />
+      <property name="clients">
+        <list>
+          <ref bean="facebookClient" />
+            <ref bean="twitterClient" />
+            <ref bean="googleClient" />
+        </list>
+      </property>
+    </bean>
+
+To protect all the urls starting with "/facebook", a "security:http" section must be defined with the appropriate entry point and filter in the Spring security context:
+
+**beans.xml**
+
+    <security:http entry-point-ref="facebookEntryPoint">
+      <security:custom-filter after="CAS_FILTER" ref="clientFilter" />
+      <security:intercept-url pattern="/facebook/**"     access="IS_AUTHENTICATED_FULLY" />
+    </security:http>
+    <bean id="facebookEntryPoint" class="org.pac4j.springframework.security.web.ClientAuthenticationEntryPoint">
+      <property name="client" ref="facebookClient" />
+    </bean>
+
+To make the authentication process work (by defining the callback url), it's required to define the "ClientAuthenticationFilter" filter and the "ClientAuthenticationProvider" provider in the Spring security context:
+
+**beans.xml**
+
+    <bean id="clientFilter" class="org.pac4j.springframework.security.web.ClientAuthenticationFilter">
+      <constructor-arg value="/callback"/>
+      <property name="clients" ref="clients" />
+      <property name="authenticationManager" ref="authenticationManager" />
+    </bean>
+    <bean id="clientProvider" class="org.pac4j.springframework.security.authentication.ClientAuthenticationProvider">
+      <property name="clients" ref="clients" />
+    </bean>
+
+# Protect other applications
+
+You can also protect applications using Shiro, Play framework or Ratpack like the way we did for J2E and Spring-Security using the dedicated library (buji-pac4j for Shiro, play-pac4j for Play and ratpack-pac4j for Ratpack).
+
+The CAS server also use the pac4j library through the cas-server-support-pac4j to delegate authentication.
+
+If you want to use an identity provider which does not exist, you can create it by yourself. Or if you use a Java framework for which no pac4j implementation exists, you can also create it by yourself. All the protocols implemented by pac4j follow the flow:
+
+<a href="http://www.pac4j.org/img/cinematique.png" target="_blank"><img src="http://www.pac4j.org/img/cinematique.png" /></a>
