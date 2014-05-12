@@ -191,10 +191,30 @@ To make the authentication process work (by defining the callback url), it's req
 
 # Protect other applications
 
-You can also protect applications using Shiro, Play framework or Ratpack like the way we did for J2E and Spring-Security using the dedicated library (buji-pac4j for Shiro, play-pac4j for Play and ratpack-pac4j for Ratpack).
+You can also protect applications built on Shiro, Play framework or Ratpack like the way we did for J2E and Spring-Security using the dedicated library (buji-pac4j for Shiro, play-pac4j for Play and ratpack-pac4j for Ratpack).
 
-The CAS server also use the pac4j library through the cas-server-support-pac4j to delegate authentication.
+The CAS server also uses the pac4j library through the cas-server-support-pac4j module to delegate authentication.
 
 If you want to use an identity provider which does not exist, you can create it by yourself. Or if you use a Java framework for which no pac4j implementation exists, you can also create it by yourself. All the protocols implemented by pac4j follow the flow:
 
 <a href="http://www.pac4j.org/img/cinematique.png" target="_blank"><img src="http://www.pac4j.org/img/cinematique.png" /></a>
+
+When the user accesses a protected application, 1) he is redirected to the identity provider for authentication, 2) after a successful authentication, he is redirected back to the application with specific information and 3) the application uses these information to validate the authentication and retrieve the user profile.
+
+This flow is represented by the "Client" interface which must be implemented by all clients:
+
+**Client.java**
+
+    public interface Client<C extends Credentials, U extends UserProfile > {
+
+      void redirect(WebContext context, boolean protectedTarget, boolean ajaxRequest) throws RequiresHttpAction;
+
+      C getCredentials(WebContext context) throws RequiresHttpAction;
+
+      U getUserProfile(C credentials, WebContext context);
+    }
+
+Therefore, all clients like Facebook, Twitter, Google, ... (defined by the FacebookClient, TwitterClient, Google2Client, ... classes) implement this interface. In fact, there is a complete hierachy of classes under the root implementation "org.pac4j.core.client.BaseClient":
+
+<a href="http://www.pac4j.org/img/hierarchie_clients.png" target="_blank"><img src="http://www.pac4j.org/img/hierarchie_clients.png" /></a>
+
