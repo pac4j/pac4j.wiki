@@ -216,8 +216,12 @@ This flow is represented by the "Client" interface which must be implemented by 
 
 Therefore, all clients like Facebook, Twitter, Google, ... (defined by the FacebookClient, TwitterClient, Google2Client, ... classes) implement this interface. In fact, there is a complete hierachy of classes under the root implementation "org.pac4j.core.client.BaseClient":
 
-<a href="http://www.pac4j.org/img/hierarchie_clients.png" target="_blank"><img src="http://www.pac4j.org/img/hierarchie_clients.png" /></a>
+<img src="http://www.pac4j.org/img/hierarchie_clients.png" />
 
 To start the authentication process with Facebook for example, the "redirect" method of the FacebookClient client must be called to redirect the user to the identity provider for authentication. After a successful authentication, the user is redirected back to the callback url of the application on which the "getCredentials" must be called to retrieve some specific information ("credentials") returned by the identiy provider. There are different types of "credentials" depending on the protocols:
 
-<a href="http://www.pac4j.org/img/hierarchie_credentials.png" target="_blank"><img src="http://www.pac4j.org/img/hierarchie_credentials.png" /></a>
+<img src="http://www.pac4j.org/img/hierarchie_credentials.png" />
+
+With these "credentials", the application finally retrieves the profile of the authenticated user by calling the "getUserProfile" method. Here again, we have a complete hierachy of profils:
+
+<a href="http://www.pac4j.org/img/hierarchie_profils.png" target="_blank"><img src="http://www.pac4j.org/img/hierarchie_profils.png" /></a>
