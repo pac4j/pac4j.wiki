@@ -336,7 +336,7 @@ For Spring Security, the "ClientAuthenticationEntryPoint" entry point (called wh
         }
       }
 
-After a successful authentication, the user is redirected to the callback url of the application where the approrpiate pac4j implementation must retrieve the "credentials" and the user profile by using the "Clients" and the "getCredentials" and "getUserProfile" methods.
+After a successful authentication, the user is redirected to the callback url of the application where the appropriate pac4j implementation must retrieve the "credentials" and the user profile by using the "Clients" and the "getCredentials" and "getUserProfile" methods.
 
 For J2E, it's the "CallbackFilter" filter which performs these actions and initialize the security context (with the user profile):
 
@@ -380,3 +380,16 @@ For J2E, it's the "CallbackFilter" filter which performs these actions and initi
 For Spring Security, the retrieval of the "credentials" and the user profile is done in two steps through the appropriate filter and provider.
 
 To create your own pac4j implementation for your framework, you must therefore provide the required mechanisms to protect urls and finish the authentication process.
+
+# Conclusion
+
+It's always pretty complicated to secure an application with the latest "modern" protocols (OAuth, OpenID, ...), and it's even harder with many protocols involved. And the various identity providers like Google, LinkedIn, Yahoo (and many more) does not make this integration easy enough, despite their efforts.
+
+Get your life easier and use pac4j to handle all your authentications for all your platforms.
+
+So? Did we did integrate with OAuth, OpenID... in less than 5 minutes? With all the required identifiers and urls, I think it's completely feasible. But now it's up to you to do it.
+
+In all cases, the pac4j team is very reactive and will be happy to answer any question. Don't hesitate to browse the site and open a ticket.
+
+
+Translated from: http://thierry-leriche-dessirier.developpez.com/tutoriels/java/pac4j-5-min/
