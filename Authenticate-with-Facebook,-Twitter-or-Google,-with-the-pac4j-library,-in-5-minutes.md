@@ -276,3 +276,107 @@ This library will be built on the last version of the "pac4j-core" module, which
       <artifactId>pac4j-core</artifactId>
       <version>1.5.0</version>
     </dependency>
+
+You will need to use the "org.pac4j.core.client.Clients" class (notice the "s" at the end of the name) which allows to gather several clients on the same callback url (otherwise we would need several callback urls: /callbackFacebook, /callbackTwitter, /callbackGoogle,.. which would make things be more complicated).
+
+The pac4j library interact with the HTTP requests/responses through the "org.pac4j.core.context.WebContext" interface, which represents the current web context. The J2E implementation is provided by the "org.pac4j.core.context.J2EContext" class, but you may need to create your own implementation, like for example:
+- the "io.buji.pac4j.ShiroWebContext" context dedicated to Shiro;
+- the "org.pac4j.play.java.JavaWebContext" specific to the Play framework using the Java language.
+
+So, by using the "Clients" class, the appropriate web context and the "redirect" method of the chosen client, you can secure an url and redirect the user to the identity provider for authentication.
+
+Protecting an url depends on the capabilities of the current framework. For J2E, the "RequiresAuthenticationFilter" filter does the job:
+
+    protected void internalFilter(final HttpServletRequest request, final HttpServletResponse response, final HttpSession session, final FilterChain chain) throws IOException, ServletException {
+
+      final CommonProfile profile = UserUtils.getProfile(request);
+      logger.debug("profile : {}", profile);
+
+      // profile not null, already authenticated -> access
+      if (profile != null) {
+        chain.doFilter(request, response);
+
+      } else {
+        // no authentication tried -> redirect to provider
+        // keep the current url
+        String requestedUrl = request.getRequestURL().toString();
+        String queryString = request.getQueryString();
+        if (CommonHelper.isNotBlank(queryString)) {
+          requestedUrl += "?" + queryString;
+        }
+        logger.debug("requestedUrl : {}", requestedUrl);
+        session.setAttribute(ORIGINAL_REQUESTED_URL, requestedUrl);
+
+        // compute and perform the redirection
+        final WebContext context = new J2EContext(request, response);
+        Client<Credentials, CommonProfile> client = ClientsConfiguration.getClients().findClient(this.clientName);
+
+        try {
+          client.redirect(context, true, false);
+        } catch (RequiresHttpAction e) {
+          logger.debug("extra HTTP action required : {}", e.getCode());
+        }
+      }
+    }
+
+For Spring Security, the "ClientAuthenticationEntryPoint" entry point (called when an authentication is required) is in charge of this:
+
+    public final class ClientAuthenticationEntryPoint implements AuthenticationEntryPoint, InitializingBean {
+
+      private Client<Credentials, UserProfile> client;
+
+      public void commence(final HttpServletRequest request, final HttpServletResponse response, final AuthenticationException authException) throws IOException, ServletException {
+        logger.debug("client : {}", this.client);
+        final WebContext context = new J2EContext(request, response);
+
+        try {
+          this.client.redirect(context, true, false);
+        } catch (final RequiresHttpAction e) {
+          logger.debug("extra HTTP action required : {}", e.getCode());
+        }
+      }
+
+After a successful authentication, the user is redirected to the callback url of the application where the approrpiate pac4j implementation must retrieve the "credentials" and the user profile by using the "Clients" and the "getCredentials" and "getUserProfile" methods.
+
+For J2E, it's the "CallbackFilter" filter which performs these actions and initialize the security context (with the user profile):
+
+    public class CallbackFilter extends ClientsConfigFilter {
+    
+      protected void internalFilter(final HttpServletRequest request, final HttpServletResponse response, 
+                        final HttpSession session, final FilterChain chain) throws IOException,    ServletException {
+        
+        final WebContext context = new J2EContext(request, response);
+        final Client client = ClientsConfiguration.getClients().findClient(context);
+        logger.debug("client : {}", client);
+        
+        final Credentials credentials;
+        try {
+          credentials = client.getCredentials(context);
+        } catch (final RequiresHttpAction e) {
+          logger.debug("extra HTTP action required : {}", e.getCode());
+          return;
+        }
+        logger.debug("credentials : {}", credentials);
+        
+        // get user profile
+        final CommonProfile profile = (CommonProfile) client.getUserProfile(credentials,     context);
+        logger.debug("profile : {}", profile);
+        
+        if (profile != null) {
+          // only save profile when it's not null
+          UserUtils.setProfile(session, profile);
+        }
+        
+        final String requestedUrl = (String) session.getAttribute(RequiresAuthenticationFilter.ORIGINAL_REQUESTED_URL);
+        logger.debug("requestedUrl : {}", requestedUrl);
+        if (CommonHelper.isNotBlank(requestedUrl)) {
+          response.sendRedirect(requestedUrl);
+        } else {
+          response.sendRedirect(this.defaultUrl);
+        }
+      }
+    }
+
+For Spring Security, the retrieval of the "credentials" and the user profile is done in two steps through the appropriate filter and provider.
+
+To create your own pac4j implementation for your framework, you must therefore provide the required mechanisms to protect urls and finish the authentication process.
