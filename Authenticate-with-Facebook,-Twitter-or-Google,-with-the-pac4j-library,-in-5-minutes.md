@@ -43,7 +43,7 @@ For Maven for example, you would need to add the following dependencies to the p
       <version>1.5.0</version>
     </dependency>
 
-The second step is to define, for each identity provider, the right client to perform the authentication. For Facebook, Twitter and Google (OAuth providers), you need to create an OAuth application at every identity provider to be able to authenticate with it. For each OAuth application, a key and a "secret" is provided by the identity provider. So we will create a specific class to define all these clients:
+The second step is to define, for each identity provider, the right client to perform the authentication. For Facebook, Twitter and Google (OAuth providers), you need to create an OAuth application for every identity provider to be able to authenticate with it. For each OAuth application, a key and a "secret" is provided by the identity provider. So we will create a specific class to define all these clients:
 
 **MyClientsFactory.java**
 
@@ -81,7 +81,7 @@ To protect all urls starting with "/facebook" and trigger an authentication with
       <dispatcher>REQUEST</dispatcher>
     </filter-mapping>
 
-In this example, the application will intercept all requests starting with "/facebook" and proceed them in the appropriate filter. This filter will let the user go through it (if the user is already authenticated) or redirect him to a login page.
+In this example, the application will intercept all requests starting with "/facebook" and proceed them in the appropriate filter. This filter will let the user go through it (if the user is already authenticated) or redirect him to the Facebook login page.
 
 To make the authentication works (by defining the callback url), we need to add the "CallbackFilter" in the "web.xml" file:
 
@@ -157,7 +157,7 @@ In a Spring-Security application, the clients are defined in the Spring context:
       <property name="callbackUrl" value="http://localhost:8080/callback" />
       <property name="clients">
         <list>
-          <ref bean="facebookClient" />
+            <ref bean="facebookClient" />
             <ref bean="twitterClient" />
             <ref bean="googleClient" />
         </list>
@@ -176,7 +176,7 @@ To protect all the urls starting with "/facebook", a "security:http" section mus
       <property name="client" ref="facebookClient" />
     </bean>
 
-To make the authentication process work (by defining the callback url), it's required to define the "ClientAuthenticationFilter" filter and the "ClientAuthenticationProvider" provider in the Spring security context:
+To make the authentication process works (by defining the callback url), it's required to define the "ClientAuthenticationFilter" filter and the "ClientAuthenticationProvider" provider in the Spring security context:
 
 **beans.xml**
 
@@ -199,7 +199,7 @@ If you want to use an identity provider which does not exist, you can create it 
 
 <a href="http://www.pac4j.org/img/cinematique.png" target="_blank"><img src="http://www.pac4j.org/img/cinematique.png" /></a>
 
-When the user accesses a protected application, 1) he is redirected to the identity provider for authentication, 2) after a successful authentication, he is redirected back to the application with specific information and 3) the application uses these information to validate the authentication and retrieve the user profile.
+When a user accesses a protected application, 1) he is redirected to the identity provider for authentication, 2) after a successful authentication, he is redirected back to the application with specific information and 3) the application uses these information to validate the authentication and retrieve the user profile.
 
 This flow is represented by the "Client" interface which must be implemented by all clients:
 
@@ -214,15 +214,15 @@ This flow is represented by the "Client" interface which must be implemented by 
       U getUserProfile(C credentials, WebContext context);
     }
 
-Therefore, all clients like Facebook, Twitter, Google, ... (defined by the FacebookClient, TwitterClient, Google2Client, ... classes) implement this interface. In fact, there is a complete hierachy of classes under the root implementation "org.pac4j.core.client.BaseClient":
+Therefore, all clients like Facebook, Twitter, Google, ... (defined by the FacebookClient, TwitterClient, Google2Client, ... classes) implement this interface. In fact, there is a complete hierarchy of classes under the root implementation "org.pac4j.core.client.BaseClient":
 
 <img src="http://www.pac4j.org/img/hierarchie_clients.png" />
 
-To start the authentication process with Facebook for example, the "redirect" method of the FacebookClient client must be called to redirect the user to the identity provider for authentication. After a successful authentication, the user is redirected back to the callback url of the application on which the "getCredentials" must be called to retrieve some specific information ("credentials") returned by the identiy provider. There are different types of "credentials" depending on the protocols:
+To start the authentication process with Facebook for example, the "redirect" method of the FacebookClient client must be called to redirect the user to the identity provider for authentication. After a successful authentication, the user is redirected back to the callback url of the application on which the "getCredentials" must be called to retrieve some specific information ("credentials") returned by the identity provider. There are different types of "credentials" depending on the protocols:
 
 <img src="http://www.pac4j.org/img/hierarchie_credentials.png" />
 
-With these "credentials", the application finally retrieves the profile of the authenticated user by calling the "getUserProfile" method. Here again, we have a complete hierachy of profils:
+With these "credentials", the application finally retrieves the profile of the authenticated user by calling the "getUserProfile" method. Here again, we have a complete hierarchy of profiles:
 
 <img src="http://www.pac4j.org/img/hierarchie_profils.png" />
 
@@ -277,9 +277,9 @@ This library will be built on the last version of the "pac4j-core" module, which
       <version>1.5.0</version>
     </dependency>
 
-You will need to use the "org.pac4j.core.client.Clients" class (notice the "s" at the end of the name) which allows to gather several clients on the same callback url (otherwise we would need several callback urls: /callbackFacebook, /callbackTwitter, /callbackGoogle,.. which would make things be more complicated).
+You will need to use the "org.pac4j.core.client.Clients" class (notice the "s" at the end of the name) which allows to gather several clients on the same callback url (otherwise we would need several callback urls: /callbackFacebook, /callbackTwitter, /callbackGoogle,.. which would make things more complicated).
 
-The pac4j library interact with the HTTP requests/responses through the "org.pac4j.core.context.WebContext" interface, which represents the current web context. The J2E implementation is provided by the "org.pac4j.core.context.J2EContext" class, but you may need to create your own implementation, like for example:
+The pac4j library interacts with the HTTP requests/responses through the "org.pac4j.core.context.WebContext" interface, which represents the current web context. The J2E implementation is provided by the "org.pac4j.core.context.J2EContext" class, but you may need to create your own implementation, like for example:
 - the "io.buji.pac4j.ShiroWebContext" context dedicated to Shiro;
 - the "org.pac4j.play.java.JavaWebContext" specific to the Play framework using the Java language.
 
@@ -338,7 +338,7 @@ For Spring Security, the "ClientAuthenticationEntryPoint" entry point (called wh
 
 After a successful authentication, the user is redirected to the callback url of the application where the appropriate pac4j implementation must retrieve the "credentials" and the user profile by using the "Clients" and the "getCredentials" and "getUserProfile" methods.
 
-For J2E, it's the "CallbackFilter" filter which performs these actions and initialize the security context (with the user profile):
+For J2E, it's the "CallbackFilter" filter which performs these actions and initializes the security context (with the user profile):
 
     public class CallbackFilter extends ClientsConfigFilter {
     
@@ -377,7 +377,7 @@ For J2E, it's the "CallbackFilter" filter which performs these actions and initi
       }
     }
 
-For Spring Security, the retrieval of the "credentials" and the user profile is done in two steps through the appropriate filter and provider.
+For Spring Security, the retrieval of the "credentials" and the "user profile" is done in two steps through the appropriate filter and provider.
 
 To create your own pac4j implementation for your framework, you must therefore provide the required mechanisms to protect urls and finish the authentication process.
 
@@ -387,7 +387,7 @@ It's always pretty complicated to secure an application with the latest "modern"
 
 Get your life easier and use pac4j to handle all your authentications for all your platforms.
 
-So? Did we did integrate with OAuth, OpenID... in less than 5 minutes? With all the required identifiers and urls, I think it's completely feasible. But now it's up to you to do it.
+So? Did we did integrate with OAuth, OpenID... in less than 5 minutes? With all the required identifiers and urls, I think it's completely feasible. But now it's time to do it yourself.
 
 In all cases, the pac4j team is very reactive and will be happy to answer any question. Don't hesitate to browse the site and open a ticket.
 
