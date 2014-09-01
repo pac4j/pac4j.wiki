@@ -1,5 +1,11 @@
 The version **1.5.1** is the last release of the project.
 
+*pac4j-1.6.0-SNAPSHOT*:
+- SAML improvments
+- CAS client update (security fix)
+- new Google App Engine module
+- Support for Yahoo through OpenID
+
 *pac4j 1.5.1*
 - add Bitbucket support
 
