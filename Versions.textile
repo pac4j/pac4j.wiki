@@ -7,6 +7,7 @@ The version **1.5.1** is the last release of the project.
 - New Google App Engine module
 - Support for Yahoo with OpenID
 - Upgrade to Java 6
+- Support for ORCiD (OAuth)
 
 *pac4j 1.5.1*
 - add Bitbucket support
