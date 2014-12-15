@@ -1,0 +1,1 @@
+<img src="http://www.pac4j.org/img/sequence_diagram.jpg" />
