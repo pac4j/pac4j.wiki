@@ -1,1 +1,1 @@
-![CAS flow](//www.pac4j.org/img/sequence_diagram.jpg)
+![CAS flow](http://www.pac4j.org/img/sequence_diagram.jpg)
