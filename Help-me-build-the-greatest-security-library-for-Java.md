@@ -30,6 +30,6 @@ Or contact me: leleuj@gmail.com
 
 Join us!
 
-Thanks.
-Best regards,
+Thanks. 
+Best regards,  
 Jérôme Leleu
