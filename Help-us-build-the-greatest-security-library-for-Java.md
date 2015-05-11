@@ -12,7 +12,7 @@ I'm the creator and main developer of `pac4j` and this is a call for contributor
 
 `pac4j` libraries are very similar in their use and even in their implementations, whether the frameworks use handlers, filters, routes... Only two filters: one to protect a resource and one to finish the authentication process.
 
-The roadmap ahead is promising: while `pac4j` was primarily focused on stateful mechanisms, it should be fairly straightforward to address stateless authentications for REST web services, as well as to support authorizations.
+The roadmap ahead is promising: while `pac4j` was primarily focused on stateful mechanisms, it should be fairly straightforward to address stateless authentications for REST web services, as well as to support authorizations or whatever you may think of.
 
 Maintaining and developing everything is a tremendous job and that's why we are looking for regular committers. To bring `pac4j` to the next level: to make it the *greatest security library for Java*!
 
