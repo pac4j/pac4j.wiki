@@ -1,4 +1,4 @@
-### The [big picture](/pac4j/pac4j/wiki/The-big-picture)
+### The [big picture](/pac4j/pac4j/wiki/The-big-picture) of pac4j
 
 ### Understand the [authentication flows](/pac4j/pac4j/wiki/Authentication-flows)
 
