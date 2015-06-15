@@ -6,4 +6,6 @@
 
 ### The [technical components](/pac4j/pac4j/wiki/Technical-components) of `pac4j`
 
+### The [tests strategy](/pac4j/pac4j/wiki/Tests)
+
 ### [Release notes](/pac4j/pac4j/wiki/Versions)
