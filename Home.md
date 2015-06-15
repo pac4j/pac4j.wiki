@@ -1,1 +1,1 @@
-[Understand the authentication flows](/pac4j/pac4j/wiki/Authentication-flows)
+### [Understand the authentication flows](/pac4j/pac4j/wiki/Authentication-flows)
