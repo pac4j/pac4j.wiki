@@ -5,10 +5,14 @@ The `pac4j`Maven project is composed of 9 modules:
 This is the core module of the project with the core classes/interfaces:
 
 * the *Client* interface is the **main API of the project** as it defines the mechanism that all clients must follow: redirect(WebContext,boolean, boolean), getCredentials(WebContext) and getUserProfile(Credentials,WebContext)
+* the *Clients* class is used to gather all clients on the same callback url (for stateful / indirect clients)
 * the *Credentials* class is the base class for all credentials
 * the *UserProfile* class is the base class for all user profiles (it is associated with attributes definition and converters)
 * the *CommonProfile* class inherits from the *UserProfile* class and implements all the common getters that profiles must have (getFirstName(), getEmail()...)
-* the *WebContext* interface represents a web context which can be implemented in a J2E or another environment.
+* the *ProfileManager* interface is to be implemented to manage the user profile in the appropriate environment
+* the *WebContext* interface represents a web context which can be implemented in a J2E or another environment
+* the *AuthorizationGenerator* is an interface to generate roles and permissions from a user profile
+* the *Authorizer* class is a generic interface to grant check if a user profile is authorized or not.
 
 #### pac4j-oauth
 
@@ -34,9 +38,13 @@ This module is based on the **pac4j-core** module and the [Jasig CAS client](htt
 
 This module is dedicated to HTTP protocol support:
 
-* the *FormClient* & *BasicAuthClient* classes are the client for form and basic auth authentications
-* the *UsernamePasswordCredentials* class is the username/password credentials in HTTP support
-* the *HttpProfile* class is the user profile returned by the *FormClient* and *BasicAuthClient*.
+* the *FormClient* & *IndirectBasicAuthClient* classes are the clients for the stateful form and basic auth authentications
+* the *BasicAuthClient*, *HeaderClient*, *ParameterClient* and *IpClient* classes are the clients for direct / stateless authentications based on basic auth, HTTP header, GET/POST parameter or the IP address
+* the *BasicAuthExtractor*, *FormExtractor*, *IpExtractor*, *HeaderExtractor* and *ParameterExtractor* are the classes used by the clients to extract the right credentials from the HTTP request
+* the *UsernamePasswordCredentials* class is the username/password credentials while the *TokenCredentials* class represents a String credentials (both inherit from *HttpCredentials*)
+* the *IpAuthenticator* class validate the IP address based on a regexp (it inherits from *Authenticator*)
+* the *AuthenticatorProfileCreator* class retrieves the user profile saved by an *Authenticator* (it inherits from the *ProfileCreator*)
+* the *HttpProfile* class is the user profile returned by all HTTP clients.
 
 This module is based on the **pac4j-core** module and the [commons-codec](http://commons.apache.org/codec/) library.
 
