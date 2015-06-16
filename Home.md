@@ -4,6 +4,8 @@
 
 ### The available [clients](/pac4j/pac4j/wiki/Clients) for authentication
 
+### Browse [code samples](/pac4j/pac4j/wiki/Code-samples)
+
 ### The [technical components](/pac4j/pac4j/wiki/Technical-components) of `pac4j`
 
 ### The [tests strategy](/pac4j/pac4j/wiki/Tests)
