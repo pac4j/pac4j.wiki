@@ -18,10 +18,14 @@
 <tr><td>Bitbucket</td><td>OAuth 1.0</td><td>pac4j-oauth</td><td>BitbucketClient / BitbucketProfile</td></tr>
 <tr><td>ORCiD</td><td>OAuth 2.0</td><td>pac4j-oauth</td><td>OrcidClient / OrcidProfile</td></tr>
 <tr><td>Strava</td><td>OAuth 2.0</td><td>pac4j-oauth</td><td>StravaClient / StravaProfile</td></tr>
-<tr><td>Web sites with basic auth authentication</td><td>HTTP</td><td>pac4j-http</td><td>BasicAuthClient / HttpProfile</td></tr>
+<tr><td>Web sites with basic auth authentication</td><td>HTTP</td><td>pac4j-http</td><td>IndirectBasicAuthClient / HttpProfile</td></tr>
 <tr><td>Web sites with form authentication</td><td>HTTP</td><td>pac4j-http</td><td>FormClient / HttpProfile</td></tr>
 <tr><td>Yahoo</td><td>OpenID</td><td>pac4j-openid</td><td>YahooOpenIdClient / YahooOpenIdProfile</td></tr>
 <tr><td>SAML Identity Provider</td><td>SAML 2.0</td><td>pac4j-saml</td><td>Saml2Client / Saml2Profile</td></tr>
 <tr><td>Google App Engine User Service</td><td>Gae User Service Mechanism</td><td>pac4j-gae</td><td>GaeUserServiceClient / GaeUserServiceProfile</td></tr>
 <tr><td>OpenID Connect Provider</td><td>OpenID Connect 1.0</td><td>pac4j-oidc</td><td>OidcClient / OidcProfile</td></tr>
+<tr><td>Web sites supporting direct basic auth authentication</td><td>HTTP</td><td>pac4j-http</td><td>BasicAuthClient / HttpProfile</td></tr>
+<tr><td>Web sites with IP address authentication</td><td>HTTP</td><td>pac4j-http</td><td>IpClient / HttpProfile</td></tr>
+<tr><td>Web sites supporting header authentication</td><td>HTTP</td><td>pac4j-http</td><td>HeaderClient / HttpProfile</td></tr>
+<tr><td>Web sites supporting parameter authentication</td><td>HTTP</td><td>pac4j-http</td><td>ParameterClient / HttpProfile</td></tr>
 </table>
