@@ -1,5 +1,5 @@
 <table>
-<tr><th>Provider</th><th>Protocol</th><th>Module</th><th>Client / profiles classes</th></tr>
+<tr><th>Provider</th><th>Protocol</th><th>Module</th><th>Classes</th></tr>
 <tr><td>CAS server</td><td>CAS</td><td>pac4j-cas</td><td>CasClient & CasProxyReceptor / CasProfile</td></tr>
 <tr><td>CAS server using OAuth Wrapper</td><td>OAuth 2.0</td><td>pac4j-oauth</td><td>CasOAuthWrapperClient / CasOAuthWrapperProfile</td></tr>
 <tr><td>DropBox</td><td>OAuth 1.0</td><td>pac4j-oauth</td><td>DropBoxClient / DropBoxProfile</td></tr>
