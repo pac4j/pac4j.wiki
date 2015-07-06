@@ -1,5 +1,7 @@
 ### The [big picture](/pac4j/pac4j/wiki/The-big-picture) of `pac4j`
 
+### The [roadmap](/pac4j/pac4j/wiki/Roadmap)
+
 ### Understanding the [authentication flows](/pac4j/pac4j/wiki/Authentication-flows)
 
 ### The available [clients](/pac4j/pac4j/wiki/Clients) for authentication
