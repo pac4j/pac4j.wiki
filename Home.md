@@ -1,6 +1,6 @@
 ### The [big picture](/pac4j/pac4j/wiki/The-big-picture) of `pac4j`
 
-### The [roadmap](/pac4j/pac4j/wiki/Roadmap)
+### The [roadmap](/pac4j/pac4j/wiki/Roadmap) of `pac4j`
 
 ### Understanding the [authentication flows](/pac4j/pac4j/wiki/Authentication-flows)
 
