@@ -9,6 +9,6 @@ The core will always be managed by me (@leleuj) and the pac4j core developers.
 
 Between versions 1.0 and 1.7, `pac4j` has gained more and more supports for various protocols: CAS, OAuth, SAML, OpenId (Connect), HTTP and GAE which all follow the same mechanism: redirect the user to the identity provider for authentication and finish the authentication process when the user is redirected back to the application.
 
-Currently, **we are working on the new version 1.8 which will support REST calls**, meaning that direct credentials are provided along the HTTP request (no redirection to an identity provider). JWT support is done and LDAP, database supports will be added soon. The first implementation libraries will be upgraded to this new version 1.8.
+Currently, we are working on the **new version 1.8 which will support REST calls and authorizations**, meaning that direct credentials are provided along the HTTP request (no redirection to an identity provider). JWT support is done and LDAP, database supports will be added soon. The first implementation libraries will be upgraded to this new version 1.8.
 
 Any help on the core or on any implementation library will be appreciated.
