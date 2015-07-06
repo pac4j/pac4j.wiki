@@ -1,4 +1,5 @@
 Things are fairly simple and always the same for each and new version:
+
 1) we upgrade / improve the core: pac4j-* libraries -> [pac4j](https://github.com/pac4j/pac4j)
 2) then we / specific developer communities update the implementation libraries: *-pac4j libraries -> [play-pac4j](https://github.com/pac4j/play-pac4j), [spark-pac4j](https://github.com/pac4j/spark-pac4j), [j2e-pac4j](https://github.com/pac4j/j2e-pac4j)...
 
