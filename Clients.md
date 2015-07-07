@@ -28,4 +28,5 @@
 <tr><td>Web sites with IP address authentication</td><td>HTTP</td><td>pac4j-http</td><td>IpClient / HttpProfile</td></tr>
 <tr><td>Web sites supporting header authentication</td><td>HTTP</td><td>pac4j-http</td><td>HeaderClient / HttpProfile</td></tr>
 <tr><td>Web sites supporting parameter authentication</td><td>HTTP</td><td>pac4j-http</td><td>ParameterClient / HttpProfile</td></tr>
+<tr><td>JWT generation / authentication</td><td>HTTP</td><td>pac4j-jwt</td><td>JwtGenerator / JwtAuthenticator</td></tr>
 </table>
