@@ -125,21 +125,19 @@ For integrating an application with a SAML2 Identity Provider server, you should
     //Generate a keystore for all signature and encryption stuff:
     keytool -genkeypair -alias pac4j-demo -keypass pac4j-demo-passwd -keystore samlKeystore.jks -storepass pac4j-demo-passwd -keyalg RSA -keysize 2048 -validity 3650
 
+    // define the configuration
+    SAML2ClientConfiguration cfg = new SAML2ClientConfiguration("resource:samlKeystore.jks", "pac4j-demo-passwd", "pac4j-demo-passwd", "resource:testshib-providers.xml");
+    cfg.setMaximumAuthenticationLifetime(3600);
+    cfg.setServiceProviderEntityId("urn:mace:saml:pac4j.org");
+    cfg.setServiceProviderMetadataPath(new File("target", "sp-metadata.xml").getAbsolutePath());
     // declare the client
-    Saml2Client client = new Saml2Client();
-    // configure keystore
-    client.setKeystorePath("samlKeystore.jks");
-    client.setKeystorePassword("pac4j-demo-passwd");
-    client.setPrivateKeyPassword("pac4j-demo-passwd");
-    // Configure a file containing the Identity Provider (IDP) metadata.
-    // It is the IDP's responsibility to make its metadata freely accessible.
-    client.setIdpMetadataPath("testshib-providers.xml");
+    Saml2Client client = new Saml2Client(cfg);
     // Configure the callback url either directly or with the Clients container
     // The callback url will be the SP entity ID
     client.setCallbackUrl("http://localhost:8080/callback");
 
     // generate pac4j SAML2 Service Provider metadata to import on Identity Provider side
-    String spMetadata = client.printClientMetadata();
+    String spMetadata = client.getServiceProviderMetadataResolver().getMetadata();
 
     // send the user to the Identity Provider server for authentication
     WebContext context = new J2EContext(request, response);
