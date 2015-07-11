@@ -25,7 +25,8 @@
 <tr><td>Google App Engine User Service</td><td>Gae User Service Mechanism</td><td>pac4j-gae</td><td>GaeUserServiceClient / GaeUserServiceProfile</td></tr>
 <tr><td>OpenID Connect Provider</td><td>OpenID Connect 1.0</td><td>pac4j-oidc</td><td>OidcClient / OidcProfile</td></tr>
 <tr><td>Web sites supporting direct basic auth authentication</td><td>HTTP</td><td>pac4j-http</td><td>BasicAuthClient / HttpProfile</td></tr>
-<tr><td>Web sites with IP address authentication</td><td>HTTP</td><td>pac4j-http</td><td>IpClient / IpRegexpAuthenticator / HttpProfile</td></tr>
+<tr><td>Web sites with IP address authentication</td><td>HTTP</td><td>pac4j-http</td><td>IpClient / HttpProfile</td></tr>
+<tr><td>IP regexp authentication</td><td>HTTP</td><td>pac4j-http</td><td>IpRegexpAuthenticator</td></tr>
 <tr><td>Web sites supporting header authentication</td><td>HTTP</td><td>pac4j-http</td><td>HeaderClient / HttpProfile</td></tr>
 <tr><td>Web sites supporting parameter authentication</td><td>HTTP</td><td>pac4j-http</td><td>ParameterClient / HttpProfile</td></tr>
 <tr><td>JWT generation / authentication</td><td>HTTP</td><td>pac4j-jwt</td><td>JwtGenerator / JwtAuthenticator</td></tr>
