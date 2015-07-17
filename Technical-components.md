@@ -91,6 +91,15 @@ This module is dedicated to OpenID Connect 1.0 support:
 
 This module is based on the **pac4j-core** module and the excellent [Nimbus OAuth 2.0 SDK with OpenID Connect extensions](http://connect2id.com/products/nimbus-oauth-openid-connect-sdk).
 
+#### pac4j-jwt
+
+This module is made for JWT generation and authentication:
+
+* the *JwtGenerator* generates a JWT token from a user profile
+* the *JwtAuthenticator* authenticates a JWT token and returns the corresponding user profile.
+
+This module is based on the **pac4j-core** module and the [Nimbus JOSE JWT library](http://connect2id.com/products/nimbus-jose-jwt).
+
 #### pac4j-test-cas
 
 This module is made to test CAS support in `pac4j`.
