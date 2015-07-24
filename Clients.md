@@ -30,4 +30,6 @@
 <tr><td>Web sites supporting header authentication</td><td nowrap>pac4j-http</td><td>HeaderClient / HttpProfile</td></tr>
 <tr><td>Web sites supporting parameter authentication</td><td nowrap>pac4j-http</td><td>ParameterClient / HttpProfile</td></tr>
 <tr><td>JWT generation / authentication</td><td nowrap>pac4j-jwt</td><td>JwtGenerator / JwtAuthenticator</td></tr>
+<tr><td>LDAP authentication</td><td nowrap>pac4j-ldap</td><td>LdapAuthenticator / LdapProfile</td></tr>
+<tr><td>Relational DB authentication</td><td nowrap>pac4j-sql</td><td>DbAuthenticator / DbProfile</td></tr>
 </table>
