@@ -1,6 +1,6 @@
 <table>
 <tr><th>Provider</th><th>Module</th><th>Classes</th></tr>
-<tr><td>CAS server</td><td>pac4j-cas</td><td>CasClient & CasProxyReceptor / CasProfile</td></tr>
+<tr><td>CAS server</td><td nowrap>pac4j-cas</td><td>CasClient & CasProxyReceptor / CasProfile</td></tr>
 <tr><td>CAS server using OAuth Wrapper</td><td>pac4j-oauth</td><td>CasOAuthWrapperClient / CasOAuthWrapperProfile</td></tr>
 <tr><td>DropBox</td><td>pac4j-oauth</td><td>DropBoxClient / DropBoxProfile</td></tr>
 <tr><td>Facebook</td><td>pac4j-oauth</td><td>FacebookClient / FacebookProfile</td></tr>
