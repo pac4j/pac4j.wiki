@@ -1,35 +1,34 @@
-<table>
-<tr><th>Authentication mechanism</th><th>Module</th><th>Classes</th></tr>
-<tr><td>CAS server</td><td nowrap>pac4j-cas</td><td>CasClient & CasProxyReceptor / CasProfile</td></tr>
-<tr><td>CAS server using OAuth Wrapper</td><td nowrap>pac4j-oauth</td><td>CasOAuthWrapperClient / CasOAuthWrapperProfile</td></tr>
-<tr><td>DropBox</td><td nowrap>pac4j-oauth</td><td>DropBoxClient / DropBoxProfile</td></tr>
-<tr><td>Facebook</td><td nowrap>pac4j-oauth</td><td>FacebookClient / FacebookProfile</td></tr>
-<tr><td>Odnoklassniki</td><td nowrap>pac4j-oauth</td><td>OkClient/ OkProfile</td></tr>
-<tr><td>GitHub</td><td nowrap>pac4j-oauth</td><td>GitHubClient / GitHubProfile</td></tr>
-<tr><td>Google</td><td nowrap>pac4j-oauth</td><td>Google2Client / Google2Profile</td></tr>
-<tr><td>LinkedIn</td><td nowrap>pac4j-oauth</td><td>LinkedInClient & LinkedIn2Client / LinkedInProfile & LinkedIn2Profile</td></tr>
-<tr><td>Twitter</td><td nowrap>pac4j-oauth</td><td>TwitterClient / TwitterProfile</td></tr>
-<tr><td>Windows Live</td><td nowrap>pac4j-oauth</td><td>WindowsLiveClient / WindowsLiveProfile</td></tr>
-<tr><td>WordPress</td><td nowrap>pac4j-oauth</td><td>WordPressClient / WordPressProfile</td></tr>
-<tr><td>Yahoo</td><td nowrap>pac4j-oauth</td><td>YahooClient / YahooProfile</td></tr>
-<tr><td>PayPal</td><td nowrap>pac4j-oauth</td><td>PayPalClient / PayPalProfile</td></tr>
-<tr><td>Vk</td><td nowrap>pac4j-oauth</td><td>VkClient / VkProfile</td></tr>
-<tr><td>Foursquare</td><td nowrap>pac4j-oauth</td><td>FoursquareClient / FoursquareProfile</td></tr>
-<tr><td>Bitbucket</td><td nowrap>pac4j-oauth</td><td>BitbucketClient / BitbucketProfile</td></tr>
-<tr><td>ORCiD</td><td nowrap>pac4j-oauth</td><td>OrcidClient / OrcidProfile</td></tr>
-<tr><td>Strava</td><td nowrap>pac4j-oauth</td><td>StravaClient / StravaProfile</td></tr>
-<tr><td>Web sites with basic auth authentication</td><td nowrap>pac4j-http</td><td>IndirectBasicAuthClient / HttpProfile</td></tr>
-<tr><td>Web sites with form authentication</td><td nowrap>pac4j-http</td><td>FormClient / HttpProfile</td></tr>
-<tr><td>Yahoo</td><td nowrap>pac4j-openid</td><td>YahooOpenIdClient / YahooOpenIdProfile</td></tr>
-<tr><td>SAML Identity Provider</td><td nowrap>pac4j-saml</td><td>Saml2Client / Saml2Profile</td></tr>
-<tr><td>Google App Engine User Service</td><td nowrap>pac4j-gae</td><td>GaeUserServiceClient / GaeUserServiceProfile</td></tr>
-<tr><td>OpenID Connect Provider</td><td nowrap>pac4j-oidc</td><td>OidcClient / OidcProfile</td></tr>
-<tr><td>Web sites supporting direct basic auth authentication</td><td nowrap>pac4j-http</td><td>BasicAuthClient / HttpProfile</td></tr>
-<tr><td>Web sites with IP address authentication</td><td nowrap>pac4j-http</td><td>IpClient / HttpProfile</td></tr>
-<tr><td>IP regexp authentication</td><td nowrap>pac4j-http</td><td>IpRegexpAuthenticator</td></tr>
-<tr><td>Web sites supporting header authentication</td><td nowrap>pac4j-http</td><td>HeaderClient / HttpProfile</td></tr>
-<tr><td>Web sites supporting parameter authentication</td><td nowrap>pac4j-http</td><td>ParameterClient / HttpProfile</td></tr>
-<tr><td>JWT generation / authentication</td><td nowrap>pac4j-jwt</td><td>JwtGenerator / JwtAuthenticator</td></tr>
-<tr><td>LDAP authentication</td><td nowrap>pac4j-ldap</td><td>LdapAuthenticator / LdapProfile</td></tr>
-<tr><td>Relational DB authentication</td><td nowrap>pac4j-sql</td><td>DbAuthenticator / DbProfile</td></tr>
-</table>
+| Authentication mechanism | Module | Classes
+|--------------------------|--------|--------
+| CAS server | pac4j-cas | CasClient & CasProxyReceptor / CasProfile
+| CAS server using OAuth Wrapper | pac4j-oauth | CasOAuthWrapperClient / CasOAuthWrapperProfile
+| DropBox | pac4j-oauth | DropBoxClient / DropBoxProfile
+| Facebook | pac4j-oauth | FacebookClient / FacebookProfile
+| Odnoklassniki | pac4j-oauth | OkClient/ OkProfile
+| GitHub | pac4j-oauth | GitHubClient / GitHubProfile
+| Google | pac4j-oauth | Google2Client / Google2Profile
+| LinkedIn | pac4j-oauth | LinkedInClient & LinkedIn2Client / LinkedInProfile & LinkedIn2Profile
+| Twitter | pac4j-oauth | TwitterClient / TwitterProfile
+| Windows Live | pac4j-oauth | WindowsLiveClient / WindowsLiveProfile
+| WordPress | pac4j-oauth | WordPressClient / WordPressProfile
+| Yahoo | pac4j-oauth | YahooClient / YahooProfile
+| PayPal | pac4j-oauth | PayPalClient / PayPalProfile
+| Vk | pac4j-oauth | VkClient / VkProfile
+| Foursquare | pac4j-oauth | FoursquareClient / FoursquareProfile
+| Bitbucket | pac4j-oauth | BitbucketClient / BitbucketProfile
+| ORCiD | pac4j-oauth | OrcidClient / OrcidProfile
+| Strava | pac4j-oauth | StravaClient / StravaProfile
+| Web sites with basic auth authentication | pac4j-http | IndirectBasicAuthClient / HttpProfile
+| Web sites with form authentication | pac4j-http | FormClient / HttpProfile
+| Yahoo | pac4j-openid | YahooOpenIdClient / YahooOpenIdProfile
+| SAML Identity Provider | pac4j-saml | Saml2Client / Saml2Profile
+| Google App Engine User Service | pac4j-gae | GaeUserServiceClient / GaeUserServiceProfile
+| OpenID Connect Provider | pac4j-oidc | OidcClient / OidcProfile
+| Web sites supporting direct basic auth authentication | pac4j-http | BasicAuthClient / HttpProfile
+| Web sites with IP address authentication | pac4j-http | IpClient / HttpProfile
+| IP regexp authentication | pac4j-http | IpRegexpAuthenticator
+| Web sites supporting header authentication | pac4j-http | HeaderClient / HttpProfile
+| Web sites supporting parameter authentication | pac4j-http | ParameterClient / HttpProfile
+| JWT generation / authentication | pac4j-jwt | JwtGenerator / JwtAuthenticator
+| LDAP authentication | pac4j-ldap | LdapAuthenticator / LdapProfile
+| Relational DB authentication | pac4j-sql | DbAuthenticator / DbProfile
