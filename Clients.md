@@ -32,3 +32,4 @@
 | JWT generation / authentication | pac4j-jwt | JwtGenerator / JwtAuthenticator
 | LDAP authentication | pac4j-ldap | LdapAuthenticator / LdapProfile
 | Relational DB authentication | pac4j-sql | DbAuthenticator / DbProfile
+| MongoDB authentication | pac4j-mongo | MongoAuthenticator / MongoProfile
