@@ -4,7 +4,7 @@ The `pac4j` Maven project is composed of 13 modules.
 
 This is the core module of the project with the core classes/interfaces:
 
-* the `Client` interface is the **main API of the project** as it defines the mechanism that all clients must follow: redirect(WebContext,boolean, boolean), getCredentials(WebContext) and getUserProfile(Credentials,WebContext)
+* the `Client` interface is the **main API of the project** as it defines the mechanism that all clients must follow: `redirect(WebContext,boolean, boolean)`, `getCredentials(WebContext)` and `getUserProfile(Credentials,WebContext)`
 * the `Clients` class is used to gather all clients (on the same callback url for stateful / indirect clients)
 * the `Credentials` class is the base class for all credentials
 * the `UserProfile` class is the base class for all user profiles (it is associated with attributes definition and converters)
