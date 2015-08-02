@@ -8,7 +8,7 @@ This is the core module of the project with the core classes/interfaces:
 * the `Clients` class is used to gather all clients (on the same callback url for stateful / indirect clients)
 * the `Credentials` class is the base class for all credentials
 * the `UserProfile` class is the base class for all user profiles (it is associated with attributes definition and converters)
-* the `CommonProfile` class inherits from the `UserProfile` class and implements all the common getters that profiles must have (getFirstName(), getEmail()...)
+* the `CommonProfile` class inherits from the `UserProfile` class and implements all the common getters that profiles must have (`getFirstName()`, `getEmail()`...)
 * the `ProfileManager` class manages the user profile using the web context
 * the `WebContext` interface represents a web context which can be implemented in a J2E or another environment
 * the `AuthorizationGenerator` is an interface to implement to compute roles and permissions from a user profile
