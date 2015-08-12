@@ -1,5 +1,8 @@
 The version **1.7.0** is the last release of the project.
 
+*pac4j 1.7.1*:
+- the SAML support is improved, but unfortunately, it only works in J2E environment (j2e-pac4j and spring-security-pac4j libraries)
+
 *pac4j 1.7.0*:
 - Improve roles management
 - Remove Google OpenID support
