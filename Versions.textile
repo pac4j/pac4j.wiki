@@ -1,4 +1,15 @@
-The version **1.7.0** is the last release of the project.
+The version **1.7.1** is the last release of the project.
+
+*pac4j 1.8.0*:
+- Support REST authentication (basic auth, request parameter, request header, IP)
+- Support CAS REST authentication
+- New authentication mechanisms (JWT, LDAP, RDBMS, MongoDB)
+- AJAX requests are automatically detected
+- Arbitrary attributes are allowed on profiles (even with a definition)
+- Upgrade SAML support
+- Handle authorizations
+- Bring default guidelines (DefaultClientFinder, DefaulutAuthorizerBuilder...)
+- Add ok.ru support
 
 *pac4j 1.7.1*:
 - the SAML support is improved, but unfortunately, it only works in J2E environment (j2e-pac4j and spring-security-pac4j libraries)
