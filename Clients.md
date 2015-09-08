@@ -33,3 +33,4 @@
 | LDAP authentication | pac4j-ldap | LdapAuthenticator / LdapProfile
 | Relational DB authentication | pac4j-sql | DbAuthenticator / DbProfile
 | MongoDB authentication | pac4j-mongo | MongoAuthenticator / MongoProfile
+| Stormpath authentication | pac4j-stormpath | StormpathAuthenticator / StormpathProfile
