@@ -3,7 +3,7 @@ The version **1.7.1** is the last release of the project.
 *pac4j 1.8.0*:
 - Support REST authentication (basic auth, request parameter, request header, IP)
 - Support CAS REST authentication
-- New authentication mechanisms (JWT, LDAP, RDBMS, MongoDB)
+- New authentication mechanisms (JWT, LDAP, RDBMS, MongoDB, Stormpath)
 - AJAX requests are automatically detected
 - Arbitrary attributes are allowed on profiles (even with a definition)
 - Upgrade SAML support
