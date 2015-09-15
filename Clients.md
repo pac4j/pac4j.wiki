@@ -1,3 +1,5 @@
+Here are all available authentication mechanisms (`Client`s and `Authenticator`s):
+
 | Authentication mechanism | Module | Classes
 |--------------------------|--------|--------
 | CAS server | pac4j-cas | CasClient & CasProxyReceptor / CasProfile
