@@ -4,9 +4,9 @@
 
 ### Understanding the [authentication flows](/pac4j/pac4j/wiki/Authentication-flows)
 
-### The available [`Client` and `Authenticator`](/pac4j/pac4j/wiki/Clients) for authentication
+### The available [clients and authenticators](/pac4j/pac4j/wiki/Clients) for authentication
 
-### The available [`Authorizer`](/pac4j/pac4j/wiki/Authorizers) for authentication
+### The available [authorizers](/pac4j/pac4j/wiki/Authorizers) for authentication
 
 ### The [technical components](/pac4j/pac4j/wiki/Technical-components) of `pac4j`
 
