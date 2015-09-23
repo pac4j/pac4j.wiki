@@ -1,6 +1,6 @@
 `Authorizer`s are made to check authorizations on the user profile and/or the web context.
 
-To check roles and permissions on the user profile, you first need to compute them by creating an [`AuthorizationGenerator`](https://github.com/pac4j/pac4j/blob/master/org/pac4j/core/authorization/AuthorizationGenerator) and attaching it to the appropriate `Client` (using the addAuthorizationGenerator method).
+To check roles and permissions on the user profile, you first need to compute them by creating an [`AuthorizationGenerator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/AuthorizationGenerator.java) and attaching it to the appropriate `Client` (using the addAuthorizationGenerator method).
 
 Available `Authorizer`s:
 
