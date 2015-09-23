@@ -1,18 +1,20 @@
-The `pac4j` Maven project is composed of 13 modules.
+The `pac4j` Maven project is composed of 14 modules.
 
 #### pac4j-core:
 
 This is the core module of the project with the core classes/interfaces:
 
-* the `Client` interface is the **main API of the project** as it defines the mechanism that all clients must follow: `redirect(WebContext,boolean, boolean)`, `getCredentials(WebContext)` and `getUserProfile(Credentials,WebContext)`
-* the `Clients` class is used to gather all clients (on the same callback url for stateful / indirect clients)
-* the `Credentials` class is the base class for all credentials
-* the `UserProfile` class is the base class for all user profiles (it is associated with attributes definition and converters)
-* the `CommonProfile` class inherits from the `UserProfile` class and implements all the common getters that profiles must have (`getFirstName()`, `getEmail()`...)
-* the `ProfileManager` class manages the user profile using the web context
-* the `WebContext` interface represents a web context which can be implemented in a J2E or another environment
-* the `AuthorizationGenerator` is an interface to implement to compute roles and permissions from a user profile
-* the `Authorizer` class is a generic interface to implement to grant check if a user profile is authorized or not.
+* the [`Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/Client.java) interface is the **main API of the project** as it defines the contract that all clients must follow: `redirect(WebContext,boolean)`, `getCredentials(WebContext)` and `getUserProfile(Credentials,WebContext)`. A client is an authentication mechanism, it is responsible for starting the authentication process (indirect / stateful: `IndirectClient`) and then getting the credentials and the user profile (UI use case) or directly (direct / stateless: `DirectClient`) getting and validating credentials and getting the user profile (web services use case). A hierarchy of clients exists: `FacebookClient`, `CasClient`...
+* the [`Clients`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/Clients.java) class is used to gather all clients (on the same callback url for stateful / indirect clients)
+* the [`Credentials`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/Credentials.java) class is the base class for all credentials. A hierarchy of credentials exists: `CasCredentials`, `Saml2Credentials`, `UsernamePasswordCredentials`...
+* the [`UserProfile`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/UserProfile.java) class is the base class for all user profiles (it is associated with attributes definition and converters). A hierarchy of user profiles exists: `CommonProfile`, `OAuth20Profile`, `FacebookProfile`... The `CommonProfile` class inherits from the `UserProfile` class and implements all the common getters that profiles must have (`getFirstName()`, `getEmail()`...)
+* [`AttributesDefinition`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/AttributesDefinition.java): it's the attributes definition for a specific type of profile
+* the [`ProfileManager`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/ProfileManager.java) class manages the user profile using the web context: it gets/sets/removes the current user profile
+* the [`WebContext`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/context/WebContext.java) interface represents a web context which can be implemented in J2E or another environment: it represents the current HTTP request response and session, regardless of the framework
+* the [`AuthorizationGenerator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/AuthorizationGenerator.java) is an interface to implement to compute roles and permissions from a user profile
+* the [`Authorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/Authorizer.java) class is a generic interface to implement to manage authorizations given a user profile and a web context
+* [Config](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/config/Config.java): it's the application configuration composed of clients and authorizers. It can be used with a `ConfigFactory`, a `ConfigBuilder` and a `ConfigSingleton` depending on the framework capabilities.
+
 
 #### pac4j-oauth:
 
@@ -40,10 +42,10 @@ This module is dedicated to HTTP protocol support:
 
 * the `FormClient` & `IndirectBasicAuthClient` classes are the clients for the stateful form and basic auth authentications
 * the `BasicAuthClient`, `HeaderClient`, `ParameterClient` and `IpClient` classes are the clients for direct / stateless authentications based on basic auth, HTTP header, GET/POST parameter or the IP address
-* the `BasicAuthExtractor`, `FormExtractor`, `IpExtractor`, `HeaderExtractor` and `ParameterExtractor` are the classes used by the clients to extract the right credentials from the HTTP request
+* the `BasicAuthExtractor`, `FormExtractor`, `IpExtractor`, `HeaderExtractor` and `ParameterExtractor` are the classes used by the clients to extract the right credentials from the HTTP request. They inherit from the [Extractor](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/credentials/extractor/Extractor.java)
 * the `UsernamePasswordCredentials` class is the username/password credentials while the `TokenCredentials` class represents a String credentials (both inherit from `HttpCredentials`)
-* the `IpAuthenticator` class validate the IP address based on a regexp (it inherits from `Authenticator`)
-* the `AuthenticatorProfileCreator` class retrieves the user profile saved by an `Authenticator` (it inherits from the `ProfileCreator`)
+* the `IpAuthenticator` class validate the IP address based on a regexp (it inherits from `Authenticator`, which is the interface to implement to validate user credentials)
+* the `AuthenticatorProfileCreator` class retrieves the user profile saved by an `Authenticator` (it inherits from the [ProfileCreator](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/profile/creator/ProfileCreator.java) which is the interface to implement to create a user profile from credentials)
 * the `HttpProfile` class is the user profile returned by all HTTP clients.
 
 This module is based on the `pac4j-core` module and the [commons-codec](http://commons.apache.org/codec/) library.
@@ -125,6 +127,15 @@ This module is made to authenticate users from MongoDB:
 * the `MongoProfile` class is returned for a user authenticated from MongoDB.
 
 This module is based on the `pac4j-core` module and the [Java MongoDB driver](http://docs.mongodb.org/ecosystem/drivers/java).
+
+#### pac4j-stormpath:
+
+This module is made to authenticate users via Stormpath:
+
+* the `StormpathAuthenticator` class is an authenticator for username/password which validates the credentials t Stormpath
+* the `StormpathProfile` class is returned for a user authenticated at Stormpath.
+
+This module is based on the `pac4j-core` module and the [Stormpath SDK client](https://github.com/stormpath/stormpath-sdk-java).
 
 #### pac4j-test-cas
 
