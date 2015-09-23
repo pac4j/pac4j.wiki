@@ -32,6 +32,7 @@ Here are all available authentication mechanisms **clients** and **authenticator
 | OpenID Connect Provider | pac4j-oidc | OidcClient / OidcProfile
 | Web services with basic auth authentication | pac4j-http | DirectBasicAuthClient / HttpProfile
 | Web services with IP address authentication | pac4j-http | IpClient / HttpProfile
+| Web services using cookie authentication | pac4j-http | CookieClient / HttpProfile
 | IP regexp authentication | pac4j-http | IpRegexpAuthenticator
 | Web services supporting header authentication | pac4j-http | HeaderClient / HttpProfile
 | Web services supporting parameter authentication | pac4j-http | ParameterClient / HttpProfile
