@@ -31,8 +31,9 @@ This module is based on the `pac4j-core` module, the [scribe-java](https://githu
 This module is dedicated to CAS client support:
 
 * the `CasClient` class is the client for a CAS server (the `CasProxyReceptor` is dedicated to CAS proxy support)
+* the `CasRestFormClient` and the `CasRestBasicAuthClient` are direct clients which perform authentication via the CAS REST API (and generates a `HttpTGTProfile`)
 * the `CasCredentials` class is the credentials for CAS support
-* the `CasProfile` class is the user profile returned by the `CasClient`.
+* the `CasProfile` and `CasProxyProfile` classes are the user profile returned by the `CasClient` and the `CasProxyReceptor`.
 
 This module is based on the `pac4j-core` module and the [Jasig CAS client](https://github.com/Jasig/java-cas-client).
 
@@ -41,8 +42,8 @@ This module is based on the `pac4j-core` module and the [Jasig CAS client](https
 This module is dedicated to HTTP protocol support:
 
 * the `FormClient` & `IndirectBasicAuthClient` classes are the clients for the stateful form and basic auth authentications
-* the `BasicAuthClient`, `HeaderClient`, `ParameterClient` and `IpClient` classes are the clients for direct / stateless authentications based on basic auth, HTTP header, GET/POST parameter or the IP address
-* the `BasicAuthExtractor`, `FormExtractor`, `IpExtractor`, `HeaderExtractor` and `ParameterExtractor` are the classes used by the clients to extract the right credentials from the HTTP request. They inherit from the [Extractor](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/credentials/extractor/Extractor.java)
+* the `BasicAuthClient`, `HeaderClient`, `ParameterClient`, `CookieClient` and `IpClient` classes are the clients for direct / stateless authentications based on basic auth, HTTP header, GET/POST parameter or the IP address
+* the `BasicAuthExtractor`, `FormExtractor`, `IpExtractor`, `HeaderExtractor`, `CookieExtractor` and `ParameterExtractor` are the classes used by the clients to extract the right credentials from the HTTP request. They inherit from the [Extractor](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/credentials/extractor/Extractor.java)
 * the `UsernamePasswordCredentials` class is the username/password credentials while the `TokenCredentials` class represents a String credentials (both inherit from `HttpCredentials`)
 * the `IpAuthenticator` class validate the IP address based on a regexp (it inherits from `Authenticator`, which is the interface to implement to validate user credentials)
 * the `AuthenticatorProfileCreator` class retrieves the user profile saved by an `Authenticator` (it inherits from the [ProfileCreator](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/profile/creator/ProfileCreator.java) which is the interface to implement to create a user profile from credentials)
