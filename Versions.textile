@@ -8,7 +8,7 @@ The version **1.7.1** is the last release of the project.
 - Arbitrary attributes are allowed on profiles (even with a definition)
 - Upgrade SAML support
 - Handle authorizations
-- Bring default guidelines (DefaultClientFinder, DefaulutAuthorizerBuilder...)
+- Bring default guidelines (DefaultClientFinder, DefaulutAuthorizationChecker...)
 - Add ok.ru support
 
 *pac4j 1.7.1*:
