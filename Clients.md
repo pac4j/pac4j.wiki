@@ -13,7 +13,7 @@ Here are all available authentication mechanisms **clients** and **authenticator
 | Odnoklassniki | pac4j-oauth | OkClient/ OkProfile
 | GitHub | pac4j-oauth | GitHubClient / GitHubProfile
 | Google | pac4j-oauth | Google2Client / Google2Profile
-| LinkedIn | pac4j-oauth | LinkedInClient & LinkedIn2Client / LinkedInProfile & LinkedIn2Profile
+| LinkedIn | pac4j-oauth | LinkedIn2Client / LinkedIn2Profile
 | Twitter | pac4j-oauth | TwitterClient / TwitterProfile
 | Windows Live | pac4j-oauth | WindowsLiveClient / WindowsLiveProfile
 | WordPress | pac4j-oauth | WordPressClient / WordPressProfile
