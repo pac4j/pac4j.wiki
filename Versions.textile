@@ -7,6 +7,7 @@ The version **1.7.1** is the last release of the project.
 - AJAX requests are automatically detected
 - Arbitrary attributes are allowed on profiles (even with a definition)
 - Upgrade SAML support
+- Upgrade CAS support (protocol v3, REST API)
 - Handle authorizations (on roles, permissions, CSRF protection...)
 - Bring default guidelines (DefaultClientFinder, DefaulutAuthorizationChecker)
 - Add ok.ru support
