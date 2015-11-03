@@ -1,4 +1,7 @@
-The version **1.8.0** is the last release of the project.
+*pac4j 1.8.1*:
+- More authorizers: IP check, XFrameOptions, ...
+- Providers components for managing path exclusions
+- new AnonymousClient for advanced use cases
 
 *pac4j 1.8.0*:
 - Support REST authentication (basic auth, request parameter, request header, IP, cookie)
