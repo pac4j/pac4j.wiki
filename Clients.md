@@ -76,25 +76,25 @@ In all cases, there is nothing better than taking a look at other clients and au
 To integrate an application with a CAS server, you should use the `org.pac4j.cas.client.CasClient`:
 
 ```java
-    // declare the client
-    CasClient client = new CasClient();
-    // define the client application callback url
-    client.setCallbackUrl("http://myserver/myapp/callbackUrl");
+// declare the client
+CasClient client = new CasClient();
+// define the client application callback url
+client.setCallbackUrl("http://myserver/myapp/callbackUrl");
 ```
 
 For proxy support, the `org.pac4j.cas.client.CasProxyReceptor` class must be used (on the same or new callback url) and declared within the `CasClient` class:
 
 ```java
-    casClient.setCasProxyReceptor(new CasProxyReceptor());
-    // casClient.setAcceptAnyProxy(false);
-    // casClient.setAllowedProxyChains(proxies);
+casClient.setCasProxyReceptor(new CasProxyReceptor());
+// casClient.setAcceptAnyProxy(false);
+// casClient.setAllowedProxyChains(proxies);
 ```
 
 In this case, the `org.pac4j.cas.profile.CasProxyProfile` must be used to get proxy tickets for other CAS services:
 
 ```java
-    CasProxyProfile casProxyProfile = (CasProxyProfile) casProfile;
-    String proxyTicket = casProxyProfile.getProxyTicketFor(anotherCasService);
+CasProxyProfile casProxyProfile = (CasProxyProfile) casProfile;
+String proxyTicket = casProxyProfile.getProxyTicketFor(anotherCasService);
 ```
 
 <a name="samlsupport"></a>
@@ -103,24 +103,24 @@ In this case, the `org.pac4j.cas.profile.CasProxyProfile` must be used to get pr
 To integrate an application with a SAML2 Identity Provider server, you should use the `org.pac4j.saml.client.SAML2Client`:
 
 ```bash
-    //Generate a keystore for all signature and encryption stuff:
-    keytool -genkeypair -alias pac4j-demo -keypass pac4j-demo-passwd -keystore samlKeystore.jks -storepass pac4j-demo-passwd -keyalg RSA -keysize 2048 -validity 3650
+//Generate a keystore for all signature and encryption stuff:
+keytool -genkeypair -alias pac4j-demo -keypass pac4j-demo-passwd -keystore samlKeystore.jks -storepass pac4j-demo-passwd -keyalg RSA -keysize 2048 -validity 3650
 ```
 
 ```java
-    // define the configuration
-    SAML2ClientConfiguration cfg = new SAML2ClientConfiguration("resource:samlKeystore.jks", "pac4j-demo-passwd", "pac4j-demo-passwd", "resource:testshib-providers.xml");
-    cfg.setMaximumAuthenticationLifetime(3600);
-    cfg.setServiceProviderEntityId("urn:mace:saml:pac4j.org");
-    cfg.setServiceProviderMetadataPath(new File("target", "sp-metadata.xml").getAbsolutePath());
-    // declare the client
-    Saml2Client client = new Saml2Client(cfg);
-    // Configure the callback url either directly or with the Clients container
-    // The callback url will be the SP entity ID
-    client.setCallbackUrl("http://localhost:8080/callback");
+// define the configuration
+SAML2ClientConfiguration cfg = new SAML2ClientConfiguration("resource:samlKeystore.jks", "pac4j-demo-passwd", "pac4j-demo-passwd", "resource:testshib-providers.xml");
+cfg.setMaximumAuthenticationLifetime(3600);
+cfg.setServiceProviderEntityId("urn:mace:saml:pac4j.org");
+cfg.setServiceProviderMetadataPath(new File("target", "sp-metadata.xml").getAbsolutePath());
+// declare the client
+Saml2Client client = new Saml2Client(cfg);
+// Configure the callback url either directly or with the Clients container
+// The callback url will be the SP entity ID
+client.setCallbackUrl("http://localhost:8080/callback");
 
-    // generate pac4j SAML2 Service Provider metadata to import on Identity Provider side
-    String spMetadata = client.getServiceProviderMetadataResolver().getMetadata();
+// generate pac4j SAML2 Service Provider metadata to import on Identity Provider side
+String spMetadata = client.getServiceProviderMetadataResolver().getMetadata();
 ```
 
 #### Additional configuration:
@@ -128,15 +128,15 @@ To integrate an application with a SAML2 Identity Provider server, you should us
 Once you have an authenticated web session on the Identity Provider, usually it won't prompt you again to enter your credentials and it will automatically generate you a new assertion. By default, the SAML pac4j client will accept assertions based on a previous authentication for one hour. If you want to change this behaviour, set the maximumAuthenticationLifetime parameter:
 
 ```java
-    // Lifetime in seconds
-    client.setMaximumAuthenticationLifetime(600);
+// Lifetime in seconds
+client.setMaximumAuthenticationLifetime(600);
 ```
 
 By default, the entity ID of your application (the Service Provider) will be equals to the pac4j callback url. This can lead to problems with some IDP because of the query string not being accepted (like ADFS2.0). You can force your own entity ID with the serviceProviderEntityId parameter:
 
 ```java
-    // custom SP entity ID
-    client.setSpEntityId("http://localhost:8080/callback");
+// custom SP entity ID
+client.setSpEntityId("http://localhost:8080/callback");
 ```
 
 <a name="oidcsupport"></a>
@@ -145,14 +145,14 @@ By default, the entity ID of your application (the Service Provider) will be equ
 To integrate an application with an OpenID Connect Provider server, you should use the `org.pac4j.oidc.client.OidcClient`:
 
 ```java
-    // build the client
-    final OidcClient client = new OidcClient();
-    // set client ID
-    client.setClientID("xxx.apps.googleusercontent.com");
-    // set secret
-    client.setSecret("yyy");
-    // set discovery URI
-    client.setDiscoveryURI("https://accounts.google.com/.well-known/openid-configuration");
+// build the client
+final OidcClient client = new OidcClient();
+// set client ID
+client.setClientID("xxx.apps.googleusercontent.com");
+// set secret
+client.setSecret("yyy");
+// set discovery URI
+client.setDiscoveryURI("https://accounts.google.com/.well-known/openid-configuration");
 ```
 
 #### Additional configuration:
@@ -160,10 +160,10 @@ To integrate an application with an OpenID Connect Provider server, you should u
 You can set additional parameters by using the `addCustomParam(String key, String value)` method. For instance:
 
 ```java
-    // use nonce in authentication request
-    client.addCustomParam("useNonce", "true");
-    // select display mode: page, popup, touch, and wap
-    client.addCustomParam("display", "popup");
-    // select prompt mode: none, consent, select_account
-    client.addCustomParam("prompt", "none");
+// use nonce in authentication request
+client.addCustomParam("useNonce", "true");
+// select display mode: page, popup, touch, and wap
+client.addCustomParam("display", "popup");
+// select prompt mode: none, consent, select_account
+client.addCustomParam("prompt", "none");
 ```
