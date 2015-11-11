@@ -2,7 +2,7 @@ A [`Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java
 - a **direct / stateless client** is for web services: credentials are passed with the HTTP request and an [`Authenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/credentials/authenticator/Authenticator.java) must be defined to validate the credentials (a specific [`ProfileCreator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/profile/creator/ProfileCreator.java) must also be defined if the user profile is not created by the authenticator)
 - a **stateful / indirect client** is for UI interactions: the user is redirected to the external identity provider, logs in and is finally redirected back to the application.
 
-### Indirect / statefull clients:
+### Indirect / stateful clients:
 
 | Authentication mechanism | Module | Classes
 |--------------------------|--------|--------|--------
@@ -35,6 +35,7 @@ A [`Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java
 ### Direct clients and authenticators:
 
 | Authentication mechanism | Module | Classes
+|--------------------------|--------|--------
 | Basic auth (web services) | pac4j-http | DirectBasicAuthClient / HttpProfile
 | IP address based authentication (web services) | pac4j-http | IpClient / HttpProfile
 | Cookie based authentication (web services) | pac4j-http | CookieClient / HttpProfile
@@ -47,7 +48,7 @@ A [`Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java
 | MongoDB authentication | pac4j-mongo | MongoAuthenticator / MongoProfile
 | Stormpath authentication | pac4j-stormpath | StormpathAuthenticator / StormpathProfile
 
-### CAS support
+### Details for CAS support
 
 To integrate an application with a CAS server, you should use the `org.pac4j.cas.client.CasClient`:
 
@@ -67,7 +68,7 @@ In this case, the `org.pac4j.cas.profile.CasProxyProfile` must be used to get pr
     CasProxyProfile casProxyProfile = (CasProxyProfile) casProfile;
     String proxyTicket = casProxyProfile.getProxyTicketFor(anotherCasService);
 
-### SAML support
+### Details for SAML support
 
 To integrate an application with a SAML2 Identity Provider server, you should use the `org.pac4j.saml.client.SAML2Client`:
 
@@ -101,7 +102,7 @@ By default, the entity ID of your application (the Service Provider) will be equ
     client.setSpEntityId("http://localhost:8080/callback");
 
 
-### OpenID Connect support
+### Details for OpenID Connect support
 
 To integrate an application with an OpenID Connect Provider server, you should use the `org.pac4j.oidc.client.OidcClient`:
 
