@@ -2,6 +2,7 @@ A [`Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java
 - a **direct / stateless client** is for web services: credentials are passed with the HTTP request and an [`Authenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/credentials/authenticator/Authenticator.java) must be defined to validate the credentials (a specific [`ProfileCreator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/profile/creator/ProfileCreator.java) must also be defined if the user profile is not created by the authenticator)
 - a **stateful / indirect client** is for UI interactions: the user is redirected to the external identity provider, logs in and is finally redirected back to the application.
 
+<a name="indirectclients"></a>
 ### Indirect / stateful clients:
 
 | Authentication mechanism | Module | Classes
@@ -31,7 +32,7 @@ A [`Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java
 | Google App Engine User Service | pac4j-gae | GaeUserServiceClient / GaeUserServiceProfile
 | OpenID Connect Provider | pac4j-oidc | OidcClient / OidcProfile
 
-
+<a name="directclients"></a>
 ### Direct clients and authenticators:
 
 | Authentication mechanism | Module | Classes
@@ -48,22 +49,26 @@ A [`Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java
 | MongoDB authentication | pac4j-mongo | MongoAuthenticator / MongoProfile
 | Stormpath authentication | pac4j-stormpath | StormpathAuthenticator / StormpathProfile
 
-
+<a name="creatingyourownclient"></a>
 ### Creating your own client
 
 First, check that the client or authenticator you want does not already exist on the above lists.
 
-Then, you need to understand what kind of authentication mechanism you want to support: is it for UI (credentials are provided once and authentication almost always occurs at an external identity provider) or for web services (credentials are passed for every request)?
+A client generates credentials and returns a user profile. So you may need to create a new credentials class to store specific data for the authentication mechanism (inherited from `Credentials`). It's generally a good practice to create a new profile for a new client (whether this profile will have or not specific data) to be able to distinguish between all user profiles.
 
-- for the first case (indirect client), you need to understand what protocol is implemented by this authentication mechanism: OAuth, OpenID Connect, ... as your client will inherit from the base client from this protocol support (for example: inherit from `BaseOAuh10client` in the `pac4j-oauth` module for an authentication mechanism using OAuth protocol version 1.0)  
-Notice that for indirect clients, there is a concept of direct / indirect redirection which has nothing to with the concept of direct / indirect client. The redirection is direct if the client must directly redirect the user to the identity provider, it is indirect if the user is first redirected to the callback url then to the identity provider. This must be used if computing the redirection to the identity provider has a performance cost (like first calling the identity provider to exchange tokens or keys). It's the case for OAuth 1.0 but not for OAuth 2.0 for example.
+You need to understand what kind of authentication mechanism you want to support: is it for UI (credentials are provided once and authentication almost always occurs at an external identity provider) or for web services (credentials are passed for every request)?
 
-- for the second case (direct client), you must understand if you need a full client which will extract the credentials from the request, validate credentials and create the user profile or just an authenticator to validate credentials. Given the fact we already have many direct clients and thus many ways to extract credentials from the request (header, IP, parameter...), you certainly want to only create a new authenticator to validate credentials from a specific data source. Thus, you just need to implement the `Authenticator` interface and provide the necessary logic. A new client would go into the `pac4j-http` module while a new authenticator would certainly go in a new module.
+- for the first case (UI = indirect client), you need to understand what protocol is implemented by this authentication mechanism: OAuth, OpenID Connect, ... as your client will inherit from the base client from this protocol support (for example: inherit from `BaseOAuh10client` in the `pac4j-oauth` module for an authentication mechanism using OAuth protocol version 1.0)  
+There is a concept of direct / indirect redirection which has nothing to with the concept of direct / indirect client. The redirection is direct if the client must directly redirect the user to the identity provider, it is indirect if the user is first redirected to the callback url then to the identity provider. This must be used if computing the redirection to the identity provider has a performance cost (like first calling the identity provider to exchange tokens or keys). It's the case for OAuth 1.0 but not for OAuth 2.0 for example  
+The new user profile must generally also inherit from the base profile from the protocol support, like `OAuth20Profile`. At least, it must inherit from `CommonProfile`. The data returned by identity provider may need to be converted (a single string into a Java enumeration for example) and for that, converters (classes extending `AttributeConverter`) and an `AttributesDefinition` are necessary
 
-A client acts with credentials and returns a user profile. So you may need to create a new credentials class to store specific data for the authentication mechanism. It's generally a good practice to create a new profile for a new client (whether this profile will have or not specific data) to be able to distinguish between all user profiles.  
+- for the second case (web services = direct client), you must understand if you need a full client which will extract the credentials from the request, validate credentials and create the user profile or just an authenticator to validate credentials. Given the fact we already have many direct clients and thus many ways to extract credentials from the request (header, IP, parameter...), you certainly want to only create a new authenticator to validate credentials from a specific data source. Thus, you just need to implement the `Authenticator` interface and provide the necessary logic. A new client would go into the `pac4j-http` module while a new authenticator would certainly go in a new module.  
+The new user profile would inherit from `HttpProfile`.
 
 In all cases, there is nothing better than taking a look at other clients and authenticators as examples. Don't hesistate to ask any questions on the [pac4j-dev mailing list](https://groups.google.com/forum/?fromgroups#!forum/pac4j-dev).
 
+
+<a name="cassupport"></a>
 ### Details for CAS support
 
 To integrate an application with a CAS server, you should use the `org.pac4j.cas.client.CasClient`:
@@ -84,6 +89,8 @@ In this case, the `org.pac4j.cas.profile.CasProxyProfile` must be used to get pr
     CasProxyProfile casProxyProfile = (CasProxyProfile) casProfile;
     String proxyTicket = casProxyProfile.getProxyTicketFor(anotherCasService);
 
+
+<a name="samlsupport"></a>
 ### Details for SAML support
 
 To integrate an application with a SAML2 Identity Provider server, you should use the `org.pac4j.saml.client.SAML2Client`:
@@ -118,6 +125,7 @@ By default, the entity ID of your application (the Service Provider) will be equ
     client.setSpEntityId("http://localhost:8080/callback");
 
 
+<a name="oidcsupport"></a>
 ### Details for OpenID Connect support
 
 To integrate an application with an OpenID Connect Provider server, you should use the `org.pac4j.oidc.client.OidcClient`:
