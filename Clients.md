@@ -139,6 +139,18 @@ By default, the entity ID of your application (the Service Provider) will be equ
 client.setSpEntityId("http://localhost:8080/callback");
 ```
 
+To configure the supported algorithms and digest methods for the initial authentication request, specify what is supported via the configuration object:
+
+```java
+SAML2ClientConfiguration cfg = new SAML2ClientConfiguration("resource:samlKeystore.jks", "pac4j-demo-passwd", "pac4j-demo-passwd", "resource:testshib-providers.xml");
+cfg.setBlackListedSignatureSigningAlgorithms(...);
+cfg.setSignatureAlgorithms(...);
+cfg.setSignatureReferenceDigestMethods(...);
+cfg.setSignatureCanonicalizationAlgorithm(...);
+```
+
+The final result will be determined based on the IdP metadata and the configuration above. The IdP metadata will always be chosen in favor the Pac4j configuration, so if you need to purely rely on Pac4j, you need to modify the metadata. 
+
 <a name="oidcsupport"></a>
 ### Details for OpenID Connect support
 
