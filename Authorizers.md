@@ -2,7 +2,7 @@
 
 To check roles and permissions on the user profile, you first need to compute them by creating an [`AuthorizationGenerator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/AuthorizationGenerator.java) and attaching it to the appropriate `Client` (using the `addAuthorizationGenerator` method).
 
-Available **authorizers**:
+### Available **authorizers**:
 
 - [`RequireAnyRoleAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/RequireAnyRoleAuthorizer.java): check that a user profile has at least one of the expected roles
 
@@ -27,3 +27,7 @@ Available **authorizers**:
 - [`CheckHttpMethodAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/CheckHttpMethodAuthorizer.java): checks the HTTP method of the current request
 
 - [`CheckProfileTypeAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/CheckProfileTypeAuthorizer.java): checks the current profile type of the authenticated user
+
+### Creating your own authorizer
+
+Creating an authorizer is very easy: you just need to implement the `Authorizer` interface and define the check logic inside the `isAuthorized` method.
