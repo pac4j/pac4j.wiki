@@ -16,15 +16,17 @@ To check roles and permissions on the user profile, you first need to compute th
 
 - [`IpRegexpAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/authorization/authorizer/IpRegexpAuthorizer.java): checks the incoming IP address
 
-- [`XFrameOptionsAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/XFrameOptionsAuthorizer.java): checks that the website is not called in a Iframe
+- [`XFrameOptionsHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/XFrameOptionsHeader.java): checks that the website is not called in a Iframe
 
-- [`XSSProtectionAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/XSSProtectionAuthorizer.java): protects against XSS attacks
+- [`XSSProtectionHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/XSSProtectionHeader.java): protects against XSS attacks
 
-- [`XContentTypeOptionsAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/XContentTypeOptionsAuthorizer.java): prevents the browser from doing MIME-type sniffing
+- [`XContentTypeOptionsHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/XContentTypeOptionsHeader.java): prevents the browser from doing MIME-type sniffing
 
-- [`StrictTransportSecurityAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/StrictTransportSecurityAuthorizer.java): enforces the browser that it should only be communicated with using HTTPS
+- [`StrictTransportSecurityHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/StrictTransportSecurityHeader.java): enforces the browser that it should only be communicated with using HTTPS
 
-- [`CheckHttpMethodAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/CheckHttpMethodAuthorizer.java): checks the HTTP method of the current request
+- [`CacheControlHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/CacheControlHeader.java): enforces the browser that it should only be communicated with using HTTPS
+
+- [`CheckHttpMethodAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/CheckHttpMethodAuthorizer.java): disables the cache except for static resources
 
 - [`CheckProfileTypeAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/CheckProfileTypeAuthorizer.java): checks the current profile type of the authenticated user
 
