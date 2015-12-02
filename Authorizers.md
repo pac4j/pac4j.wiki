@@ -12,19 +12,21 @@ To check roles and permissions on the user profile, you first need to compute th
 
 - [`RequireAllPermissionsAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/RequireAllPermissionsAuthorizer.java): check that a user profile has all the expected permissions
 
-- [`CsrfAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/authorization/CsrfAuthorizer.java): check that the web context has the appropriate CSRF token in order to protect against CSRF attacks. Using the [`DefaultCsrfTokenGenerator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/authorization/DefaultCsrfTokenGenerator.java), you can get the CSRF token and send it as a parameter (POST request) or as a header. The `CsrfAuthorizer` checks that the request has a CSRF token (found in a parameter or header)
+- [`CsrfTokenGeneratorAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/csrf/CsrfTokenGeneratorAuthorizer.java): generates a CSRF token based on a provided `CsrfTokenGenerator` and adds it to the current request (`pac4jCsrfToken` attribute) and saves it in the `pac4jCsrfToken` cookie. Default authorizer available as `csrfToken`
+
+- [`CsrfAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/csrf/CsrfAuthorizer.java): check that the web context has the appropriate CSRF token in order to protect against CSRF attacks. Using the [`DefaultCsrfTokenGenerator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/csrf/DefaultCsrfTokenGenerator.java), you can get the CSRF token and send it as a parameter (POST request) or as a header. The `CsrfAuthorizer` checks that the request has a CSRF token (found in a parameter or header) for a POST request. Default authorizer available as `csrfCheck`
 
 - [`IpRegexpAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/authorization/authorizer/IpRegexpAuthorizer.java): checks the incoming IP address
 
-- [`XFrameOptionsHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/XFrameOptionsHeader.java): checks that the website is not called in a Iframe
+- [`XFrameOptionsHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/XFrameOptionsHeader.java): checks that the website is not called in a Iframe. Default authorizer available as `noframe`
 
-- [`XSSProtectionHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/XSSProtectionHeader.java): protects against XSS attacks
+- [`XSSProtectionHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/XSSProtectionHeader.java): protects against XSS attacks. Default authorizer available as `xssprotection`
 
-- [`XContentTypeOptionsHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/XContentTypeOptionsHeader.java): prevents the browser from doing MIME-type sniffing
+- [`XContentTypeOptionsHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/XContentTypeOptionsHeader.java): prevents the browser from doing MIME-type sniffing. Default authorizer available as `nosniff`
 
-- [`StrictTransportSecurityHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/StrictTransportSecurityHeader.java): enforces the browser that it should only be communicated with using HTTPS
+- [`StrictTransportSecurityHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/StrictTransportSecurityHeader.java): enforces the browser that it should only be communicated with using HTTPS. Default authorizer available as `hsts`
 
-- [`CacheControlHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/CacheControlHeader.java): enforces the browser that it should only be communicated with using HTTPS
+- [`CacheControlHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/CacheControlHeader.java): enforces the browser that it should only be communicated with using HTTPS. Default authorizer available as `nocache`
 
 - [`CheckHttpMethodAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/CheckHttpMethodAuthorizer.java): disables the cache except for static resources
 
