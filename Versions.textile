@@ -1,7 +1,12 @@
 *pac4j 1.8.1*:
-- More authorizers: IP check, XFrameOptions, ...
-- Providers components for managing path exclusions
+- More authorizers: IP check, HTTP method check, profile type verification, Spring Security like security filters (cache control, Xframe...)
+- Updated CSRF protection support
+- Path exclusions support
 - new AnonymousClient for advanced use cases
+- Updated SAML and OpenID Connect supports
+- new session store mechanism
+- new configuration module (build clients via properties only)
+- Customizable callback urls
 
 *pac4j 1.8.0*:
 - Support REST authentication (basic auth, request parameter, request header, IP, cookie)
