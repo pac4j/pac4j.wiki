@@ -3,7 +3,7 @@
 - Updated CSRF protection support
 - Path exclusions support
 - new AnonymousClient for advanced use cases
-- Updated SAML and OpenID Connect supports
+- Updated CAS, SAML and OpenID Connect supports
 - new session store mechanism
 - new configuration module (build clients via properties only)
 - Customizable callback urls
