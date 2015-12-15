@@ -77,9 +77,7 @@ To integrate an application with a CAS server, you should use the `org.pac4j.cas
 
 ```java
 // declare the client
-CasClient client = new CasClient();
-// define the client application callback url
-client.setCallbackUrl("http://myserver/myapp/callbackUrl");
+CasClient client = new CasClient("http://casserverpac4j.herokuapp.com/login");
 ```
 
 For proxy support, the `org.pac4j.cas.client.CasProxyReceptor` class must be used (on the same or new callback url) and declared within the `CasClient` class:
@@ -88,6 +86,7 @@ For proxy support, the `org.pac4j.cas.client.CasProxyReceptor` class must be use
 casClient.setCasProxyReceptor(new CasProxyReceptor());
 // casClient.setAcceptAnyProxy(false);
 // casClient.setAllowedProxyChains(proxies);
+// casClient.setCasProtocol(CasProtocol.CAS20);
 ```
 
 In this case, the `org.pac4j.cas.profile.CasProxyProfile` must be used to get proxy tickets for other CAS services:
@@ -116,8 +115,7 @@ cfg.setServiceProviderMetadataPath(new File("target", "sp-metadata.xml").getAbso
 // declare the client
 Saml2Client client = new Saml2Client(cfg);
 // Configure the callback url either directly or with the Clients container
-// The callback url will be the SP entity ID
-client.setCallbackUrl("http://localhost:8080/callback");
+// client.setCallbackUrl("http://localhost:8080/callback");
 
 // generate pac4j SAML2 Service Provider metadata to import on Identity Provider side
 String spMetadata = client.getServiceProviderMetadataResolver().getMetadata();
@@ -136,7 +134,7 @@ By default, the entity ID of your application (the Service Provider) will be equ
 
 ```java
 // custom SP entity ID
-client.setSpEntityId("http://localhost:8080/callback");
+cfg.setServiceProviderEntityId("http://localhost:8080/callback?client_name=SAML2Client");
 ```
 
 To configure the supported algorithms and digest methods for the initial authentication request, specify what is supported via the configuration object:
@@ -173,7 +171,9 @@ You can set additional parameters by using the `addCustomParam(String key, Strin
 
 ```java
 // use nonce in authentication request
-client.addCustomParam("useNonce", "true");
+client.setUseNonce(true);
+// set a preferred JWT algorithm
+client.setPreferredJwsAlgorithm(JWSAlgorithm.RS256);
 // select display mode: page, popup, touch, and wap
 client.addCustomParam("display", "popup");
 // select prompt mode: none, consent, select_account
