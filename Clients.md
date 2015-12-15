@@ -43,6 +43,7 @@ A [`Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java
 | IP regexp authentication | pac4j-http | IpRegexpAuthenticator
 | Header based authentication (web services) | pac4j-http | HeaderClient / HttpProfile
 | Request parameter based authentication (web services) | pac4j-http | ParameterClient / HttpProfile
+| Cache any mechanism | pac4j-http | LocalCachingAuthenticator
 | JWT generation / authentication (web services) | pac4j-jwt | JwtGenerator / JwtAuthenticator
 | LDAP authentication | pac4j-ldap | LdapAuthenticator / LdapProfile
 | Relational DB authentication | pac4j-sql | DbAuthenticator / DbProfile
