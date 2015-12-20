@@ -1,13 +1,13 @@
-### The [big picture](/pac4j/pac4j/wiki/The-big-picture) of `pac4j`
+### The [release notes](/pac4j/pac4j/wiki/Versions)
 
 ### Understanding the [authentication flows](/pac4j/pac4j/wiki/Authentication-flows)
 
 ### The available [clients and authenticators](/pac4j/pac4j/wiki/Clients) for authentication
 
-### The available [authorizers](/pac4j/pac4j/wiki/Authorizers) for authentication
+### The available [authorizers](/pac4j/pac4j/wiki/Authorizers) for authorizations
 
 ### The [technical components](/pac4j/pac4j/wiki/Technical-components) of `pac4j`
 
 ### The [tests strategy](/pac4j/pac4j/wiki/Tests)
 
-### [Release notes](/pac4j/pac4j/wiki/Versions)
+[![pac4j big picture](https://pac4j.github.io/pac4j/img/pac4j.png)](https://pac4j.github.io/pac4j/img/pac4j.png)
