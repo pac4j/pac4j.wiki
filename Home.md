@@ -6,8 +6,6 @@
 
 ### The available [authorizers](/pac4j/pac4j/wiki/Authorizers) for authorization checks
 
-### The [technical components](/pac4j/pac4j/wiki/Technical-components) of `pac4j`
-
-### The [tests strategy](/pac4j/pac4j/wiki/Tests)
+### The [technical components](/pac4j/pac4j/wiki/Technical-components) and the [tests strategy](/pac4j/pac4j/wiki/Tests) of `pac4j`
 
 [![pac4j big picture](https://pac4j.github.io/pac4j/img/pac4j.png)](https://pac4j.github.io/pac4j/img/pac4j.png)
