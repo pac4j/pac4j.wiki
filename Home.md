@@ -4,7 +4,7 @@
 
 ### The available [clients and authenticators](/pac4j/pac4j/wiki/Clients) for authentication
 
-### The available [authorizers](/pac4j/pac4j/wiki/Authorizers) for authorizations
+### The available [authorizers](/pac4j/pac4j/wiki/Authorizers) for authorization checks
 
 ### The [technical components](/pac4j/pac4j/wiki/Technical-components) of `pac4j`
 
