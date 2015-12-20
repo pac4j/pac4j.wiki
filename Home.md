@@ -11,5 +11,3 @@
 ### The [tests strategy](/pac4j/pac4j/wiki/Tests)
 
 ### [Release notes](/pac4j/pac4j/wiki/Versions)
-
-### The [roadmap](/pac4j/pac4j/wiki/Roadmap) of `pac4j`
