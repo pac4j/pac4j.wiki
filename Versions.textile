@@ -1,3 +1,6 @@
+*pac4j 1.8.2*:
+- Improved JWT support
+
 *pac4j 1.8.1*:
 - More authorizers: IP check, HTTP method check, profile type verification, Spring Security like security filters (cache control, Xframe...)
 - Updated CSRF protection support
