@@ -4,10 +4,8 @@
 
 ### - The available [authorizers](/pac4j/pac4j/wiki/Authorizers) for authorization checks
 
+### - [How to implement `pac4j` for a new framework / tool](/pac4j/pac4j/wiki/Implement-pac4j-for-a-new-framework---tool)
+
 ### - [Release notes](/pac4j/pac4j/wiki/Versions)
 
-### - [Technical components](/pac4j/pac4j/wiki/Technical-components)
-
-### - The *big picture*:
-
-[![pac4j big picture](https://pac4j.github.io/pac4j/img/pac4j.png)](https://pac4j.github.io/pac4j/img/pac4j.png)
+### - [Technical components](/pac4j/pac4j/wiki/Technical-components) documentation
