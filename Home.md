@@ -6,7 +6,7 @@
 
 ### - [Release notes](/pac4j/pac4j/wiki/Versions)
 
-### - Technical documentation: [components](/pac4j/pac4j/wiki/Technical-components) and [tests strategy](/pac4j/pac4j/wiki/Tests)
+### - [Technical components](/pac4j/pac4j/wiki/Technical-components)
 
 ### - The *big picture*:
 
