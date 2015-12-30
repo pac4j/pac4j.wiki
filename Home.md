@@ -6,6 +6,6 @@
 
 ### - [How to implement `pac4j` for a new framework / tool](/pac4j/pac4j/wiki/Implement-pac4j-for-a-new-framework---tool)
 
-### - [Release notes](/pac4j/pac4j/wiki/Versions)
-
 ### - [Technical components](/pac4j/pac4j/wiki/Technical-components) documentation
+
+### - [Release notes](/pac4j/pac4j/wiki/Versions)
