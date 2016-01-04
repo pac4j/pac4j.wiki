@@ -1,5 +1,6 @@
-*pac4j 1.8.2*:
+*pac4j 1.8.2 & 1.8.3*:
 - Improved JWT support
+- Added Microsft Azure AD (OpenID Connect) support
 
 *pac4j 1.8.1*:
 - More authorizers: IP check, HTTP method check, profile type verification, Spring Security like security filters (cache control, Xframe...)
