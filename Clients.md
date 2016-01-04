@@ -30,7 +30,8 @@ A [`Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java
 | Yahoo | pac4j-openid | YahooOpenIdClient / YahooOpenIdProfile
 | SAML Identity Provider | pac4j-saml | Saml2Client / Saml2Profile
 | Google App Engine User Service | pac4j-gae | GaeUserServiceClient / GaeUserServiceProfile
-| OpenID Connect Provider | pac4j-oidc | OidcClient / OidcProfile
+| Generic OpenID Connect Provider | pac4j-oidc | OidcClient / OidcProfile
+| Azure AD | pac4j-oidc | AzureAdClient / OidcProfile
 
 <a name="directclients"></a>
 ### Direct clients and authenticators:
