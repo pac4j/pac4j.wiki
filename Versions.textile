@@ -1,3 +1,6 @@
+*pac4j 1.9.0*:
+- Upgrade to Java 8
+
 *pac4j 1.8.2 & 1.8.3*:
 - Improved JWT support
 - Added Microsft Azure AD (OpenID Connect) support
