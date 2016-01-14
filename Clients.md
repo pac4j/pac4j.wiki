@@ -120,29 +120,26 @@ First, you need to generate a keystore for all signature and encryption operatio
 keytool -genkeypair -alias pac4j-demo -keypass pac4j-demo-passwd -keystore samlKeystore.jks -storepass pac4j-demo-passwd -keyalg RSA -keysize 2048 -validity 3650
 ```
 
-And define the SAML configuration:
+Then, define the SAML configuration:
 
 ```java
 SAML2ClientConfiguration cfg = new SAML2ClientConfiguration("resource:samlKeystore.jks", "pac4j-demo-passwd", "pac4j-demo-passwd", "resource:testshib-providers.xml");
-cfg.setMaximumAuthenticationLifetime(3600);
-cfg.setServiceProviderEntityId("urn:mace:saml:pac4j.org");
-cfg.setServiceProviderMetadataPath(new File("target", "sp-metadata.xml").getAbsolutePath());
 ```
 
 The first parameter (`keystorePath`) should point to your keystore:
-- using the `resource:` prefix, the file will be searched in the classpath
-- using `file:` prefix means the keystore is accessible on this following file path
+- using the `resource:` prefix, the following file path will be searched in the classpath
+- using `file:` prefix means the keystore is accessible on the following file path
 - it can also be an url (starting with `http:`)
 - otherwise, it is considered to be a file path.
 
+The second parameter (`keystorePassword`) is the value of the `-storepass` option for the keystore generation while the third parameter (`privateKeyPassword`) is the value of the `-keypass` option.
 
-// declare the client
+The fourth parameter (`identityProviderMetadataPath`) should point to your IdP metadata, assuming you can use the same syntax than for the keystore.
+
+Finally, you need to declare the `SAML2Client` based on the previous configuration:
+
+```java
 Saml2Client client = new Saml2Client(cfg);
-// Configure the callback url either directly or with the Clients container
-// client.setCallbackUrl("http://localhost:8080/callback");
-
-// generate pac4j SAML2 Service Provider metadata to import on Identity Provider side
-String spMetadata = client.getServiceProviderMetadataResolver().getMetadata();
 ```
 
 #### Additional configuration:
@@ -164,14 +161,17 @@ cfg.setServiceProviderEntityId("http://localhost:8080/callback?client_name=SAML2
 To configure the supported algorithms and digest methods for the initial authentication request, specify what is supported via the configuration object:
 
 ```java
-SAML2ClientConfiguration cfg = new SAML2ClientConfiguration("resource:samlKeystore.jks", "pac4j-demo-passwd", "pac4j-demo-passwd", "resource:testshib-providers.xml");
 cfg.setBlackListedSignatureSigningAlgorithms(...);
 cfg.setSignatureAlgorithms(...);
 cfg.setSignatureReferenceDigestMethods(...);
 cfg.setSignatureCanonicalizationAlgorithm(...);
 ```
 
-The final result will be determined based on the IdP metadata and the configuration above. The IdP metadata will always be chosen in favor the Pac4j configuration, so if you need to purely rely on Pac4j, you need to modify the metadata. 
+The final result will be determined based on the IdP metadata and the configuration above. The IdP metadata will always be chosen in favor of the Pac4j configuration, so if you need to purely rely on Pac4j, you need to modify the metadata. 
+
+You can generate the SP metadata in two ways:
+- either programmatically using the `SAML2Client`: `String spMetadata = client.getServiceProviderMetadataResolver().getMetadata();`
+- or by defining the appropriate configuration: `cfg.setServiceProviderMetadataPath("/tmp/sp-metadata.xml");`.
 
 ==
 
