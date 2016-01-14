@@ -112,19 +112,30 @@ String proxyTicket = casProxyProfile.getProxyTicketFor(anotherCasService);
 
 ### SAML support
 
-To integrate an application with a SAML2 Identity Provider server, you should use the `org.pac4j.saml.client.SAML2Client`:
+To integrate an application with a SAML2 Identity Provider server, you should use the `org.pac4j.saml.client.SAML2ClientConfiguration` and the `org.pac4j.saml.client.SAML2Client`.
+
+First, you need to generate a keystore for all signature and encryption operations:
 
 ```bash
-//Generate a keystore for all signature and encryption stuff:
 keytool -genkeypair -alias pac4j-demo -keypass pac4j-demo-passwd -keystore samlKeystore.jks -storepass pac4j-demo-passwd -keyalg RSA -keysize 2048 -validity 3650
 ```
 
+And define the SAML configuration:
+
 ```java
-// define the configuration
 SAML2ClientConfiguration cfg = new SAML2ClientConfiguration("resource:samlKeystore.jks", "pac4j-demo-passwd", "pac4j-demo-passwd", "resource:testshib-providers.xml");
 cfg.setMaximumAuthenticationLifetime(3600);
 cfg.setServiceProviderEntityId("urn:mace:saml:pac4j.org");
 cfg.setServiceProviderMetadataPath(new File("target", "sp-metadata.xml").getAbsolutePath());
+```
+
+The first parameter (`keystorePath`) should point to your keystore:
+- using the `resource:` prefix, the file will be searched in the classpath
+- using `file:` prefix means the keystore is accessible on this following file path
+- it can also be an url (starting with `http:`)
+- otherwise, it is considered to be a file path.
+
+
 // declare the client
 Saml2Client client = new Saml2Client(cfg);
 // Configure the callback url either directly or with the Clients container
