@@ -2,7 +2,6 @@ A [`Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java
 - a **direct / stateless client** is for web services: credentials are passed with the HTTP request and an [`Authenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/credentials/authenticator/Authenticator.java) must be defined to validate the credentials (a specific [`ProfileCreator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/profile/creator/ProfileCreator.java) must also be defined if the user profile is not created by the authenticator)
 - a **stateful / indirect client** is for UI interactions: the user is redirected to the external identity provider, logs in and is finally redirected back to the application.
 
-<a name="indirectclients"></a>
 ### Indirect / stateful clients:
 
 | Authentication mechanism | Module | Classes
@@ -33,7 +32,6 @@ A [`Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java
 | Generic OpenID Connect Provider | pac4j-oidc | OidcClient / OidcProfile
 | Azure AD | pac4j-oidc | AzureAdClient / OidcProfile
 
-<a name="directclients"></a>
 ### Direct clients and authenticators:
 
 | Authentication mechanism | Module | Classes
@@ -51,7 +49,8 @@ A [`Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java
 | MongoDB authentication | pac4j-mongo | MongoAuthenticator / MongoProfile
 | Stormpath authentication | pac4j-stormpath | StormpathAuthenticator / StormpathProfile
 
-<a name="creatingyourownclient"></a>
+==
+
 ### Creating your own client
 
 First, check that the client or authenticator you want does not already exist on the above lists.
@@ -72,12 +71,11 @@ In all cases, there is nothing better than taking a look at other clients and au
 
 ==
 
-### Details for CAS support
+### CAS support
 
 To integrate an application with a CAS server, you should use the `org.pac4j.cas.client.CasClient`:
 
 ```java
-// declare the client
 CasClient client = new CasClient("https://casserverpac4j.herokuapp.com/login");
 ```
 
@@ -91,8 +89,7 @@ client.setCasPrefixUrl("https://casserverpac4j.herokuapp.com");
 Or you can define the CAS protocol you want to support (`CasProtocol.CAS30` by default):
 
 ```java
-// declare the client
-CasClient client = new CasClient("https://casserverpac4j.herokuapp.com/login");
+CasClient client = new CasClient("https://casserverpac4j.herokuapp.com/login", CasProtocol.CAS20);
 ```
 
 For proxy support, the `org.pac4j.cas.client.CasProxyReceptor` class must be used (on the same or new callback url) and declared within the `CasClient` class:
@@ -111,8 +108,9 @@ CasProxyProfile casProxyProfile = (CasProxyProfile) casProfile;
 String proxyTicket = casProxyProfile.getProxyTicketFor(anotherCasService);
 ```
 
-<a name="samlsupport"></a>
-### Details for SAML support
+==
+
+### SAML support
 
 To integrate an application with a SAML2 Identity Provider server, you should use the `org.pac4j.saml.client.SAML2Client`:
 
@@ -164,8 +162,9 @@ cfg.setSignatureCanonicalizationAlgorithm(...);
 
 The final result will be determined based on the IdP metadata and the configuration above. The IdP metadata will always be chosen in favor the Pac4j configuration, so if you need to purely rely on Pac4j, you need to modify the metadata. 
 
-<a name="oidcsupport"></a>
-### Details for OpenID Connect support
+==
+
+### OpenID Connect support
 
 To integrate an application with an OpenID Connect Provider server, you should use the `org.pac4j.oidc.client.OidcClient`:
 
