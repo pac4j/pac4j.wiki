@@ -171,7 +171,7 @@ The final result will be determined based on the IdP metadata and the configurat
 
 You can generate the SP metadata in two ways:
 - either programmatically using the `SAML2Client`: `String spMetadata = client.getServiceProviderMetadataResolver().getMetadata();`
-- or by defining the appropriate configuration: `cfg.setServiceProviderMetadataPath("/tmp/sp-metadata.xml");`.
+- or by defining the appropriate configuration: `cfg.setServiceProviderMetadataPath("/tmp/sp-metadata.xml");`
 
 ==
 
@@ -180,25 +180,31 @@ You can generate the SP metadata in two ways:
 To integrate an application with an OpenID Connect Provider server, you should use the `org.pac4j.oidc.client.OidcClient`:
 
 ```java
-// build the client
 final OidcClient client = new OidcClient();
-// set client ID
 client.setClientID("xxx.apps.googleusercontent.com");
-// set secret
 client.setSecret("yyy");
-// set discovery URI
 client.setDiscoveryURI("https://accounts.google.com/.well-known/openid-configuration");
 ```
 
+The `clientID` and `secret` will be provided by the OpenID Connect provider, as well as the discovery URI (to read the metadata of the provider).
+
 #### Additional configuration:
 
-You can set additional parameters by using the `addCustomParam(String key, String value)` method. For instance:
+You can request to use the `nonce` parameter to reinforce security via:
 
 ```java
-// use nonce in authentication request
 client.setUseNonce(true);
-// set a preferred JWT algorithm
+```
+
+You can also choose your preferred algorithm to sign the JSON web tokens:
+
+```java
 client.setPreferredJwsAlgorithm(JWSAlgorithm.RS256);
+```
+
+You can finally set additional parameters by using the `addCustomParam(String key, String value)` method:
+
+```java
 // select display mode: page, popup, touch, and wap
 client.addCustomParam("display", "popup");
 // select prompt mode: none, consent, select_account
