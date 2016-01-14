@@ -68,17 +68,31 @@ Generally, the new user profile must also inherit from the base profile of the p
 It's unlikely you need new credentials as `UsernamePasswordCredentials` and `TokenCredentials` (a simple string) already exist, but it can be done by inheriting from `HttpCredentials`.  
 The new user profile would inherit from `HttpProfile`.
 
-In all cases, there is nothing better than taking a look at other clients and authenticators as examples. Don't hesistate to ask any questions on the [pac4j-dev mailing list](https://groups.google.com/forum/?fromgroups#!forum/pac4j-dev).
+In all cases, there is nothing better than taking a look at other clients and authenticators as examples. Don't hesitate to ask any questions on the [pac4j-dev mailing list](https://groups.google.com/forum/?fromgroups#!forum/pac4j-dev).
 
+==
 
-<a name="cassupport"></a>
 ### Details for CAS support
 
 To integrate an application with a CAS server, you should use the `org.pac4j.cas.client.CasClient`:
 
 ```java
 // declare the client
-CasClient client = new CasClient("http://casserverpac4j.herokuapp.com/login");
+CasClient client = new CasClient("https://casserverpac4j.herokuapp.com/login");
+```
+
+The url provided in the constructor must be the login url of the CAS server. you can also configure your CAS server only from its prefix url:
+
+```java
+CasClient client = new CasClient();
+client.setCasPrefixUrl("https://casserverpac4j.herokuapp.com");
+```
+
+Or you can define the CAS protocol you want to support (`CasProtocol.CAS30` by default):
+
+```java
+// declare the client
+CasClient client = new CasClient("https://casserverpac4j.herokuapp.com/login");
 ```
 
 For proxy support, the `org.pac4j.cas.client.CasProxyReceptor` class must be used (on the same or new callback url) and declared within the `CasClient` class:
