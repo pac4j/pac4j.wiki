@@ -21,6 +21,8 @@ To check roles and permissions on the user profile, you first need to compute th
 
 ### Available **authorizers** for the web context:
 
+For most pac4j implementations (using the [DefaultAuthorizationChecker](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/checker/DefaultAuthorizationChecker.java) component), some of the following `Authorizer` are automatically available via short names described below. The `securityheaders` name can be even used as a shortcut for `hsts,nosniff,noframe,xssprotection,nocache`.
+
 - [`IpRegexpAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/authorization/authorizer/IpRegexpAuthorizer.java) checks the incoming IP address
 
 - [`CheckHttpMethodAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/CheckHttpMethodAuthorizer.java) checks that the request was performed with the appropriate HTTP method
