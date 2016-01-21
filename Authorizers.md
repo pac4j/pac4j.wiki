@@ -1,4 +1,4 @@
-In pac4j, **Authorizers** have a broader meaning than generally:
+In pac4j, **Authorizers** have a broader meaning than generally (in the security field):
 
 * they are meant to check authorizations on the authenticated user profile: has the user the appropriate role?
 * but also on the web context: can you call this resource in an iframe?
