@@ -1,4 +1,6 @@
-**Authorizers** are made to check authorizations on the user profile and/or the web context.
+In pac4j, **Authorizers** have a a broader meaning than generally:
+1) they are meant to check authorizations on the authenticated user profile: has the use the appropriate role?
+2) but also on the web context: can you call this resource in an iframe?
 
 To check roles and permissions on the user profile, you first need to compute them by creating an [`AuthorizationGenerator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/AuthorizationGenerator.java) and attaching it to the appropriate `Client` (using the `addAuthorizationGenerator` method).
 
