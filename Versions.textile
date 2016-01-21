@@ -2,6 +2,7 @@
 - Upgrade to Java 8
 - Removed concepts: raw data, direct/indirect redirection
 - Integration tests have been replaced by manual tests (RunXXX classes)
+- Updated OpenID Connect support (`GoogleOidClient`, `AzureAdClient`)
 
 *pac4j 1.8.5*:
 - Remove the `setResponseCharacterEncoding` from the `WebContext`
