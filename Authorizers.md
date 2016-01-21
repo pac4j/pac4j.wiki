@@ -35,7 +35,7 @@ Most pac4j implementations use the [`DefaultAuthorizationChecker`](https://githu
 
 - [`XSSProtectionHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/XSSProtectionHeader.java) protects against XSS attacks. Default authorizer available as `xssprotection`
 
-- [`XContentTypeOptionsHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/XContentTypeOptionsHeader.java): prevents the browser from doing MIME-type sniffing. Default authorizer available as `nosniff`
+- [`XContentTypeOptionsHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/XContentTypeOptionsHeader.java) prevents the browser from doing MIME-type sniffing. Default authorizer available as `nosniff`
 
 - [`StrictTransportSecurityHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/StrictTransportSecurityHeader.java) enforces the browser that it should only be communicated with using HTTPS. Default authorizer available as `hsts`
 
