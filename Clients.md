@@ -33,6 +33,18 @@ You can use the following clients depending on the way you get the credentials a
 
 [Form (indirect)](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/indirect/FormClient.java) - [Basic auth (indirect)](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/indirect/IndirectBasicAuthClient.java) - [Basic auth (direct)](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/direct/DirectBasicAuthClient.java) - [IP](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/direct/IpClient.java) - [Cookie](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/direct/CookieClient.java) - [Header](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/direct/HeaderClient.java) - [Parameter](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/direct/ParameterClient.java)
 
+#### Authenticators
+
+| Authenticator | Module | Class
+|--------------------------|--------|--------
+| IP regexp authentication | pac4j-http | IpRegexpAuthenticator
+| Cache any mechanism | pac4j-http | LocalCachingAuthenticator
+| JWT generation / authentication | pac4j-jwt | JwtAuthenticator
+| LDAP authentication | pac4j-ldap | LdapAuthenticator
+| Relational DB authentication | pac4j-sql | DbAuthenticator
+| MongoDB authentication | pac4j-mongo | MongoAuthenticator
+| Stormpath authentication | pac4j-stormpath | StormpathAuthenticator
+
 ### Google App Engine (pac4j-gae module)
 
 Use the [`GaeUserServiceClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-gae/src/main/java/org/pac4j/gae/client/GaeUserServiceClient.java) to login with the UserService of the Google App Engine.
@@ -41,18 +53,6 @@ Use the [`GaeUserServiceClient`](https://github.com/pac4j/pac4j/blob/master/pac4
 
 The OpenID protocol is not used very much, but you can still login with Yahoo using the [`YahooOpenIdClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-openid/src/main/java/org/pac4j/openid/client/YahooOpenIdClient.java).
 
-
-### Direct clients and authenticators:
-
-| Authentication mechanism | Module | Classes
-|--------------------------|--------|--------
-| IP regexp authentication | pac4j-http | IpRegexpAuthenticator
-| Cache any mechanism | pac4j-http | LocalCachingAuthenticator
-| JWT generation / authentication (web services) | pac4j-jwt | JwtGenerator / JwtAuthenticator
-| LDAP authentication | pac4j-ldap | LdapAuthenticator / LdapProfile
-| Relational DB authentication | pac4j-sql | DbAuthenticator / DbProfile
-| MongoDB authentication | pac4j-mongo | MongoAuthenticator / MongoProfile
-| Stormpath authentication | pac4j-stormpath | StormpathAuthenticator / StormpathProfile
 
 ==
 
