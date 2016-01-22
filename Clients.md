@@ -25,7 +25,13 @@ The [`SAML2Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-saml/src/ma
 
 You can use the following clients for:
 
-[Any OpenID Connect provider](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/client/OidcClient.java) - [Google](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/client/GoogleOidcClient.java) - [Azrure Active Directory](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/client/AzureAdClient.java)
+[Any OpenID Connect provider](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/client/OidcClient.java) - [Google](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/client/GoogleOidcClient.java) - [Azure Active Directory](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/client/AzureAdClient.java)
+
+### HTTP clients (pac4j-http module)
+
+You can use the following clients depending on the way you get the credentials passed. They require an `Authenticator`:
+
+[Form (indirect)](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/indirect/FormClient.java) - [Basic auth (indirect)](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/indirect/IndirectBasicAuthClient.java) - 
 
 ### Google App Engine (pac4j-gae module)
 
@@ -35,15 +41,6 @@ Use the [`GaeUserServiceClient`](https://github.com/pac4j/pac4j/blob/master/pac4
 
 The OpenID protocol is not used very much, but you can still login with Yahoo using the [`YahooOpenIdClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-openid/src/main/java/org/pac4j/openid/client/YahooOpenIdClient.java).
 
-### Indirect / stateful clients:
-
-| Authentication mechanism | Module | Classes
-|--------------------------|--------|--------|--------
-| Basic authentication (websites) | pac4j-http | IndirectBasicAuthClient / HttpProfile
-| Form authentication (webistes) | pac4j-http | FormClient / HttpProfile
-| SAML Identity Provider | pac4j-saml | Saml2Client / Saml2Profile
-| Generic OpenID Connect Provider | pac4j-oidc | OidcClient / OidcProfile
-| Azure AD | pac4j-oidc | AzureAdClient / OidcProfile
 
 ### Direct clients and authenticators:
 
