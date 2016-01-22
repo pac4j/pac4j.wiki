@@ -6,9 +6,11 @@ It can be of two kinds:
 
 For most indirect clients, the credentials validation and the user profile retrieval are done by the remote identity provider. For local form and basic auth as well as for all direct clients, it's not the case and the way to validate credentials must be defined via an [`Authenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/credentials/authenticator/Authenticator.java) and the way to create a user profile must be defined via a [`ProfileCreator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/profile/creator/ProfileCreator.java). Generally, no profile creator is necessary as the user retrieved by the `Authenticator` during the validation credentials is returned by the default [`AuthenticatorProfileCreator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/profile/creator/AuthenticatorProfileCreator.java).
 
-### pac4j-cas module
+### CAS support: pac4j-cas module
 
 To login with a CAS server, a [`CasClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/CasClient.java) must be defined as well as a [`CasProxyReceptor`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/CasProxyReceptor.java) to deal with proxies. [More information](#cas-support).
+The [`CasRestFormClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/rest/CasRestFormClient.java) and [`CasRestBasicAuthClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/rest/CasRestBasicAuthClient.java) can be used to interact with the REST API of a CAS server.
+
 
 ### Indirect / stateful clients:
 
