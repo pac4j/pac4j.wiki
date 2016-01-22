@@ -15,8 +15,11 @@ The [`CasRestFormClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/s
 
 Use the following clients to login with their corresponding identity providers:
 
-| [BitBucket]() | [CAS server using OAuth protocol]() | [DropBox]() | [Facebook]() | [Foursquare]() | [GitHub]() |
-|---------------|-------------------------------------|-------------|--------------|----------------|------------|
+| [BitBucket]() | [CAS server using OAuth protocol]() | [DropBox]()  | [Facebook]()      | [Foursquare]()   |
+|---------------|-------------------------------------|--------------|-------------------|------------------|
+| [Github]()    | [Google]()                          | [LinkedIn]() | [Odnoklassniki]() | [ORCiD]()        |
+|---------------|-------------------------------------|--------------|-------------------|------------------|
+| [Paypal]()    | [Strava]()                          | [Twitter]()  | [Vk]()            | [Windows Live]() |
 
 ### Indirect / stateful clients:
 
