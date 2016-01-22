@@ -23,6 +23,10 @@ The [`SAML2Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-saml/src/ma
 
 ### OpenID Connect (pac4j-oidc module)
 
+You can use the following clients for:
+
+[Any OpenID Connect provider](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/client/OidcClient.java) - [Google](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/client/GoogleOidcClient.java) - [Azrure Active Directory](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/client/AzureAdClient.java)
+
 ### Google App Engine (pac4j-gae module)
 
 Use the [`GaeUserServiceClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-gae/src/main/java/org/pac4j/gae/client/GaeUserServiceClient.java) to login with the UserService of the Google App Engine.
