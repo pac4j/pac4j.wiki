@@ -15,30 +15,12 @@ The [`CasRestFormClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/s
 
 Use the following clients to login with their corresponding identity providers:
 
-[BitBucket]() - [CAS server using OAuth protocol]() - [DropBox]() - [Facebook]() - [Foursquare]() - [Github]() - [Google]() - [LinkedIn]() - [Odnoklassniki]() - [ORCiD]() - [Paypal]() - [Strava]() - [Twitter]() - [Vk]() - [Windows Live]() - [Word Press]() - [Yahoo]()
+[BitBucket](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/BitbucketClient.java) - [CAS server using OAuth protocol](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/CasOAuthWrapperClient.java) - [DropBox](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/DropBoxClient.java) - [Facebook](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/FacebookClient.java) - [Foursquare](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/FoursquareClient.java) - [Github](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/GitHubClient.java) - [Google](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/Google2Client.java) - [LinkedIn](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/LinkedIn2Client.java) - [Odnoklassniki](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/OkClient.java) - [ORCiD](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/OrcidClient.java) - [Paypal](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/PayPalClient.java) - [Strava](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/StravaClient.java) - [Twitter](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/TwitterClient.java) - [Vk](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/VkClient.java) - [Windows Live](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/WindowsLiveClient.java) - [Word Press](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/WordPressClient.java) - [Yahoo](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/YahooClient.java)
 
 ### Indirect / stateful clients:
 
 | Authentication mechanism | Module | Classes
 |--------------------------|--------|--------|--------
-| CAS server | pac4j-cas | CasClient & CasProxyReceptor / CasProfile & CasProxyProfile
-| CAS server using OAuth Wrapper | pac4j-oauth | CasOAuthWrapperClient / CasOAuthWrapperProfile
-| DropBox | pac4j-oauth | DropBoxClient / DropBoxProfile
-| Facebook | pac4j-oauth | FacebookClient / FacebookProfile
-| Odnoklassniki | pac4j-oauth | OkClient/ OkProfile
-| GitHub | pac4j-oauth | GitHubClient / GitHubProfile
-| Google | pac4j-oauth | Google2Client / Google2Profile
-| LinkedIn | pac4j-oauth | LinkedIn2Client / LinkedIn2Profile
-| Twitter | pac4j-oauth | TwitterClient / TwitterProfile
-| Windows Live | pac4j-oauth | WindowsLiveClient / WindowsLiveProfile
-| WordPress | pac4j-oauth | WordPressClient / WordPressProfile
-| Yahoo | pac4j-oauth | YahooClient / YahooProfile
-| PayPal | pac4j-oauth | PayPalClient / PayPalProfile
-| Vk | pac4j-oauth | VkClient / VkProfile
-| Foursquare | pac4j-oauth | FoursquareClient / FoursquareProfile
-| Bitbucket | pac4j-oauth | BitbucketClient / BitbucketProfile
-| ORCiD | pac4j-oauth | OrcidClient / OrcidProfile
-| Strava | pac4j-oauth | StravaClient / StravaProfile
 | Basic authentication (websites) | pac4j-http | IndirectBasicAuthClient / HttpProfile
 | Form authentication (webistes) | pac4j-http | FormClient / HttpProfile
 | Yahoo | pac4j-openid | YahooOpenIdClient / YahooOpenIdProfile
