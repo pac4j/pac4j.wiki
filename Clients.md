@@ -29,9 +29,9 @@ You can use the following clients for:
 
 ### HTTP clients (pac4j-http module)
 
-You can use the following clients depending on the way you get the credentials passed. They require an `Authenticator`:
+You can use the following clients depending on the way you get the credentials are passed to the HTTP request. They require an `Authenticator` (and optionally a `ProfileCreator`):
 
-[Form (indirect)](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/indirect/FormClient.java) - [Basic auth (indirect)](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/indirect/IndirectBasicAuthClient.java) - 
+[Form (indirect)](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/indirect/FormClient.java) - [Basic auth (indirect)](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/indirect/IndirectBasicAuthClient.java) - [Basic auth (direct)](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/direct/DirectBasicAuthClient.java) - [IP](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/direct/IpClient.java) - [Cookie](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/direct/CookieClient.java) - [Header](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/direct/HeaderClient.java) - [Parameter](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/direct/ParameterClient.java)
 
 ### Google App Engine (pac4j-gae module)
 
@@ -46,12 +46,7 @@ The OpenID protocol is not used very much, but you can still login with Yahoo us
 
 | Authentication mechanism | Module | Classes
 |--------------------------|--------|--------
-| Basic auth (web services) | pac4j-http | DirectBasicAuthClient / HttpProfile
-| IP address based authentication (web services) | pac4j-http | IpClient / HttpProfile
-| Cookie based authentication (web services) | pac4j-http | CookieClient / HttpProfile
 | IP regexp authentication | pac4j-http | IpRegexpAuthenticator
-| Header based authentication (web services) | pac4j-http | HeaderClient / HttpProfile
-| Request parameter based authentication (web services) | pac4j-http | ParameterClient / HttpProfile
 | Cache any mechanism | pac4j-http | LocalCachingAuthenticator
 | JWT generation / authentication (web services) | pac4j-jwt | JwtGenerator / JwtAuthenticator
 | LDAP authentication | pac4j-ldap | LdapAuthenticator / LdapProfile
