@@ -3,7 +3,7 @@
 - Removed concepts: raw data, direct/indirect redirection
 - Integration tests have been replaced by manual tests (RunXXX classes)
 - Updated OpenID Connect support (`GoogleOidClient`, `AzureAdClient`)
-- Typed id are now defined using the full class name (with package): "org.pac4j.oauth.profile.facebook.FacebookProfile#id" instead of "FacebookProfile#id" (use the `getOldTypedId` method to get the old value)
+- Typed id are now defined using the full class name (with package): "org.pac4j.oauth.profile.facebook.FacebookProfile#id" instead of "FacebookProfile#id" (use the `getOldTypedId()` method to get the old value)
 
 **pac4j 1.8.5**:
 - Remove the `setResponseCharacterEncoding` from the `WebContext`
