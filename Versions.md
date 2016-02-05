@@ -1,8 +1,8 @@
 **pac4j 1.9.0**:
-- Upgrade to Java 8
-- Removed concepts: raw data, direct/indirect redirection
-- Integration tests have been replaced by manual tests (RunXXX classes)
-- Updated OpenID Connect support (`GoogleOidClient`, `AzureAdClient`)
+- Upgrade to Java 8 + all dependencies
+- Removed concepts: raw data, direct/indirect redirection, proxy configuration for OAuth clients (to be set at the JVM level or by overriding the `OAuthRequest` class)
+- Most integration tests have been replaced by manual tests (RunXXX classes)
+- Updated OpenID Connect support (`GoogleOidClient` and `AzureAdClient`)
 - Typed id are now defined using the full class name (with package): "org.pac4j.oauth.profile.facebook.FacebookProfile#id" instead of "FacebookProfile#id" (use the `getOldTypedId()` method to get the old value)
 
 **pac4j 1.8.5**:
