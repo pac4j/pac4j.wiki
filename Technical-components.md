@@ -140,9 +140,3 @@ This module is made to authenticate users via Stormpath:
 * the `StormpathProfile` class is returned for a user authenticated at Stormpath.
 
 This module is based on the `pac4j-core` module and the [Stormpath SDK client](https://github.com/stormpath/stormpath-sdk-java).
-
-#### pac4j-test-cas
-
-This module is made to test CAS support in `pac4j`.
-
-Learn more by browsing the [Javadoc](https://pac4j.github.io/pac4j/apidocs/pac4j/index.html).
