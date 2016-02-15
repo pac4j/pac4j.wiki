@@ -8,6 +8,7 @@
 **pac4j 1.8.6**:
 - New DirectFormClient
 - Improved CAS support: callbackUrlResolver applies on CAS prefix url + the LocalCachingAuthenticator can be used with the CasRest*Client
+- The `RelativeCallbackUrlResolver` properly handles HTTPS requests
 
 **pac4j 1.8.5**:
 - Remove the `setResponseCharacterEncoding` from the `WebContext`
