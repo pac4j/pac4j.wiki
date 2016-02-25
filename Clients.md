@@ -42,7 +42,7 @@ You can use the following clients depending on the way you get the credentials a
 | Mechanism | Module | Class
 |--------------------------|--------|--------
 | IP regexp authentication | pac4j-http | [`IpRegexpAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/authorization/authorizer/IpRegexpAuthorizer.java)
-| Cache | pac4j-http | [`LocalCachingAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/credentials/authenticator/LocalCachingAuthenticator.java)
+| Cache | pac4j-core | [`LocalCachingAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/credentials/authenticator/LocalCachingAuthenticator.java)
 | JWT generation / authentication | pac4j-jwt | [`JwtAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-jwt/src/main/java/org/pac4j/jwt/credentials/authenticator/JwtAuthenticator.java)
 | LDAP authentication | pac4j-ldap | [`LdapAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-ldap/src/main/java/org/pac4j/ldap/credentials/authenticator/LdapAuthenticator.java)
 | Relational DB authentication | pac4j-sql | [`DbAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-sql/src/main/java/org/pac4j/sql/credentials/authenticator/DbAuthenticator.java)
