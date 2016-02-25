@@ -156,6 +156,12 @@ cfg.setSignatureReferenceDigestMethods(...);
 cfg.setSignatureCanonicalizationAlgorithm(...);
 ```
 
+By default, assertions must be signed, but this may be disabled using:
+
+```java
+cfg.setWantsAssertionsSigned(false);
+```
+
 The final result will be determined based on the IdP metadata and the configuration above. The IdP metadata will always be chosen in favor of the Pac4j configuration, so if you need to purely rely on Pac4j, you need to modify the metadata. 
 
 You can generate the SP metadata in two ways:
