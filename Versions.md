@@ -5,6 +5,10 @@
 - Updated OpenID Connect support (`GoogleOidClient` and `AzureAdClient`)
 - Typed id are now defined using the full class name (with package): "org.pac4j.oauth.profile.facebook.FacebookProfile#id" instead of "FacebookProfile#id" (use the `getOldTypedId()` method to get the old value)
 
+**pac4j 1.8.7**:
+- Ability to define the ticket validator for the CAS REST authenticator
+- Option to disable SAML requests signing
+
 **pac4j 1.8.6**:
 - New DirectFormClient
 - Improved CAS support: callbackUrlResolver applies on CAS prefix url + the LocalCachingAuthenticator can be used with the CasRest*Client
