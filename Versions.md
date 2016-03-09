@@ -5,7 +5,7 @@
 - Updated OpenID Connect support (`GoogleOidClient` and `AzureAdClient`)
 - Typed id are now defined using the full class name (with package): "org.pac4j.oauth.profile.facebook.FacebookProfile#id" instead of "FacebookProfile#id" (use the `getOldTypedId()` method to get the old value)
 - Any client can be built using the `RedirectActionBuilder`, `CredentialsExtractor`, `Authenticator` and `ProfileCreator` concepts
-- Comparisons for clients / authorizers names are cas insensitive and trimmed
+- Comparisons for clients / authorizers names are case insensitive and trimmed
 
 **pac4j 1.8.7**:
 - Ability to define the ticket validator for the CAS REST authenticator
