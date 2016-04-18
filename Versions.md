@@ -8,6 +8,11 @@
 - Comparisons for clients / authorizers names are case insensitive and trimmed
 - `CredentialsExtractor`, `Authenticator`, `ProfileCreator` and `Authorizer` can throw `RequiresHttpAction` to break the flow and handle custom use cases
 
+**pac4j 1.8.8**:
+- Support default client in `Clients`
+- Properly handle Javascript calls on `FormClient``
+- Add `Resource` concept from Spring (in SAML support)
+
 **pac4j 1.8.7**:
 - Ability to define the ticket validator for the CAS REST authenticator
 - Option to disable SAML requests signing
