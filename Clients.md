@@ -1,16 +1,20 @@
 A [`Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/Client.java) represents an authentication mechanism. It performs the login process and returns (if successful) a user profile ([`UserProfile`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/UserProfile.java)) whose roles and permissions can be computed via the appropriate [`AuthorizationGenerator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/generator/AuthorizationGenerator.java).
 
 It can be of two kinds:
-- a **direct client** is for web services: credentials are passed for each and every HTTP request and the authentication (credentials validation) occurs for each HTTP request. The returned user profile is only available during the HTTP request, it's a stateless mechanism
+- a **direct client** is for web services: credentials are passed for each and every HTTP request and the authentication (credentials validation) occurs for each HTTP request. The returned user profile is only available during the HTTP request, it's a stateless mechanism (by default)
 - an **indirect client** is for UI interactions: when trying to access a protected url, the user is redirected to the external identity provider (or a local form or basic auth), logs in and is finally redirected back to the application. The authentication happens once and lasts until the user explicitly logs out or the web session expires. The returned user profile is available for all subsequent requests, it is stored in the web session, it's a stateful mechanism.
 
 See the [authentication flows](https://github.com/pac4j/pac4j/wiki/Authentication-flows).
 
 For most indirect clients, the credentials validation and the user profile retrieval are done by the remote identity provider. For local form and basic auth as well as for all direct clients, it's not the case and the way to validate credentials must be defined via an [`Authenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/credentials/authenticator/Authenticator.java) and the way to create a user profile must be defined via a [`ProfileCreator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/profile/creator/ProfileCreator.java). Generally, no profile creator is necessary as the user retrieved by the `Authenticator` during the validation credentials is returned by the default [`AuthenticatorProfileCreator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/profile/creator/AuthenticatorProfileCreator.java).
 
+So we have two main families of direct / indirect clients:
+- [`DirectClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/DirectClient.java) and [`IndirectClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/IndirectClient.java) are base classes to be overriden and implemented as a whole to build direct / indirect clients
+- [`DirectClientV2`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/DirectClientV2.java) and [`IndirectClientV2`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/IndirectClientV2.java) are base classes to be overriden and built with small components: [`RedirectActionBuilder`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/redirect/RedirectActionBuilder.java), [`CredentialsExtractor`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/extractor/CredentialsExtractor.java), [`Authenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/credentials/authenticator/Authenticator.java) and [`ProfileCreator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/profile/creator/ProfileCreator.java).
+
 ### CAS (pac4j-cas module)
 
-To login with a CAS server, an indirect [`CasClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/CasClient.java) must be defined and optionnally a [`CasProxyReceptor`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/CasProxyReceptor.java) to deal with proxies. For example: `CasClient casClient = new CasClient("https://mycasserver/login");`
+To login with a CAS server, an indirect [`CasClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/CasClient.java) must be defined and optionally a [`CasProxyReceptor`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/CasProxyReceptor.java) to deal with proxies. For example: `CasClient casClient = new CasClient("https://mycasserver/login");`
 
 => [More information](#cas-support)
 
@@ -42,7 +46,7 @@ You can use the following clients depending on the way you get the credentials a
 | Mechanism | Module | Class
 |--------------------------|--------|--------
 | IP regexp authentication | pac4j-http | [`IpRegexpAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/authorization/authorizer/IpRegexpAuthorizer.java)
-| Cache | pac4j-core | [`LocalCachingAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/credentials/authenticator/LocalCachingAuthenticator.java)
+| Cache | pac4j-core | [`LocalCachingAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/authenticator/LocalCachingAuthenticator.java)
 | JWT generation / authentication | pac4j-jwt | [`JwtAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-jwt/src/main/java/org/pac4j/jwt/credentials/authenticator/JwtAuthenticator.java)
 | LDAP authentication | pac4j-ldap | [`LdapAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-ldap/src/main/java/org/pac4j/ldap/credentials/authenticator/LdapAuthenticator.java)
 | Relational DB authentication | pac4j-sql | [`DbAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-sql/src/main/java/org/pac4j/sql/credentials/authenticator/DbAuthenticator.java)
@@ -90,7 +94,7 @@ casClient.setCasProxyReceptor(new CasProxyReceptor());
 // casClient.setCasProtocol(CasProtocol.CAS20);
 ```
 
-In this case, the `org.pac4j.cas.profile.CasProxyProfile` must be used to get proxy tickets for other CAS services:
+In this case, a `org.pac4j.cas.profile.CasProxyProfile` is returned after a successful authentication and it can be used to get proxy tickets for other CAS services:
 
 ```java
 CasProxyProfile casProxyProfile = (CasProxyProfile) casProfile;
@@ -116,9 +120,10 @@ SAML2ClientConfiguration cfg = new SAML2ClientConfiguration("resource:samlKeysto
 ```
 
 The first parameter (`keystorePath`) should point to your keystore:
-- using the `resource:` prefix, the following file path will be searched in the classpath
+- using the `resource:` prefix, the following file path will be searched in as a resources stream (`CommonHelper.class.getResourceAsStream`)
+- using the `classpath:` prefix, the following file path will be searched in as a resources stream (`Thread.currentThread().getContextClassLoader().getResourceAsStream`)
 - using `file:` prefix means the keystore is accessible on the following file path
-- it can also be an url (starting with `http:`)
+- it can also be an url (starting with `http:` or `https:`)
 - otherwise, it is considered to be a file path.
 
 The second parameter (`keystorePassword`) is the value of the `-storepass` option for the keystore generation while the third parameter (`privateKeyPassword`) is the value of the `-keypass` option.
