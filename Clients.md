@@ -39,7 +39,7 @@ You can use the following clients for:
 => [More information](#openid-connect-support)
 ### HTTP clients (pac4j-http module)
 
-You can use the following clients depending on the way you get the credentials are passed to the HTTP request. They require an `Authenticator` (and optionally a `ProfileCreator`):
+You can use the following clients depending on the way the credentials are passed to the HTTP request. They require an `Authenticator` (and optionally a `ProfileCreator`):
 
 [Form (indirect)](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/indirect/FormClient.java) - [Basic auth (indirect)](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/indirect/IndirectBasicAuthClient.java) - [Basic auth (direct)](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/direct/DirectBasicAuthClient.java) - [IP](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/direct/IpClient.java) - [Cookie](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/direct/CookieClient.java) - [Header](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/direct/HeaderClient.java) - [Parameter](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/direct/ParameterClient.java)
 
@@ -227,6 +227,6 @@ Generally, the new user profile must also inherit from the base profile of the p
 
 - for the second case (web services = direct client), you must understand if you need a full client which will extract the credentials from the request, validate credentials and create the user profile or just an authenticator to validate credentials. Given the fact we already have many direct clients and thus many ways to extract credentials from the request (header, IP, parameter...), you certainly want to only create a new authenticator to validate credentials from a specific data source. Thus, you just need to implement the `Authenticator` interface and provide the necessary logic. A new client would go into the `pac4j-http` module while a new authenticator would certainly go into a new module.  
 It's unlikely you need new credentials as `UsernamePasswordCredentials` and `TokenCredentials` (a simple string) already exist, but it can be done by inheriting from `HttpCredentials`.  
-The new user profile would inherit from `HttpProfile`.
+The new user profile would inherit from `CommonProfile`.
 
 In all cases, there is nothing better than taking a look at other clients and authenticators as examples. Don't hesitate to ask any questions on the [pac4j-dev mailing list](https://groups.google.com/forum/?fromgroups#!forum/pac4j-dev).
