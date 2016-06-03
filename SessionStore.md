@@ -5,4 +5,4 @@ These methods can be backed by a [`SessionStore`](https://github.com/pac4j/pac4j
 The [`J2EContext`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/context/J2EContext.java) currently uses the [`J2ESessionStore`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/context/session/J2ESessionStore.java). In Play, we have a specific [`PlayCacheStore`](https://github.com/pac4j/play-pac4j/blob/master/src/main/java/org/pac4j/play/store/PlayCacheStore.java) as well as in Knox, which has a cookie-based [`KnoxSessionStore`](https://github.com/apache/knox/blob/master/gateway-provider-security-pac4j/src/main/java/org/apache/hadoop/gateway/pac4j/session/KnoxSessionStore.java).
 
 
-In the future, we can imagine having session store implementations for Memcached or Redis.
+In the future, we could have session store implementations for Memcached or Redis.
