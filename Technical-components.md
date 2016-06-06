@@ -29,20 +29,45 @@ This is the core module of the project with the core classes/interfaces:
 * the [`Credentials`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/Credentials.java) class is the base class for all credentials. A hierarchy of credentials exists: `TokenCredentials`, `AnonymousCredentials`, `UsernamePasswordCredetials` as well as in the other modules: `CasCredentials`, `Saml2Credentials`, `UsernamePasswordCredentials`...
 * the [`Authenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/authenticator/Authenticator.java) defines the way to validate credentials / password. A hierarchy exists: `TokenAuthenticator`, `LocalCachingAuthenticator`, `UsernamePasswordAuthenticator`...
 * the ['CredentialsExtractor`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/extractor/CredentialsExtractor.java) defines the way to extract credentials from a HTTP request. Several implementations exist: `BasicAuthExtractor`, `FormExtractor` and `HeaderExtractor`
+* the ['PasswordEncoder`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/password/PasswordEncoder.java) defines the way to encode password for authentication
 
 ##### `org.pac4j.core.engine` package:
 
+* the [`SecurityLogic`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/engine/SecurityLogic.java) interface and its default implementation: `DefaultSecurityLogic` define the way to protect an url in the pac4j security model
+* the [`CallbackLogic`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/engine/CallbackLogic.java) interface and its default implementations: `DefaultCallbackLogic` and `J2ERenewSessionCallbackLogic` define the way to finish a remote authentication login process in the pac4j security model
+* the [`ApplicationLogoutLogic`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/engine/ApplicationLogoutLogic.java) interface and its default implementation: `DefaultApplicationLogoutLogic` define the way to perform the application logout in the pac4j security model
+
+##### `org.pac4j.core.exception` package:
+
+* the [`TechnicalException`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/exception/TechnicalException.java) is the root unchecked exception for pac4j from which most exception inherit: `CredentialsException`, `AccountNotFoundException`...
+* the [`HttpAction`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/exception/HttpAction.java) is dedicated to request a specific HTTP action (and break the current logic / flow)
+
+##### `org.pac4j.core.http` package:
+
+##### `org.pac4j.core.io` package:
+
+##### `org.pac4j.core.kryo` package:
+
+##### `org.pac4j.core.matching` package:
+
+* [`MatchingChecker`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/matching/MatchingChecker.java) and its default implementation: [`DefaultMatchingChecker`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/matching/DefaultMatchingChecker.java) are meant to check if the current request matches (regarding [`Matcher`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/matching/Matcher.java)) and must be enforced to security checks (it is used in some pac4j implementations).
+
+##### `org.pac4j.core.profile` package:
 
 * the [`UserProfile`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/UserProfile.java) class is the base class for all user profiles (it is associated with attributes definition and converters). A hierarchy of user profiles exists: `CommonProfile`, `OAuth20Profile`, `FacebookProfile`... The `CommonProfile` class inherits from the `UserProfile` class and implements all the common getters that profiles must have (`getFirstName()`, `getEmail()`...)
 * [`AttributesDefinition`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/AttributesDefinition.java): it's the attributes definition for a specific type of profile
 * the [`ProfileManager`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/ProfileManager.java) class manages the user profile using the web context: it gets/sets/removes the current user profile
 
+##### `org.pac4j.core.redirect` package:
+
+##### `org.pac4j.core.util` package:
 
 
 
 
 
-* [`MatchingChecker`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/matching/MatchingChecker.java) and its default implementation: [`DefaultMatchingChecker`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/matching/DefaultMatchingChecker.java) are meant to check if the current request matches (regarding [`Matcher`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/matching/Matcher.java)) and must be enforced to security checks (it is used in some pac4j implementations).
+
+
 
 
 #### pac4j-oauth:
