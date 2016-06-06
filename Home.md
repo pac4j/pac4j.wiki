@@ -6,7 +6,7 @@
 
 ### Advanced concepts: [SessionStore](/pac4j/pac4j/wiki/SessionStore) and [matchers](/pac4j/pac4j/wiki/Matchers)
 
-### [How to implement `pac4j` for a new framework / tool](/pac4j/pac4j/wiki/Implement-pac4j-for-a-new-framework---tool)
+### [How to implement `pac4j` for a new framework / tool](/pac4j/pac4j/wiki/How-to-implement-pac4j-for-a-new-framework---tool)
 
 ### [Technical components](/pac4j/pac4j/wiki/Technical-components) documentation
 
