@@ -24,22 +24,22 @@ config.addAuthorizer("custom", new CustomAuthorizer());
 Notice you may also use the `ConfigSingleton` object to keep one instance of your configuration and share it among the different components (if you don't have any dependency injection capability). You can also use the `ConfigFactory` to build you configuration if no other mean is available.
 You can also add **matchers** to define whether the security must apply or not.
 
-#### 3) "Filters"
+#### 3) "Filters / controllers"
 
-To secure your Java web application, **the reference implementation is to create three "filters"**:
+To secure your Java web application, **the reference implementation is to create three "filters / controllers"**:
 
 - one to **protect urls**
 - another one to **receive callbacks** for stateful authentication processes (indirect clients)
-- the last one for the **application logout**.
+- the last one **to perform application logout**.
 
 In your framework, you will need to create:
 
-1) a specific `EnvSpecificWebContext` implementing the [`WebContext`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/context/WebContext.java) interface except for J2E environment where you can already use the existing the `J2EContext`. 
+1) a specific `EnvSpecificWebContext` implementing the [`WebContext`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/context/WebContext.java) interface except for J2E environment where you can already use the existing the `J2EContext`
 
 2) optionally a specific `EnvSpecificHttpActionAdapter` implementing the [`HttpActionAdapter`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/http/HttpActionAdapter.java) if you need to turn actions performed on the web context into specific framework actions.
 
 
-##### a) Secure an url
+##### A) Secure an url
 
 The logic to secure an url is defined by the `SecurityLogic` interface and its default implementation: [`DefaultSecurityLogic`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/engine/DefaultSecurityLogic.java). In your framework, you must define the appropriate "filter", "interceptor", "controller" or whatever the mechanism used to intercept the HTTP request and delegate to the `SecurityLogic` class:
 
@@ -52,7 +52,7 @@ The logic to secure an url is defined by the `SecurityLogic` interface and its d
 4) Finally, if the user is still not authenticated (no profile), he is redirected to the appropriate identity provider if the first defined client is an indirect one in the **clients** configuration. Otherwise, a 401 error page is displayed.
 
 
-##### b) Handle callback for indirect client
+##### B) Handle callback for indirect client
 
 The logic to handle callbacks is defined by the `CallbackLogic` interface and its default implementations: [`DefaultCallbackLogic`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/engine/DefaultCallbackLogic.java) and [`J2ERenewSessionCallbackLogic`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/engine/J2ERenewSessionCallbackLogic.java). In your framework, you must define the appropriate "controller" to reply to an HTTP request and delegate the call to the `CallbackLogic` class:
 
@@ -61,4 +61,12 @@ The logic to handle callbacks is defined by the `CallbackLogic` interface and it
 2) finally, the user is redirected back to the originally requested url (or to the **defaultUrl**).
 
 
-##### c) Application logout
+##### C) Application logout
+
+The logic to perform the application logout is defined by the `ApplicationLogoutLogic` interface and its default implementation: [`DefaultApplicationLogoutLogic`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/engine/DefaultApplicationLogoutLogic.java). In your framework, you must define the appropriate "controller" to reply to an HTTP request and delegate the call to the `ApplicationLogoutLogic` class:
+
+1) after logout, the user is redirected to the url defined by the **url** request parameter if it matches the **logoutUrlPattern**
+
+2) or the user is redirected to the **defaultUrl** if it is defined
+
+3) otherwise, a blank page is displayed.
