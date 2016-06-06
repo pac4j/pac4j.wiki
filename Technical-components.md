@@ -10,7 +10,7 @@ This is the core module of the project with the core classes/interfaces:
 * the [`Clients`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/Clients.java) class is used to gather all clients (on the same callback url for stateful / indirect clients)
 * [`ClientFinder`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/ClientFinder.java) and its default implementation: [`DefaultClientFinder`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/DefaultClientFinder.java) are meant to retrieve the current client(s) for an incoming request
 
-#### `org.pac4j.core.credentials` package:
+##### `org.pac4j.core.credentials` package:
 
 * the [`Credentials`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/Credentials.java) class is the base class for all credentials. A hierarchy of credentials exists: `TokenCredentials`, `AnonymousCredentials`, `UsernamePasswordCredetials` as well as in the other modules: `CasCredentials`, `Saml2Credentials`, `UsernamePasswordCredentials`...
 
