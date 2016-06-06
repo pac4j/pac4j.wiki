@@ -28,15 +28,16 @@ You can also add **matchers** to define whether the security must apply or not.
 
 To secure your Java web application, **the reference implementation is to create three "filters"**:
 
-- **one to protect urls**
-- **another one to receive callbacks** for stateful authentication processes (indirect clients)
-- **the last one for the application logout**.
+- one to **protect urls**
+- another one to **receive callbacks** for stateful authentication processes (indirect clients)
+- the last one for the **application logout**.
 
 In your framework, you will need to create:
 
-1) a specific `EnvSpecificWebContext` implementing the [`WebContext`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/context/WebContext.java) except if you can already use the existing the `J2EContext`. 
+1) a specific `EnvSpecificWebContext` implementing the [`WebContext`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/context/WebContext.java) interface except for J2E environment where you can already use the existing the `J2EContext`. 
 
-2) 
+2) optionally a specific `EnvSpecificHttpActionAdapter` implementing the [`HttpActionAdapter`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/http/HttpActionAdapter.java) if you need to turn actions performed on the web context into specific framework actions.
+
 
 ##### a) Secure an url
 
@@ -52,6 +53,12 @@ The logic to secure an url is defined by the `SecurityLogic` interface and its d
 
 
 ##### b) Handle callback for indirect client
+
+The logic to handle callbacks is defined by the `CallbackLogic` interface and its default implementations: [`DefaultCallbackLogic`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/engine/DefaultCallbackLogic.java) and [`J2ERenewSessionCallbackLogic`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/engine/J2ERenewSessionCallbackLogic.java). In your framework, you must define the appropriate "controller" to reply to an HTTP request and delegate the call to the `CallbackLogic` class:
+
+1) the credentials are extracted from the current request to fetch the user profile (from the identity provider) which is then saved in the web session.
+
+2) finally, the user is redirected back to the originally requested url (or to the **defaultUrl**).
 
 
 ##### c) Application logout
