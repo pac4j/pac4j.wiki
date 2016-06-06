@@ -4,25 +4,43 @@ The `pac4j` Maven project is composed of 14 modules.
 
 This is the core module of the project with the core classes/interfaces:
 
+##### `org.pac4j.core.authorization` package:
+
+* the [`Authorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/Authorizer.java) interface defines the way to check the authorizations on the user profile(s) or on the web context. Several authorizers exist: `RequireAnyPermissionAuthorizer`, 'IsAuthenticatedAuthorizer`, `XFrameOptionsHeader`, `CsrfTokenGenerator`...
+* [`AuthorizationChecker`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/AuthorizationChecker.java) and its default implementation: [`DefaultAuthorizationChecker`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/DefaultAuthorizationChecker.java) are meant to check authorizations on a user profile and web context
+* the [`AuthorizationGenerator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/AuthorizationGenerator.java) is an interface to implement to compute roles and permissions from a user profile. Several implementations exist: `DefaultRolesPermissionsAuthorizationGenerator`, `FromAttributesAuthorizationGenerator` and `SpringSecurityPropertiesAuthorizationGenerator`
+
 ##### `org.pac4j.core.client` package:
 
 * the [`Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/Client.java) interface is the **main API of the project** as it defines the contract that all clients must follow: `redirect(WebContext,boolean)`, `getCredentials(WebContext)` and `getUserProfile(Credentials,WebContext)`. A client is an authentication mechanism, it is responsible for starting the authentication process (indirect / stateful: `IndirectClient` / `IndirectClientV2`) and then getting the credentials and the user profile (UI use case) or directly (direct / stateless: `DirectClient` / `DirectClientV2`) getting and validating credentials and getting the user profile (web services use case). A hierarchy of clients exists: `FacebookClient`, `CasClient` in the other modules...
 * the [`Clients`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/Clients.java) class is used to gather all clients (on the same callback url for stateful / indirect clients)
 * [`ClientFinder`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/ClientFinder.java) and its default implementation: [`DefaultClientFinder`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/DefaultClientFinder.java) are meant to retrieve the current client(s) for an incoming request
 
+##### `org.pac4j.core.config` package:
+
+* [`Config`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/config/Config.java): it's the application configuration composed of clients and authorizers. It can be used with a `ConfigFactory`, a `ConfigBuilder` and a `ConfigSingleton` depending on the framework capabilities
+
+##### `org.pac4j.core.context` package:
+
+* the [`WebContext`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/context/WebContext.java) interface represents a web context which can be implemented in J2E or another environment: it represents the current HTTP request response and session, regardless of the framework. It internally relies on a [`SessionStore`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/context/session/SessionStore.java)
+
 ##### `org.pac4j.core.credentials` package:
 
 * the [`Credentials`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/Credentials.java) class is the base class for all credentials. A hierarchy of credentials exists: `TokenCredentials`, `AnonymousCredentials`, `UsernamePasswordCredetials` as well as in the other modules: `CasCredentials`, `Saml2Credentials`, `UsernamePasswordCredentials`...
+* the [`Authenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/authenticator/Authenticator.java) defines the way to validate credentials / password. A hierarchy exists: `TokenAuthenticator`, `LocalCachingAuthenticator`, `UsernamePasswordAuthenticator`...
+* the ['CredentialsExtractor`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/extractor/CredentialsExtractor.java) defines the way to extract credentials from a HTTP request. Several implementations exist: `BasicAuthExtractor`, `FormExtractor` and `HeaderExtractor`
+
+##### `org.pac4j.core.engine` package:
 
 
 * the [`UserProfile`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/UserProfile.java) class is the base class for all user profiles (it is associated with attributes definition and converters). A hierarchy of user profiles exists: `CommonProfile`, `OAuth20Profile`, `FacebookProfile`... The `CommonProfile` class inherits from the `UserProfile` class and implements all the common getters that profiles must have (`getFirstName()`, `getEmail()`...)
 * [`AttributesDefinition`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/AttributesDefinition.java): it's the attributes definition for a specific type of profile
 * the [`ProfileManager`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/ProfileManager.java) class manages the user profile using the web context: it gets/sets/removes the current user profile
-* the [`WebContext`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/context/WebContext.java) interface represents a web context which can be implemented in J2E or another environment: it represents the current HTTP request response and session, regardless of the framework. It internally relies on a [`SessionStore`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/context/session/SessionStore.java)
-* the [`AuthorizationGenerator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/AuthorizationGenerator.java) is an interface to implement to compute roles and permissions from a user profile
-* the [`Authorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/Authorizer.java) class is a generic interface to implement to manage authorizations given a user profile and a web context. It has several implementations: `RequireAnyRoleAuthorizer`, `XFrameOptionsHeader`...
-* [`Config`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/config/Config.java): it's the application configuration composed of clients and authorizers. It can be used with a `ConfigFactory`, a `ConfigBuilder` and a `ConfigSingleton` depending on the framework capabilities
-* [`AuthorizationChecker`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/AuthorizationChecker.java) and its default implementation: [`DefaultAuthorizationChecker`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/DefaultAuthorizationChecker.java) are meant to check authorizations on a user profile and web context in pac4j implementations
+
+
+
+
+
 
 * [`MatchingChecker`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/matching/MatchingChecker.java) and its default implementation: [`DefaultMatchingChecker`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/matching/DefaultMatchingChecker.java) are meant to check if the current request matches (regarding [`Matcher`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/matching/Matcher.java)) and must be enforced to security checks (it is used in some pac4j implementations).
 
