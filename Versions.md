@@ -1,16 +1,17 @@
 **pac4j 1.9.0**:
-- Upgrade to Java 8 + all dependencies
-- Removed concepts: client type, client cloning capabilities, raw data, direct/indirect redirection, proxy configuration for OAuth clients (to be set at the JVM level or by overriding the `OAuthRequest` class)
+- Upgraded to Java 8 as well as all most dependency versions
+- Removed useless concepts: client type, client cloning capabilities, raw data, direct/indirect redirection, proxy configuration for OAuth clients (to be set at the JVM level or by overriding the `OAuthRequest` class)
+- All security logics are now available in the core via the `SecurityLogic`, `CallbackLogic` and `ApplicationLogoutLogic` components
+- Any client can be built using the `RedirectActionBuilder`, `CredentialsExtractor`, `Authenticator` and `ProfileCreator` concepts (`DirectClientV2` and `IndirectClientV2`): to be re-used to build asynchronous clients
+- `CredentialsExtractor`, `Authenticator`, `ProfileCreator` and `Authorizer` can throw `HttpAction` (previously named `RequiresHttpAction`) to break the flow and handle custom use cases
+- Typed id are now defined using the full class name (with package): "org.pac4j.oauth.profile.facebook.FacebookProfile#id" instead of "FacebookProfile#id" (use the `getOldTypedId()` method to get the old value)
+- Comparisons for clients / authorizers names are case insensitive and trimmed
 - Most integration tests have been replaced by manual tests (RunXXX classes)
 - Updated OpenID Connect support (`GoogleOidClient` and `AzureAdClient`)
-- Typed id are now defined using the full class name (with package): "org.pac4j.oauth.profile.facebook.FacebookProfile#id" instead of "FacebookProfile#id" (use the `getOldTypedId()` method to get the old value)
-- Any client can be built using the `RedirectActionBuilder`, `CredentialsExtractor`, `Authenticator` and `ProfileCreator` concepts (`DirectClientV2` and `IndirectClientV2`)
-- Comparisons for clients / authorizers names are case insensitive and trimmed
-- `CredentialsExtractor`, `Authenticator`, `ProfileCreator` and `Authorizer` can throw `RequiresHttpAction` to break the flow and handle custom use cases
 
 **pac4j 1.8.8**:
 - Support default client in `Clients`
-- Properly handle Javascript calls on `FormClient``
+- Properly handle Javascript calls on `FormClient`
 - Add `Resource` concept from Spring (in SAML support)
 
 **pac4j 1.8.7**:
