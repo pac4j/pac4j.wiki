@@ -28,8 +28,8 @@ This is the core module of the project with the core classes/interfaces:
 
 * the [`Credentials`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/Credentials.java) class is the base class for all credentials. A hierarchy of credentials exists: `TokenCredentials`, `AnonymousCredentials`, `UsernamePasswordCredetials` as well as in the other modules: `CasCredentials`, `Saml2Credentials`, `UsernamePasswordCredentials`...
 * the [`Authenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/authenticator/Authenticator.java) defines the way to validate credentials / password. A hierarchy exists: `TokenAuthenticator`, `LocalCachingAuthenticator`, `UsernamePasswordAuthenticator`...
-* the ['CredentialsExtractor`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/extractor/CredentialsExtractor.java) defines the way to extract credentials from a HTTP request. Several implementations exist: `BasicAuthExtractor`, `FormExtractor` and `HeaderExtractor`
-* the ['PasswordEncoder`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/password/PasswordEncoder.java) defines the way to encode password for authentication
+* the [`CredentialsExtractor`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/extractor/CredentialsExtractor.java) defines the way to extract credentials from a HTTP request. Several implementations exist: `BasicAuthExtractor`, `FormExtractor` and `HeaderExtractor`
+* the [`PasswordEncoder`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/password/PasswordEncoder.java) defines the way to encode password for authentication
 
 ##### `org.pac4j.core.engine` package:
 
@@ -44,9 +44,17 @@ This is the core module of the project with the core classes/interfaces:
 
 ##### `org.pac4j.core.http` package:
 
+* the [`AjaxResolver`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/http/AjaxRequestResolver.java) interface and its default implementation: `DefaultAjaxResolver` define the way to detect that an HTTP request is an AJAX one
+* the [`CallbackUrlResolver`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/http/CallbackUrlResolver.java) interface and its default implementations: `DefaultCallbackUrlResolver` and `RelativeCallbackUrlResolver` define the way to compute the callback url for an indirect client
+* the [`HttpActionAdapter`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/http/HttpActionAdapter.java) interface and its default implementation: `J2ENopHttpActionAdapter` define the way to turn an action performed on the web context into a specific framework action
+
 ##### `org.pac4j.core.io` package:
 
+* [`Resource`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/io/Resource.java) represents a resource
+
 ##### `org.pac4j.core.kryo` package:
+
+* `ColorSerializer`, `FormattedDateSerializer` and `LocaleSerializer` are Kryo serializers for specific data types
 
 ##### `org.pac4j.core.matching` package:
 
@@ -57,17 +65,17 @@ This is the core module of the project with the core classes/interfaces:
 * the [`UserProfile`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/UserProfile.java) class is the base class for all user profiles (it is associated with attributes definition and converters). A hierarchy of user profiles exists: `CommonProfile`, `OAuth20Profile`, `FacebookProfile`... The `CommonProfile` class inherits from the `UserProfile` class and implements all the common getters that profiles must have (`getFirstName()`, `getEmail()`...)
 * [`AttributesDefinition`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/AttributesDefinition.java): it's the attributes definition for a specific type of profile
 * the [`ProfileManager`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/ProfileManager.java) class manages the user profile using the web context: it gets/sets/removes the current user profile
+* the [`ProfileCreator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/creator/ProfileCreator.java) interface defines the way to create a user profile. The `AuthenticatorProfileCreator` class retrieves the user profile saved by an `Authenticator`
 
 ##### `org.pac4j.core.redirect` package:
 
+* The [`RedirectActionBuilder`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/redirect/RedirectActionBuilder.java) defines the way to redirect a user for a specific indirect client, it is used by the `IndirectClientV2`
+
 ##### `org.pac4j.core.util` package:
 
-
-
-
-
-
-
+* the [`CommonHelper`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/util/CommonHelper.java) gathers some useful methods
+* the `InitializableObject` and `InitializableWebObject` abstract classes handle the initialization of the objects which implement them
+* the `KryoSerializationHelper` and `JavaSerializationHelper` handle serialization
 
 
 #### pac4j-oauth:
@@ -75,10 +83,11 @@ This is the core module of the project with the core classes/interfaces:
 This module is dedicated to OAuth client support:
 
 * the `FacebookClient`, `TwitterClient`... classes are the clients for all the providers: Facebook, Twitter...
-* the `OAuthCredentials` class is the credentials for OAuth support
+* the `OAuthCredentials`, `OAuth10Credentials`... classes are the credentials for OAuth support
 * the `FacebookProfile`, `TwitterProfile`... classes are the associated profiles, returned by the clients.
 
-This module is based on the `pac4j-core` module, the [scribe-java](https://github.com/fernandezpablo85/scribe-java) library for OAuth protocol support, the [Jackson](https://github.com/FasterXML/jackson-core) library for JSON parsing and the [commons-lang3](http://commons.apache.org/lang/) library.
+This module is based on the `pac4j-core` module, the [scribe-java](https://github.com/fernandezpablo85/scribe-java) library for OAuth protocol support and the [Jackson](https://github.com/FasterXML/jackson-core) library for JSON parsing.
+
 
 #### pac4j-cas:
 
@@ -87,23 +96,22 @@ This module is dedicated to CAS client support:
 * the `CasClient` class is the client for a CAS server (the `CasProxyReceptor` is dedicated to CAS proxy support)
 * the `CasRestFormClient` and the `CasRestBasicAuthClient` are direct clients which perform authentication via the CAS REST API (and generates a `HttpTGTProfile`)
 * the `CasCredentials` class is the credentials for CAS support
-* the `CasProfile` and `CasProxyProfile` classes are the user profile returned by the `CasClient` and the `CasProxyReceptor`.
+* the `CasProfile` and `CasProxyProfile` classes are the user profiles returned by the `CasClient` and the `CasProxyReceptor`.
 
 This module is based on the `pac4j-core` module and the [Jasig CAS client](https://github.com/Jasig/java-cas-client).
+
 
 #### pac4j-http:
 
 This module is dedicated to HTTP protocol support:
 
 * the `FormClient` & `IndirectBasicAuthClient` classes are the clients for the stateful form and basic auth authentications
-* the `BasicAuthClient`, `HeaderClient`, `ParameterClient`, `CookieClient` and `IpClient` classes are the clients for direct / stateless authentications based on basic auth, HTTP header, GET/POST parameter or the IP address
-* the `BasicAuthExtractor`, `FormExtractor`, `IpExtractor`, `HeaderExtractor`, `CookieExtractor` and `ParameterExtractor` are the classes used by the clients to extract the right credentials from the HTTP request. They inherit from the [Extractor](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/credentials/extractor/Extractor.java)
-* the `UsernamePasswordCredentials` class is the username/password credentials while the `TokenCredentials` class represents a String credentials (both inherit from `HttpCredentials`)
-* the `IpAuthenticator` class validate the IP address based on a regexp (it inherits from `Authenticator`, which is the interface to implement to validate user credentials)
-* the `AuthenticatorProfileCreator` class retrieves the user profile saved by an `Authenticator` (it inherits from the [ProfileCreator](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/profile/creator/ProfileCreator.java) which is the interface to implement to create a user profile from credentials)
-* the `HttpProfile` class is the user profile returned by all HTTP clients.
+* the `DirectBasicAuthClient`, `HeaderClient`, `ParameterClient`, `CookieClient` and `IpClient` classes are the clients for direct / stateless authentications based on basic auth, HTTP header, GET/POST parameter or the IP address
+* the `IpExtractor`, `HeaderExtractor`, `CookieExtractor` and `ParameterExtractor` are the classes used by the clients to extract the right credentials from the HTTP request. They inherit from the `CredentialsExtractor`
+* the `IpAuthenticator` class validate the IP address based on a regexp (it inherits from `Authenticator`, which is the interface to implement to validate user credentials).
 
 This module is based on the `pac4j-core` module and the [commons-codec](http://commons.apache.org/codec/) library.
+
 
 #### pac4j-openid:
 
@@ -115,6 +123,7 @@ This module is dedicated to OpenID protocol support:
 
 This module is based on the `pac4j-core` module and the [openid4java](http://code.google.com/p/openid4java/) library.
 
+
 #### pac4j-saml:
 
 This module is dedicated to SAML support:
@@ -125,27 +134,28 @@ This module is dedicated to SAML support:
 
 This module is based on the `pac4j-core` module and the [OpenSAML library](https://wiki.shibboleth.net/confluence/display/OpenSAML/Home).
 
-In case you use the library against Microsoft ADFS (Active Directory Federation Services), a SAML Identity Provider server, please have a look into file README-ADFS.txt for details on how to setup your client.
 
 #### pac4j-gae:
 
-This module is dedicated to Gae connexion login mechanism support:
+This module is dedicated to Google App Engine connexion login mechanism support:
 
-* the `GaeUserServiceClient` is the client for Gae
-* the `GaeUserServiceCredentials` class is the credentials for gae support
+* the `GaeUserServiceClient` is the client for GAE
+* the `GaeUserServiceCredentials` class is the credentials for GAE support
 * the `GaeUserServiceProfile` class is the associated profile, returned by the client.
 
 This module is based on the `pac4j-core` module and the [Google App Engine API](http://appengine.google.com) library.
+
 
 #### pac4j-oidc:
 
 This module is dedicated to OpenID Connect 1.0 support:
 
-* the `OidcClient` class is the client for integrating with an OpenID Connect compliant Provider
+* the `OidcClient`, `AzureAdClient` and ` GoogleOidcClient` classes are the generic client for an OpenID Connect compliant Provider, for Azure and for Google
 * the `OidcCredentials` class is the credentials for OpenID Connect support
-* the `OidcProfile` class is the user profile returned by the *OidcClient*.
+* the `OidcProfile`, `AzureAdProfile` and `GoogleOidcProfile` classes are the the user profiles returned by the previous clients.
 
-This module is based on the `pac4j-core` module and the excellent [Nimbus OAuth 2.0 SDK with OpenID Connect extensions](http://connect2id.com/products/nimbus-oauth-openid-connect-sdk).
+This module is based on the `pac4j-core` module and the [Nimbus OAuth 2.0 SDK with OpenID Connect extensions](http://connect2id.com/products/nimbus-oauth-openid-connect-sdk).
+
 
 #### pac4j-jwt:
 
@@ -165,6 +175,7 @@ This module is made to authenticate users from a LDAP:
 
 This module is based on the `pac4j-core` module and the [Ldaptive library](http://www.ldaptive.org).
 
+
 #### pac4j-sql:
 
 This module is made to authenticate users from a relational DB:
@@ -174,6 +185,7 @@ This module is made to authenticate users from a relational DB:
 
 This module is based on the `pac4j-core` module and the [JDBI library](http://jdbi.org).
 
+
 #### pac4j-mongo:
 
 This module is made to authenticate users from MongoDB:
@@ -182,6 +194,7 @@ This module is made to authenticate users from MongoDB:
 * the `MongoProfile` class is returned for a user authenticated from MongoDB.
 
 This module is based on the `pac4j-core` module and the [Java MongoDB driver](http://docs.mongodb.org/ecosystem/drivers/java).
+
 
 #### pac4j-stormpath:
 
