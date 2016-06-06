@@ -6,7 +6,7 @@ This is the core module of the project with the core classes/interfaces:
 
 ##### `org.pac4j.core.authorization` package:
 
-* the [`Authorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/Authorizer.java) interface defines the way to check the authorizations on the user profile(s) or on the web context. Several authorizers exist: `RequireAnyPermissionAuthorizer`, 'IsAuthenticatedAuthorizer`, `XFrameOptionsHeader`, `CsrfTokenGenerator`...
+* the [`Authorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/Authorizer.java) interface defines the way to check the authorizations on the user profile(s) or on the web context. Several authorizers exist: `RequireAnyPermissionAuthorizer`, `IsAuthenticatedAuthorizer`, `XFrameOptionsHeader`, `CsrfTokenGenerator`...
 * [`AuthorizationChecker`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/AuthorizationChecker.java) and its default implementation: [`DefaultAuthorizationChecker`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/DefaultAuthorizationChecker.java) are meant to check authorizations on a user profile and web context
 * the [`AuthorizationGenerator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/AuthorizationGenerator.java) is an interface to implement to compute roles and permissions from a user profile. Several implementations exist: `DefaultRolesPermissionsAuthorizationGenerator`, `FromAttributesAuthorizationGenerator` and `SpringSecurityPropertiesAuthorizationGenerator`
 
