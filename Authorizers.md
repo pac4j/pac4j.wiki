@@ -5,7 +5,7 @@
 
 Notice that this concept of `Authorizer` has a broader meaning than generally in the security field.
 
-All pac4j implementations using authorizers (except Jooby and Ratpack) use the [`DefaultAuthorizationChecker`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/checker/DefaultAuthorizationChecker.java) component and thus, some of the following `Authorizer` are automatically available via the short names described below:
+Most pac4j implementations using authorizers use the [`DefaultAuthorizationChecker`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/checker/DefaultAuthorizationChecker.java) component and thus, some of the following `Authorizer` are automatically available via the short names described below:
 
 - `hsts` for the `StrictTransportSecurityHeader` authorizer
 - `nosniff` for the `XContentTypeOptionsHeader` authorizer
@@ -15,7 +15,11 @@ All pac4j implementations using authorizers (except Jooby and Ratpack) use the [
 - `securityheaders` as a shortcut for `hsts,nosniff,noframe,xssprotection,nocache`
 - `csrfToken` for the `CsrfTokenGeneratorAuthorizer` authorizer
 - `csrfCheck` for the `CsrfAuthorizer` authorizer
-- `csrf` as a shortcut for `csrfToken,csrfCheck`.
+- `csrf` as a shortcut for `csrfToken,csrfCheck`
+- `isAnonymous` for the `IsAnonymousAuthorizer` authorizer
+- `isAuthenticated` for the `IsAuthenticatedAuthorizer` authorizer
+- `isFullyAuthenticated` for the `IsFullyAuthenticatedAuthorizer` authorizer
+- `isRemembered` for the `IsRememberedAuthorizer` authorizer.
 
 
 ### Available **authorizers** for the user profile:
@@ -29,6 +33,14 @@ To check roles and permissions on the user profile, you first need to compute th
 - [`RequireAnyPermissionAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/RequireAnyPermissionAuthorizer.java) checks that a user profile has at least one of the expected permissions
 
 - [`RequireAllPermissionsAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/RequireAllPermissionsAuthorizer.java) checks that a user profile has all the expected permissions
+
+- [`IsAnonymousAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/IsAnonymousAuthorizer.java) checks that the user is anonymous (no profile or an `AnonymousProfile`)
+
+- [`IsAuthenticatedAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/IsAuthenticatedAuthorizer.java) checks that the user has the profile which is not an `AnonymousProfile`
+
+- [`IsFullyAuthenticatedAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/IsFullyAuthenticatedAuthorizer.java) checks that the user is authenticated, but not remembered (`isRemembered` method)
+
+- [`IsRememberedAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/IsRememberedAuthorizer.java) checks that the user is authenticated and only remembered (`isRemembered` method)
 
 - [`CheckProfileTypeAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/CheckProfileTypeAuthorizer.java) checks the current profile type of the authenticated user
 
@@ -57,3 +69,4 @@ To check roles and permissions on the user profile, you first need to compute th
 ### Creating your own authorizer
 
 Creating an authorizer is very easy: you just need to implement the `Authorizer` interface and define the check logic inside the `isAuthorized` method.
+Notice that advanced use cases can be at worst implemented by throwing a `HttpAction`.
