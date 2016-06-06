@@ -1,4 +1,11 @@
-`pac4j` is an easy and powerful security engine. Add the `pac4j-core` dependency to benefit from the core API of `pac4j`. Other dependencies will be optionally added for specific support: `pac4j-oauth` for OAuth, `pac4j-cas` for CAS, `pac4j-saml` for SAML...
+`pac4j` is an easy and powerful security engine. It comes with the appropriate concepts and components to be implemented in any framework / tooks.
+
+#### 1) Dependency
+
+Add the `pac4j-core` dependency to benefit from the core API of `pac4j`. Other dependencies will be optionally added for specific support: `pac4j-oauth` for OAuth, `pac4j-cas` for CAS, `pac4j-saml` for SAML...
+
+
+#### 2) Configuration
 
 To define your security configuration, gather all your authentication mechanisms = [**clients**](https://github.com/pac4j/pac4j/wiki/Clients) via the `Clients` class (to share the same callback url). Also define your [**authorizers**](https://github.com/pac4j/pac4j/wiki/Authorizers) to check authorizations and aggregate both (clients and authorizers) on the `Config`:
 
@@ -15,73 +22,36 @@ config.addAuthorizer("custom", new CustomAuthorizer());
 ```
 
 Notice you may also use the `ConfigSingleton` object to keep one instance of your configuration and share it among the different components (if you don't have any dependency injection capability). You can also use the `ConfigFactory` to build you configuration if no other mean is available.
- 
-To secure your Java web application, **the reference implementation is to create two "filters"**: **one to protect urls**, **the other one to receive callbacks** for stateful authentication processes (indirect clients).
+You can also add **matchers** to define whether the security must apply or not.
 
-1) **For your protection "filter", it must be based on two String parameters: `clientName`** (list of clients used for authentication) **and `authorizerName`** (list of authorizers to check authorizations) and **use the following logic (loop on direct clients for authentication then check the user profile and authorizations)**:
+#### 3) "Filters"
 
-```java
-EnvSpecificWebContext context = new EnvSpecificWebContex(...);
-Clients configClients = config.getClients();
-List<Client> currentClients = clientFinder.find(configClients, context, clientName);
+To secure your Java web application, **the reference implementation is to create three "filters"**:
 
-boolean useSession = useSession(context, currentClients);
-ProfileManager manager = new ProfileManager(context);
-UserProfile profile = manager.get(useSession);
+- **one to protect urls**
+- **another one to receive callbacks** for stateful authentication processes (indirect clients)
+- **the last one for the application logout**.
 
-if (profile == null && currentClients != null && currentClients.size() > 0) {
-  for (final Client currentClient: currentClients) {
-    if (currentClient instanceof DirectClient) {
-      final Credentials credentials;
-      try {
-        credentials = currentClient.getCredentials(context);
-      } catch (RequiresHttpAction e) { ... }
-      profile = currentClient.getUserProfile(credentials, context);
-      if (profile != null) {
-        manager.save(useSession, profile);
-        break;
-      }
-    }
-  }
-}
+In your framework, you will need to create:
 
-if (profile != null) {
-  if (authorizationChecker.isAuthorized(context, profile, authorizerName, config.getAuthorizers())) {
-    grantAccess();
-  } else {
-    forbidden(context, currentClients, profile);
-  }
-} else {
-  if (startAuthentication(context, currentClients)) {
-    saveRequestedUrl(context, currentClients);
-    redirectToIdentityProvider(context, currentClients);
-  } else {
-    unauthorized(context, currentClients);
-  }
-}
-```
+1) a specific `EnvSpecificWebContext` implementing the [`WebContext`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/context/WebContext.java) except if you can already use the existing the `J2EContext`. 
 
-The `EnvSpecificWebContext` class is a specific implementation of the `WebContext` interface for your framework.
+2) 
 
-See the final implementations in [j2e-pac4j](https://github.com/pac4j/j2e-pac4j/blob/master/src/main/java/org/pac4j/j2e/filter/RequiresAuthenticationFilter.java#L91) and [play-pac4j](https://github.com/pac4j/play-pac4j/blob/master/play-pac4j-java/src/main/java/org/pac4j/play/java/RequiresAuthenticationAction.java#L95).
+##### a) Secure an url
 
-2) **For your callback "filter", get the credentials and the user profile on the callback url**:
+The logic to secure an url is defined by the `SecurityLogic` interface and its default implementation: [`DefaultSecurityLogic`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/engine/DefaultSecurityLogic.java). In your framework, you must define the appropriate "filter", "interceptor", "controller" or whatever the mechanism used to intercept the HTTP request and delegate to the `SecurityLogic` class:
 
-```java
-EnvSpecificWebContext context = new EnvSpecificWebContex(...);
-Clients clients = config.getClients();
-Client client = clients.findClient(context);
+1) If the HTTP request matches the **matchers** configuration (or no **matchers** are defined), the security is applied. Otherwise, the user is automatically granted access
 
-Credentials credentials;
-try {
-  credentials = client.getCredentials(context);
-} catch (RequiresHttpAction e) {
-  handleSpecialHttpBehaviours();
-}
+2) First, if the user is not authenticated (no profile) and if some clients have been defined in the **clients** parameter, a login is tried for the direct clients
 
-UserProfile profile = client.getUserProfile(credentials, context);
-saveUserProfile(context, profile);
-redirectToOriginallyRequestedUrl(context, response);
-```
+3) Then, if the user has profile, authorizations are checked according to the **authorizers** configuration. If the authorizations are valid, the user is granted access. Otherwise, a 403 error page is displayed
 
-See the final implementations in [j2e-pac4j](https://github.com/pac4j/j2e-pac4j/blob/master/src/main/java/org/pac4j/j2e/filter/CallbackFilter.java#L65) and [play-pac4j](https://github.com/pac4j/play-pac4j/blob/master/play-pac4j-java/src/main/java/org/pac4j/play/CallbackController.java#L63).
+4) Finally, if the user is still not authenticated (no profile), he is redirected to the appropriate identity provider if the first defined client is an indirect one in the **clients** configuration. Otherwise, a 401 error page is displayed.
+
+
+##### b) Handle callback for indirect client
+
+
+##### c) Application logout
