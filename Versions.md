@@ -1,3 +1,7 @@
+**pac4j 1.9.1**:
+- the `Authenticator` and `ProfileCreator` have access to the web context
+- the signature of the SAML authentication requests can be disabled
+
 **pac4j 1.9.0**:
 - Upgraded to Java 8 as well as all most dependency versions
 - Removed useless concepts: client type, client cloning capabilities, raw data, direct/indirect redirection, proxy configuration for OAuth clients (to be set at the JVM level or by overriding the `OAuthRequest` class)
