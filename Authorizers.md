@@ -21,6 +21,7 @@ Most pac4j implementations using authorizers use the [`DefaultAuthorizationCheck
 - `isFullyAuthenticated` for the `IsFullyAuthenticatedAuthorizer` authorizer
 - `isRemembered` for the `IsRememberedAuthorizer` authorizer.
 
+==
 
 ### Available **authorizers** for the user profile:
 
@@ -44,6 +45,7 @@ To check roles and permissions on the user profile, you first need to compute th
 
 - [`CheckProfileTypeAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/CheckProfileTypeAuthorizer.java) checks the current profile type of the authenticated user
 
+==
 
 ### Available **authorizers** for the web context:
 
@@ -64,9 +66,3 @@ To check roles and permissions on the user profile, you first need to compute th
 - [`StrictTransportSecurityHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/StrictTransportSecurityHeader.java) enforces the browser that it should only be communicated with using HTTPS
 
 - [`CacheControlHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/CacheControlHeader.java) enforces the browser that it should only be communicated with using HTTPS
-
-
-### Creating your own authorizer
-
-Creating an authorizer is very easy: you just need to implement the `Authorizer` interface and define the check logic inside the `isAuthorized` method.
-Notice that advanced use cases can be at worst implemented by throwing a `HttpAction`.
