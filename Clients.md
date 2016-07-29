@@ -1,19 +1,20 @@
-A [`Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/Client.java) represents an authentication mechanism. It performs the login process and returns (if successful) a user profile ([`UserProfile`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/UserProfile.java)) whose roles and permissions can be computed via the appropriate [`AuthorizationGenerator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/generator/AuthorizationGenerator.java).
+A [`Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/Client.java) represents an **authentication mechanism**. It performs the login process and returns (if successful) a user profile ([`UserProfile`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/UserProfile.java)) whose roles and permissions can be computed via the appropriate [`AuthorizationGenerator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/generator/AuthorizationGenerator.java).
 
-It can be of two kinds:
-- a **direct client** is for web services: credentials are passed for each and every HTTP request and the authentication (credentials validation) occurs for each HTTP request. The returned user profile is only available during the HTTP request, it's a stateless mechanism (by default)
-- an **indirect client** is for UI interactions: when trying to access a protected url, the user is redirected to the external identity provider (or a local form or basic auth), logs in and is finally redirected back to the application. The authentication happens once and lasts until the user explicitly logs out or the web session expires. The returned user profile is available for all subsequent requests, it is stored in the web session, it's a stateful mechanism.
+Clients are of two kinds:
 
-See the [authentication flows](https://github.com/pac4j/pac4j/wiki/Authentication-flows).
+| | Direct clients | Indirect clients
+|------|----------------|-----------------
+| Use cases | For web services | For web applications (UI)
+| [Authentication flows](https://github.com/pac4j/pac4j/wiki/Authentication-flows) | 1) Credentials are passed for each HTTP request (to the "security filter") | 1) The originally requested url is saved in session (by the "security filter")<br />2) The user is redirected to the identity provider (by the "security filter")<br />3) Authentication happens at the identity provider (or locally for the `FormClient` and the `IndirectBasicAuthClient`)<br />4) The user is redirected back to the callback endpoint ("callback filter")<br />5) The user is redirected to the originally requested url (by the "callback filter") |
+| How many times the login process occurs? | The authentication happens for every HTTP request (in the "security filter") via the defined [`Authenticator`](https://github.com/pac4j/pac4j/wiki/Authenticators) and `ProfileCreator`.<br />For performance reasons, a cache may be used by wrapping the current `Authenticator` in a `LocalCachingAuthenticator` or the user profile can be saved into the web session using the available web context and the `ProfileManager` class | The authentication happens only once (in the "callback filter") |
+| Where is the user profile saved by default? | In the HTTP request  (stateless) | In the web session (statefull) |
+| Where are the credentials? | Passed for every HTTP request (processed by the "security filter") | On the callback endpoint returned by the identity provider (and retrieved by the "callback filter") |
+| What are the Java implementations? | Direct clients implement the [`DirectClientV2`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/DirectClientV2.java) interface and provides at least an `Authenticator`(and optionally a `CredentialsExtractor` and a `ProfileCreator`) | Some indirect clients implement the deprecated [`IndirectClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/IndirectClient.java) interface when the redirection, authentication process and profile retrieval are closely linked to the authentication mechanism. Other implement the [`IndirectClientV2`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/IndirectClientV2.java) and defines the appropriate `RedirectActionBuilder`, `CredentialsExtractor`, `Authenticator` and `ProfileCreator` |
 
-For most indirect clients, the credentials validation and the user profile retrieval are done by the remote identity provider. For local form and basic auth as well as for all direct clients, it's not the case and the way to validate credentials must be defined via an [`Authenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/credentials/authenticator/Authenticator.java) and the way to create a user profile must be defined via a [`ProfileCreator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/profile/creator/ProfileCreator.java). Generally, no profile creator is necessary as the user retrieved by the `Authenticator` during the validation credentials is returned by the default [`AuthenticatorProfileCreator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/profile/creator/AuthenticatorProfileCreator.java).
 
-So we have two main families of direct / indirect clients:
-- [`DirectClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/DirectClient.java) and [`IndirectClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/IndirectClient.java) are base classes to be overriden and implemented as a whole to build direct / indirect clients
-- [`DirectClientV2`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/DirectClientV2.java) and [`IndirectClientV2`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/IndirectClientV2.java) are base classes to be overriden and built with small components: [`RedirectActionBuilder`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/redirect/RedirectActionBuilder.java), [`CredentialsExtractor`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/extractor/CredentialsExtractor.java), [`Authenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/credentials/authenticator/Authenticator.java) and [`ProfileCreator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/profile/creator/ProfileCreator.java).
+==
 
-
-### CAS (pac4j-cas module)
+### CAS support (pac4j-cas module)
 
 To login with a CAS server, an indirect [`CasClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/CasClient.java) must be defined and optionally a [`CasProxyReceptor`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/CasProxyReceptor.java) to deal with proxies. For example: `CasClient casClient = new CasClient("https://mycasserver/login");`
 
@@ -22,19 +23,19 @@ To login with a CAS server, an indirect [`CasClient`](https://github.com/pac4j/p
 The [`CasRestFormClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/rest/CasRestFormClient.java) and [`CasRestBasicAuthClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/rest/CasRestBasicAuthClient.java) are direct clients which can be used to interact with the REST API of a CAS server. For performance reasons, a `LocalCachingAuthenticator` should be used to avoid sending the credentials for each request. Example: `CasRestFormClient casRestClient = new CasRestFormClient(new LocalCachingAuthenticator(new CasRestAuthenticator("https://mycasserver/"), 100, 10, TimeUnit.SECONDS));`. 
 
 
-### OAuth (pac4j-oauth module)
+### OAuth support (pac4j-oauth module)
 
 Use the following clients to login with their corresponding identity providers:
 
 [BitBucket](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/BitbucketClient.java) - [CAS server using OAuth protocol](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/CasOAuthWrapperClient.java) - [DropBox](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/DropBoxClient.java) - [Facebook](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/FacebookClient.java) - [Foursquare](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/FoursquareClient.java) - [Github](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/GitHubClient.java) - [Google](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/Google2Client.java) - [LinkedIn](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/LinkedIn2Client.java) - [Odnoklassniki](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/OkClient.java) - [ORCiD](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/OrcidClient.java) - [Paypal](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/PayPalClient.java) - [Strava](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/StravaClient.java) - [Twitter](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/TwitterClient.java) - [Vk](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/VkClient.java) - [Windows Live](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/WindowsLiveClient.java) - [Word Press](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/WordPressClient.java) - [Yahoo](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/YahooClient.java)
 
 
-### SAML (pac4j-saml module)
+### SAML support (pac4j-saml module)
 
 The [`SAML2Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-saml/src/main/java/org/pac4j/saml/client/SAML2Client.java) allows to login with a SAML 2 identity provider => [More information](#saml-support)
 
 
-### OpenID Connect (pac4j-oidc module)
+### OpenID Connect support (pac4j-oidc module)
 
 You can use the following clients for:
 
@@ -52,12 +53,12 @@ You can use the following clients depending on the way the credentials are passe
 They require an [`Authenticator`](https://github.com/pac4j/pac4j/wiki/Authenticators) (and optionally a `ProfileCreator`):
 
 
-### Google App Engine (pac4j-gae module)
+### Google App Engine support (pac4j-gae module)
 
 Use the [`GaeUserServiceClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-gae/src/main/java/org/pac4j/gae/client/GaeUserServiceClient.java) to login with the UserService of the Google App Engine.
 
 
-### OpenID: pac4j-openid module
+### OpenID support (pac4j-openid module)
 
 The OpenID protocol is not used very much, but you can still login with Yahoo using the [`YahooOpenIdClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-openid/src/main/java/org/pac4j/openid/client/YahooOpenIdClient.java).
 
