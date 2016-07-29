@@ -1,3 +1,9 @@
+### Creating your own authorizer
+
+Creating an authorizer is very easy: you just need to implement the `Authorizer` interface and define the check logic inside the `isAuthorized` method.
+Notice that advanced use cases can be at worst implemented by throwing a `HttpAction`.
+
+
 ### Creating your own client
 
 First, check that the client or authenticator you want does not already exist on the above lists.
