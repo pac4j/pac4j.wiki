@@ -1,3 +1,5 @@
+Work in progress...
+
 ### Creating your own authorizer
 
 Creating an authorizer is very easy: you just need to implement the `Authorizer` interface and define the check logic inside the `isAuthorized` method.
