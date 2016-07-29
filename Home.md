@@ -1,7 +1,5 @@
 # User manual:
 
-### Understanding the [authentication flows](/pac4j/pac4j/wiki/Authentication-flows)
-
 ### Available [clients and authenticators](/pac4j/pac4j/wiki/Clients) for authentication
 
 ### Available [authorizers](/pac4j/pac4j/wiki/Authorizers) for authorization checks
@@ -9,6 +7,8 @@
 ### Advanced concepts: [SessionStore](/pac4j/pac4j/wiki/SessionStore) and [matchers](/pac4j/pac4j/wiki/Matchers)
 
 ### [Release notes](/pac4j/pac4j/wiki/Versions)
+
+### Understanding the [authentication flows](/pac4j/pac4j/wiki/Authentication-flows)
 
 # Developer manual:
 
