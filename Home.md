@@ -6,7 +6,7 @@
 
 ### Advanced concepts: [SessionStore](/pac4j/pac4j/wiki/SessionStore) and [matchers](/pac4j/pac4j/wiki/Matchers)
 
-### [Release notes](/pac4j/pac4j/wiki/Versions)
+### Browsing the [release notes](/pac4j/pac4j/wiki/Versions)
 
 ### Understanding the [authentication flows](/pac4j/pac4j/wiki/Authentication-flows)
 
