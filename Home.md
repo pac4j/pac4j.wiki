@@ -10,6 +10,10 @@
 
 ### Understanding the [authentication flows](/pac4j/pac4j/wiki/Authentication-flows)
 
+
+---
+
+
 # Developer manual:
 
 ### [Technical components](/pac4j/pac4j/wiki/Technical-components) documentation
