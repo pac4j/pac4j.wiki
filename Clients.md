@@ -10,7 +10,6 @@ Clients are of two kinds:
 | Where is the user profile saved by default? | In the HTTP request  (stateless) | In the web session (statefull) |
 | Where are the credentials? | Passed for every HTTP request (processed by the "security filter") | On the callback endpoint returned by the identity provider (and retrieved by the "callback filter") |
 | Are the credentials mandatory? | Generally, no. If no credentials are provided, the direct client will be ignored (by the "security filter") | Generally, yes. Credentials are expected on the callback endpoint |
-| What are the Java implementations? | Direct clients implement the [`DirectClientV2`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/DirectClientV2.java) interface and provides at least an `Authenticator`(and optionally a `CredentialsExtractor` and a `ProfileCreator`) | Some indirect clients implement the deprecated [`IndirectClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/IndirectClient.java) interface when the redirection, authentication process and profile retrieval are closely linked to the authentication mechanism. Other implement the [`IndirectClientV2`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/IndirectClientV2.java) and defines the appropriate `RedirectActionBuilder`, `CredentialsExtractor`, `Authenticator` and `ProfileCreator` |
 
 
 ==
