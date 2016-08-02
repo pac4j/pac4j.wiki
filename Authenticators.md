@@ -22,3 +22,14 @@ For direct clients, credentials are passed and validated for each request, which
 ```java
 authenticator = new LocalCachingAuthenticator(new JwtAuthenticator(secret), 10000, 15, TimeUnit.MINUTES);
 ```
+
+#### Password encoders:
+
+For the `UsernamePasswordAuthenticator` types of authenticators, the root implementation: [`AbstractUsernamePasswordAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/authenticator/AbstractUsernamePasswordAuthenticator.java) allows you to define a `PasswordEncoder` which may be used in the authenticators: the password will be encoded before being checked against the source of the credentials.
+
+By default, no encoding is performed (`NopPasswordEncoder`), but you can use the default implementation: [`BasicSaltedSha512PasswordEncoder`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/password/BasicSaltedSha512PasswordEncoder.java) or create your own.
+
+
+### Available profile creators:
+
+Currently, the [`AuthenticatorProfileCreator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/creator/AuthenticatorProfileCreator.java) is the only available profile creator.
