@@ -93,12 +93,11 @@ This module is based on the `pac4j-core` module, the [scribe-java](https://githu
 
 This module is dedicated to CAS client support:
 
-* the `CasClient` class is the client for a CAS server (the `CasProxyReceptor` is dedicated to CAS proxy support)
-* the `CasRestFormClient` and the `CasRestBasicAuthClient` are direct clients which perform authentication via the CAS REST API (and generates a `HttpTGTProfile`)
-* the `CasCredentials` class is the credentials for CAS support
-* the `CasProfile` and `CasProxyProfile` classes are the user profiles returned by the `CasClient` and the `CasProxyReceptor`.
+* the `CasClient` class is the indirect client to login with a CAS server (the `CasProxyReceptor` is dedicated to CAS proxy support). The `DirectCasClient` does the same, in a stateless way. The `DirectCasProxyClient` validates proxy tickets (web services). They return a `CasProfile` generally and optionally a `CasProxyProfile` when proxy support 
+* the `CasRestFormClient` and the `CasRestBasicAuthClient` are direct clients which perform authentication via the CAS REST API (and generates a `CasRestProfile`)
+* the `CasLogoutHandler` defines how to handle CAS logouts requests. The `NoLogoutHandler` implementation does nothing while the default (J2E) `CasSingleSignLogout` logs out the user.
 
-This module is based on the `pac4j-core` module and the [Jasig CAS client](https://github.com/Jasig/java-cas-client).
+This module is based on the `pac4j-core` module and the [Apereo CAS client](https://github.com/apereo/java-cas-client).
 
 
 #### pac4j-http:
