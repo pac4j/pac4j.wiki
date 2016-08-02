@@ -16,7 +16,13 @@ Clients are of two kinds:
 
 ### CAS support (pac4j-cas module)
 
-To login with a CAS server, an indirect [`CasClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/CasClient.java) must be defined and optionally a [`CasProxyReceptor`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/CasProxyReceptor.java) to deal with proxies. For example: `CasClient casClient = new CasClient("https://mycasserver/login");`
+To login with a CAS server, the indirect [`CasClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/CasClient.java) must be defined and optionally a [`CasProxyReceptor`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/CasProxyReceptor.java) to deal with proxies. To validate proxy tickets (web services), the [`DirectCasProxyClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/direct/DirectCasProxyClient.java) must be used. Both requires a `CasConfiguration`.
+
+**Example:**
+
+```java
+CasClient casClient = new CasClient(new CasConfiguration("https://mycasserver/login"));
+```
 
 => [More information](#cas-support)
 
@@ -73,40 +79,39 @@ The OpenID protocol is not used very much, but you can still login with Yahoo us
 
 ### CAS support
 
-To integrate an application with a CAS server, you should use the `org.pac4j.cas.client.CasClient`:
+After a sucessfull login with a CAS server, a [`CasProfile`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/profile/CasProfile.java) is returned.
+
+The `CasConfiguration` can be built with the CAS login url and / or with the CAS prefix url:
 
 ```java
-CasClient client = new CasClient("https://casserverpac4j.herokuapp.com/login");
+CasConfiguration config = new CasConfiguration();
+config.setLoginUrl("https://casserverpac4j.herokuapp.com/login");
+config.setPrefixUrl("https://casserverpac4j.herokuapp.com");
 ```
 
-The url provided in the constructor must be the login url of the CAS server. you can also configure your CAS server only from its prefix url:
+You can also define the CAS protocol you want to support (`CasProtocol.CAS30` by default):
 
 ```java
-CasClient client = new CasClient();
-client.setCasPrefixUrl("https://casserverpac4j.herokuapp.com");
+config.setProtocol(CasProtocol.CAS20);
 ```
 
-Or you can define the CAS protocol you want to support (`CasProtocol.CAS30` by default):
+For proxy support, the `CasProxyReceptor` class must be used (on the same or new callback url) and declared with the `CasConfiguration` class:
 
 ```java
-CasClient client = new CasClient("https://casserverpac4j.herokuapp.com/login", CasProtocol.CAS20);
+config.setProxyReceptor(new CasProxyReceptor());
+// config.setAcceptAnyProxy(false);
+// config.setAllowedProxyChains(proxies);
 ```
 
-For proxy support, the `org.pac4j.cas.client.CasProxyReceptor` class must be used (on the same or new callback url) and declared within the `CasClient` class:
-
-```java
-casClient.setCasProxyReceptor(new CasProxyReceptor());
-// casClient.setAcceptAnyProxy(false);
-// casClient.setAllowedProxyChains(proxies);
-// casClient.setCasProtocol(CasProtocol.CAS20);
-```
-
-In this case, a `org.pac4j.cas.profile.CasProxyProfile` is returned after a successful authentication and it can be used to get proxy tickets for other CAS services:
+In this case, a [`CasProxyProfile`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/profile/CasProxyProfile.java) is returned after a successful authentication and it can be used to get proxy tickets for other CAS services:
 
 ```java
 CasProxyProfile casProxyProfile = (CasProxyProfile) casProfile;
 String proxyTicket = casProxyProfile.getProxyTicketFor(anotherCasService);
 ```
+
+To handle CAS logout requests, a specific [`CasLogoutHandler`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/logout/CasLogoutHandler.java) can be specified. By default (J2E), the `CasSingleSignOutHandler` is defined: it must be used in conjonction with the J2E `SingleSignOutHttpSessionListener` and the `renewSession`flag must be disabled in the "callback filter" in that case.
+
 
 ==
 
