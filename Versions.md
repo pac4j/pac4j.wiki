@@ -1,3 +1,6 @@
+**pac4j 1.9.2**:
+- the CAS support has been upgraded: the CAS configuration is defined via the `CasConfiguration`, the new `DirectCasProxyClient` must be used to validate proxy tickets, the front channel logout is supported by the `CasSingleSignOutHandler`
+
 **pac4j 1.9.1**:
 - the `Authenticator` and `ProfileCreator` have access to the web context
 - the signature of the SAML authentication requests can be disabled
