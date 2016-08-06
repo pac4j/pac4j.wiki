@@ -38,6 +38,7 @@ The [`CasRestFormClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/s
 CasRestFormClient casRestClient = new CasRestFormClient(new LocalCachingAuthenticator(new CasRestAuthenticator("https://mycasserver/"), 100, 10, TimeUnit.SECONDS));
 ```
 
+==
 
 #### OAuth support (pac4j-oauth module)
 
@@ -45,11 +46,13 @@ Use the following clients to login with their corresponding identity providers:
 
 [BitBucket](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/BitbucketClient.java) - [CAS server using OAuth protocol](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/CasOAuthWrapperClient.java) - [DropBox](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/DropBoxClient.java) - [Facebook](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/FacebookClient.java) - [Foursquare](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/FoursquareClient.java) - [Github](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/GitHubClient.java) - [Google](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/Google2Client.java) - [LinkedIn](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/LinkedIn2Client.java) - [Odnoklassniki](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/OkClient.java) - [ORCiD](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/OrcidClient.java) - [Paypal](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/PayPalClient.java) - [Strava](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/StravaClient.java) - [Twitter](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/TwitterClient.java) - [Vk](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/VkClient.java) - [Windows Live](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/WindowsLiveClient.java) - [Word Press](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/WordPressClient.java) - [Yahoo](https://github.com/pac4j/pac4j/blob/master/pac4j-oauth/src/main/java/org/pac4j/oauth/client/YahooClient.java)
 
+==
 
 #### SAML support (pac4j-saml module)
 
 The [`SAML2Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-saml/src/main/java/org/pac4j/saml/client/SAML2Client.java) allows to login with a SAML 2 identity provider => [More information](#saml-support)
 
+==
 
 #### OpenID Connect support (pac4j-oidc module)
 
@@ -57,8 +60,18 @@ You can use the following clients for:
 
 [Any OpenID Connect provider](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/client/OidcClient.java) - [Google](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/client/GoogleOidcClient.java) - [Azure Active Directory](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/client/AzureAdClient.java)
 
+**Example**:
+
+```java
+OidcConfiguration oidcConfiguration = new OidcConfiguration();
+oidcConfiguration.setClientId(clientId);
+oidcConfiguration.setSecret(secret);
+GoogleOidcClient googleOidcClient = new GoogleOidcClient(oidcConfiguration);
+```
+
 => [More information](#openid-connect-support)
 
+==
 
 #### HTTP clients (pac4j-http module)
 
@@ -68,11 +81,13 @@ You can use the following clients depending on the way the credentials are passe
 
 They require an [`Authenticator`](https://github.com/pac4j/pac4j/wiki/Authenticators) (and optionally a `ProfileCreator`):
 
+==
 
 #### Google App Engine support (pac4j-gae module)
 
 Use the [`GaeUserServiceClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-gae/src/main/java/org/pac4j/gae/client/GaeUserServiceClient.java) to login with the UserService of the Google App Engine.
 
+==
 
 #### OpenID support (pac4j-openid module)
 
@@ -198,36 +213,56 @@ In case you use the library against Microsoft ADFS (Active Directory Federation 
 
 #### OpenID Connect support
 
-To integrate an application with an OpenID Connect Provider server, you should use the `org.pac4j.oidc.client.OidcClient`:
+To integrate an application with an OpenID Connect Provider server, you should use the `OidcClient` (or one of its subclasses) and the [`OidcConfiguration`](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/config/OidcConfiguration.java):
 
 ```java
-final OidcClient client = new OidcClient();
-client.setClientID("xxx.apps.googleusercontent.com");
-client.setSecret("yyy");
-client.setDiscoveryURI("https://accounts.google.com/.well-known/openid-configuration");
+final OidcConfiguration config = new OidcConfiguration();
+config.setClientId(clientId);
+config.setSecret(secret);
+config.setDiscoveryURI(discoveryUri);
+final OidcClient oidcClient = new OidcClient(config);
 ```
 
-The `clientID` and `secret` will be provided by the OpenID Connect provider, as well as the discovery URI (to read the metadata of the provider).
+The `clientId` and `secret` will be provided by the OpenID Connect provider, as well as the `discoveryUri` (to read the metadata of the identity provider).
 
-#### Additional configuration:
+You can define the scope to use with the `setScope` method:
+
+```java
+config.setScope("openid email profile phone");
+```
 
 You can request to use the `nonce` parameter to reinforce security via:
 
 ```java
-client.setUseNonce(true);
+config.setUseNonce(true);
+```
+
+#### Additional configuration:
+
+You can define how the client credentials (`clientId` and `secret`)  are passed to the token endpoint with the `setClientAuthenticationMethod` method:
+
+```java
+config.setClientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC);
+```
+
+When validating the IDToken in the login process, you can set a clock skew:
+
+```java
+// 1 minute
+config.setMaxClockSkew(60);
 ```
 
 You can also choose your preferred algorithm to sign the JSON web tokens:
 
 ```java
-client.setPreferredJwsAlgorithm(JWSAlgorithm.RS256);
+config.setPreferredJwsAlgorithm(JWSAlgorithm.RS256);
 ```
 
 You can finally set additional parameters by using the `addCustomParam(String key, String value)` method:
 
 ```java
 // select display mode: page, popup, touch, and wap
-client.addCustomParam("display", "popup");
+config.addCustomParam("display", "popup");
 // select prompt mode: none, consent, select_account
-client.addCustomParam("prompt", "none");
+config.addCustomParam("prompt", "none");
 ```
