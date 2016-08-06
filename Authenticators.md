@@ -6,13 +6,15 @@ Generally, the `Authenticator` also creates the user profile during the credenti
 
 ### Available authenticators:
 
-| Mechanism | Module | Class
-|--------------------------|--------|--------
-| IP regexp authentication | pac4j-http | [`IpRegexpAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/authorization/authorizer/IpRegexpAuthorizer.java)
-| LDAP authentication | pac4j-ldap | [`LdapAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-ldap/src/main/java/org/pac4j/ldap/credentials/authenticator/LdapAuthenticator.java)
-| Relational DB authentication | pac4j-sql | [`DbAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-sql/src/main/java/org/pac4j/sql/credentials/authenticator/DbAuthenticator.java)
-| MongoDB authentication | pac4j-mongo | [`MongoAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-mongo/src/main/java/org/pac4j/mongo/credentials/authenticator/MongoAuthenticator.java)
-| Stormpath authentication | pac4j-stormpath | [`StormpathAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-stormpath/src/main/java/org/pac4j/stormpath/credentials/authenticator/StormpathAuthenticator.java)
+#### `LdapAuthenticator` (pac4j-ldap module)
+
+The [`LdapAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-ldap/src/main/java/org/pac4j/ldap/credentials/authenticator/LdapAuthenticator.java) can be used for LDAP authentication, for clients which deals with `UsernamePasswordCredentials`. It is based on the great [Ldpative](http://www.ldaptive.org/) library and built with a `org.ldaptive.auth.Authenticator`.
+
+**Example**:
+
+```java
+LdapAuthenticator ldapAuthenticator = new LdapAuthenticator(ldaptiveAuthenticator);
+```
 
 ==
 
@@ -35,6 +37,48 @@ jwtAuthenticator.setEncryptionConfiguration(new DirectEncryptionConfiguration(SE
 
 ==
 
+#### `DbAuthenticator` (pac4j-sql module)
+
+The [`DbAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-sql/src/main/java/org/pac4j/sql/credentials/authenticator/DbAuthenticator.java) validates username / password on a relational database. It is built with a `javax.sql.DataSource`.
+
+**Example:**
+
+```java
+DbAuthenticator authenticator = new DbAuthenticator(dataSource);
+```
+
+==
+
+#### `MongoAuthenticator` (pac4j-mongo module)
+
+The [`MongoAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-mongo/src/main/java/org/pac4j/mongo/credentials/authenticator/MongoAuthenticator.java) validates username / password on a MongoDB database. It is built with a `com.mongodb.MongoClient`.
+
+**Example:**
+
+```java
+MongoAuthenticator authenticator = new MongoAuthenticator(mongoClient);
+```
+
+==
+
+#### `IpRegexpAuthenticator` (pac4j-http module)
+
+The [`IpRegexpAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/authorization/authorizer/IpRegexpAuthorizer.java) allows you to check that a given IP address is valid. It is generally defined for an [`IpClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/client/direct/IpClient.java).
+
+==
+
+#### `StormpathAuthenticator` (pac4j-stormpath module)
+
+The [[`StormpathAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-stormpath/src/main/java/org/pac4j/stormpath/credentials/authenticator/StormpathAuthenticator.java) validates username / password on the Strompath cloud provider.
+
+**Example:**
+
+```java
+StormpathAuthenticator authenticator = new StormpathAuthenticator(accessId, secretKey, applicationId);
+```
+
+==
+
 #### `LocalCachingAuthenticator` (pac4j-core module)
 
 There is also a specific [`LocalCachingAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/authenticator/LocalCachingAuthenticator.java) class available which does not actually perform any credentials validation, but caches the resulted user profile depending on the provided credentials.
@@ -51,7 +95,7 @@ authenticator = new LocalCachingAuthenticator(new JwtAuthenticator(secret), 1000
 
 #### Password encoders:
 
-For the `UsernamePasswordAuthenticator` types of authenticators, the root implementation: [`AbstractUsernamePasswordAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/authenticator/AbstractUsernamePasswordAuthenticator.java) allows you to define a `PasswordEncoder` which may be used in the authenticators: the password will be encoded before being checked against the source of the credentials.
+For the `Authenticator<UsernamePasswordCredentials>` types of authenticators, the root implementation: [`AbstractUsernamePasswordAuthenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/authenticator/AbstractUsernamePasswordAuthenticator.java) allows you to define a `PasswordEncoder` which may be used in the authenticators: the password will be encoded before being checked against the source of the credentials.
 
 By default, no encoding is performed (`NopPasswordEncoder`), but you can use the default implementation: [`BasicSaltedSha512PasswordEncoder`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/password/BasicSaltedSha512PasswordEncoder.java) or create your own.
 
