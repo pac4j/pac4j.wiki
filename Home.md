@@ -10,7 +10,7 @@
 
 ### See the [release notes](/pac4j/pac4j/wiki/Versions)
 
-### Understand the [authentication flows](/pac4j/pac4j/wiki/Authentication-flows)
+### Visualize the [authentication flows](/pac4j/pac4j/wiki/Authentication-flows)
 
 
 ---
