@@ -10,17 +10,16 @@
 
 ### See the [release notes](/pac4j/pac4j/wiki/Versions)
 
-### Handle [customizations](/pac4j/pac4j/wiki/Customizations)
-
 ### Understanding the [authentication flows](/pac4j/pac4j/wiki/Authentication-flows)
 
 
 ---
 
-
 # Developer manual:
 
-### [Technical components](/pac4j/pac4j/wiki/Technical-components) documentation
+### Handle [customizations](/pac4j/pac4j/wiki/Customizations)
+
+### Browse the [Javadoc](http://www.pac4j.org/apidocs/pac4j/1.9.1/index.html)
 
 ### [How to implement `pac4j` for a new framework / tool](/pac4j/pac4j/wiki/How-to-implement-pac4j-for-a-new-framework---tool)
 
