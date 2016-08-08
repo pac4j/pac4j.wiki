@@ -2,7 +2,7 @@
 
 ### Available [clients](/pac4j/pac4j/wiki/Clients) for authentication
 
-### Available [authenticators](/pac4j/pac4j/wiki/Authenticators) (for credentials validation) and [profile creators](/pac4j/pac4j/wiki/Authenticators)
+### Available [authenticators](/pac4j/pac4j/wiki/Authenticators) and [profile creators](/pac4j/pac4j/wiki/Authenticators)
 
 ### Available [authorizers](/pac4j/pac4j/wiki/Authorizers) for authorization checks
 
