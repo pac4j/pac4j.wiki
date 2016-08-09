@@ -1,4 +1,4 @@
-### Understanding the concept
+## Understanding the concept
 
 A [`Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/Client.java) represents an **authentication mechanism**. It performs the login process and returns (if successful) a user profile ([`UserProfile`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/UserProfile.java)) whose roles and permissions can be computed via the appropriate [`AuthorizationGenerator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/generator/AuthorizationGenerator.java).
 
@@ -16,9 +16,9 @@ Clients are of two kinds:
 
 ---
 
-### Available clients
+## Available clients
 
-#### CAS support (pac4j-cas module)
+### CAS support (pac4j-cas module)
 
 To login with a CAS server, the indirect [`CasClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/CasClient.java) must be defined and optionally a [`CasProxyReceptor`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/CasProxyReceptor.java) to deal with proxies. To validate proxy tickets (web services), the [`DirectCasProxyClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/client/direct/DirectCasProxyClient.java) must be used. Both requires a `CasConfiguration`.
 
@@ -40,7 +40,7 @@ CasRestFormClient casRestClient = new CasRestFormClient(new LocalCachingAuthenti
 
 ==
 
-#### OAuth support (pac4j-oauth module)
+### OAuth support (pac4j-oauth module)
 
 Use the following clients to login with their corresponding identity providers:
 
@@ -48,13 +48,13 @@ Use the following clients to login with their corresponding identity providers:
 
 ==
 
-#### SAML support (pac4j-saml module)
+### SAML support (pac4j-saml module)
 
 The [`SAML2Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-saml/src/main/java/org/pac4j/saml/client/SAML2Client.java) allows to login with a SAML 2 identity provider => [More information](#saml-support)
 
 ==
 
-#### OpenID Connect support (pac4j-oidc module)
+### OpenID Connect support (pac4j-oidc module)
 
 You can use the following clients for:
 
@@ -73,7 +73,7 @@ GoogleOidcClient googleOidcClient = new GoogleOidcClient(oidcConfiguration);
 
 ==
 
-#### HTTP clients (pac4j-http module)
+### HTTP clients (pac4j-http module)
 
 You can use the following clients depending on the way the credentials are passed to the HTTP request:
 
@@ -83,22 +83,22 @@ They require an [`Authenticator`](https://github.com/pac4j/pac4j/wiki/Authentica
 
 ==
 
-#### Google App Engine support (pac4j-gae module)
+### Google App Engine support (pac4j-gae module)
 
 Use the [`GaeUserServiceClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-gae/src/main/java/org/pac4j/gae/client/GaeUserServiceClient.java) to login with the UserService of the Google App Engine.
 
 ==
 
-#### OpenID support (pac4j-openid module)
+### OpenID support (pac4j-openid module)
 
 The OpenID protocol is not used very much, but you can still login with Yahoo using the [`YahooOpenIdClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-openid/src/main/java/org/pac4j/openid/client/YahooOpenIdClient.java).
 
 
 ---
 
-### More details
+## More details
 
-#### CAS support
+### CAS support
 
 After a sucessful login with a CAS server, a [`CasProfile`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/profile/CasProfile.java) is returned.
 
@@ -136,7 +136,7 @@ To handle CAS logout requests, a specific [`CasLogoutHandler`](https://github.co
 
 ==
 
-#### SAML support
+### SAML support
 
 To integrate an application with a SAML2 Identity Provider server, you should use the `org.pac4j.saml.client.SAML2ClientConfiguration` and the `org.pac4j.saml.client.SAML2Client`.
 
@@ -169,7 +169,7 @@ Finally, you need to declare the `SAML2Client` based on the previous configurati
 Saml2Client client = new Saml2Client(cfg);
 ```
 
-#### Additional configuration:
+### Additional configuration:
 
 Once you have an authenticated web session on the Identity Provider, usually it won't prompt you again to enter your credentials and it will automatically generate you a new assertion. By default, the SAML pac4j client will accept assertions based on a previous authentication for one hour. If you want to change this behaviour, set the maximumAuthenticationLifetime parameter:
 
@@ -209,9 +209,48 @@ You can generate the SP metadata in two ways:
 In case you use the library against Microsoft ADFS (Active Directory Federation Services), a SAML Identity Provider server, please have a look into file README-ADFS.txt for details on how to setup your client.
 
 
+### ADFS 2.0 / 3.0
+
+Follow these rules to successfully authenticate using Microsoft ADFS 2.0 / 3.0.
+
+#### Entity ID
+
+Always specify an explicit Entity ID that does not contain any question mark. By default, pac4j uses the same Entity ID as the
+AssertionConsumerService location, which contains the client's name as a parameter after a question mark. Unfortunately ADFS does not work
+well with such IDs and starts an infinite redirection loop when A SAML message with such a message arrives.
+
+This property is supported since pac4j 1.6.0.
+
+Don't forget to change your metadata accordingly!
+
+#### Maximum authentication time
+
+pac4j has the default maximum time set to 1 hour while ADFS has it set to 8 hours. Therefore it can happen that ADFS sends
+an assertion which is still valid on ADFS side but evaluated as invalid on pac4j side.
+
+You can see the following error message:
+org.pac4j.saml.exceptions.SAMLException: Authentication issue instant is too old or in the future
+
+There are two possibilities how to make the values equal:
+- Change the value in ADFS management console in the trust properties dialog.
+- Change the value on pac4j side.
+
+#### Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files
+
+You must install Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files into your JRE/JDK
+running pac4j. If you don't do it, you may encounter errors like this:
+
+ERROR [org.opensaml.xml.encryption.Decrypter] - <Error decrypting the encrypted data element>
+org.apache.xml.security.encryption.XMLEncryptionException: Illegal key size
+ERROR [org.opensaml.xml.encryption.Decrypter] - <Failed to decrypt EncryptedData using either EncryptedData KeyInfoCredentialResolver or EncryptedKeyResolver + EncryptedKey KeyInfoCredentialResolver>
+ERROR [org.opensaml.saml2.encryption.Decrypter] - <SAML Decrypter encountered an error decrypting element content>
+
+Java Cryptography Extension (JCE) Unlimited Strength Jurisdiction Policy Files can be downloaded from Oracle's Java Download site.
+
+
 ==
 
-#### OpenID Connect support
+### OpenID Connect support
 
 To integrate an application with an OpenID Connect Provider server, you should use the `OidcClient` (or one of its subclasses) and the [`OidcConfiguration`](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/config/OidcConfiguration.java):
 
@@ -237,7 +276,7 @@ You can request to use the `nonce` parameter to reinforce security via:
 config.setUseNonce(true);
 ```
 
-#### Additional configuration:
+### Additional configuration:
 
 You can define how the client credentials (`clientId` and `secret`)  are passed to the token endpoint with the `setClientAuthenticationMethod` method:
 
