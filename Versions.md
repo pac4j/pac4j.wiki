@@ -1,7 +1,9 @@
 **pac4j 1.9.2**:
 - the CAS support has been upgraded: the CAS configuration is defined via the `CasConfiguration`, the new `DirectCasProxyClient` must be used to validate proxy tickets, the front channel logout is supported by the `CasSingleSignOutHandler`
 - the JWT support has been upgraded: `SignatureConfiguration` classes allow to define HMac, RSA or Elliptic Curve signatures
-- the OpenID Connect support has been upgraded: the OIDC configuration is defined via the `OidcConfiguration`
+- the OpenID Connect support has been upgraded: the OIDC configuration is defined via the `OidcConfiguration`, all standard claims are supported in the `OidcProfile` and `JwtIdTokenProfile`
+- CORS (AJAX) requests can be controlled via the `CorsAuthorizer` and its default pre-defined `allowAjaxRequests` name
+- the `AjaxRequestResolver`,  `CallbackUrlResolver` and `AuthorizationGenerator` can be defined at the `Clients` level for all defined clients
 
 **pac4j 1.9.1**:
 - the `Authenticator` and `ProfileCreator` have access to the web context
