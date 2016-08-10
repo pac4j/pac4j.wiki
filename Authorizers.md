@@ -19,7 +19,8 @@ Most pac4j implementations using authorizers use the [`DefaultAuthorizationCheck
 - `isAnonymous` for the `IsAnonymousAuthorizer` authorizer
 - `isAuthenticated` for the `IsAuthenticatedAuthorizer` authorizer
 - `isFullyAuthenticated` for the `IsFullyAuthenticatedAuthorizer` authorizer
-- `isRemembered` for the `IsRememberedAuthorizer` authorizer.
+- `isRemembered` for the `IsRememberedAuthorizer` authorizer
+- `allowAjaxRequests` for a default configuration of the `CorsAuthorizer` authorizer with the `Access-Control-Allow-Origin` header set to `*`.
 
 ==
 
@@ -66,3 +67,5 @@ To check roles and permissions on the user profile, you first need to compute th
 - [`StrictTransportSecurityHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/StrictTransportSecurityHeader.java) enforces the browser that it should only be communicated with using HTTPS
 
 - [`CacheControlHeader`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/CacheControlHeader.java) enforces the browser that it should only be communicated with using HTTPS
+
+- [`CorsAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/CorsAuthorizer.java) defines how CORS requests are authorized via the `Access-Control-*` response headers
