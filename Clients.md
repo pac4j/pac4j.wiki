@@ -264,6 +264,12 @@ final OidcClient oidcClient = new OidcClient(config);
 
 The `clientId` and `secret` will be provided by the OpenID Connect provider, as well as the `discoveryUri` (to read the metadata of the identity provider).
 
+An `OidcProfile` is returned after a successful authentication (or one of its subclasses: `AzureAdProfile` or `GoogleOidcProfile`) from which you can get the ID token:
+
+```java
+Optional<DefaultIdTokenProfile> idToken = oidcProfile.getIdToken();
+```
+
 You can define the scope to use with the `setScope` method:
 
 ```java
