@@ -1,9 +1,13 @@
-**Authorizers** are meant to check authorizations to access a resource (an url):
+**Authorizers** are meant to check authorizations to access an url (in the `SecurityFilter`):
 
 * either on the authenticated user profile: has the user the appropriate role?
 * or on the web context: can you call this resource in an iframe?
 
 Notice that this concept of `Authorizer` has a broader meaning than generally in the security field.
+
+To define the security configuration of the application, all authorizers are defined in the [`Config`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/config/Config.java)
+
+## Default authorizer names
 
 Most pac4j implementations using authorizers use the [`DefaultAuthorizationChecker`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/checker/DefaultAuthorizationChecker.java) component and thus, some of the following `Authorizer` are automatically available via the short names described below:
 
@@ -22,9 +26,7 @@ Most pac4j implementations using authorizers use the [`DefaultAuthorizationCheck
 - `isRemembered` for the `IsRememberedAuthorizer` authorizer
 - `allowAjaxRequests` for a default configuration of the `CorsAuthorizer` authorizer with the `Access-Control-Allow-Origin` header set to `*`.
 
-==
-
-### Available **authorizers** for the user profile:
+## Available **authorizers** for the user profile:
 
 To check roles and permissions on the user profile, you first need to compute them by creating an [`AuthorizationGenerator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/generator/AuthorizationGenerator.java) and attaching it to the appropriate `Client` (using the `addAuthorizationGenerator` method).
 
@@ -46,9 +48,8 @@ To check roles and permissions on the user profile, you first need to compute th
 
 - [`CheckProfileTypeAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/authorization/authorizer/CheckProfileTypeAuthorizer.java) checks the current profile type of the authenticated user
 
-==
 
-### Available **authorizers** for the web context:
+## Available **authorizers** for the web context:
 
 - [`IpRegexpAuthorizer`](https://github.com/pac4j/pac4j/blob/master/pac4j-http/src/main/java/org/pac4j/http/authorization/authorizer/IpRegexpAuthorizer.java) checks the incoming IP address
 
