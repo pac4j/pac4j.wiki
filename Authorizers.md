@@ -1,4 +1,4 @@
-**Authorizers** are meant to check authorizations to access an url (in the `SecurityFilter`):
+**Authorizers** are meant to check authorizations to access an url (in the "[security filter](https://github.com/pac4j/pac4j/wiki/How-to-implement-pac4j-for-a-new-framework---tool)"):
 
 * either on the authenticated user profile: has the user the appropriate role?
 * or on the web context: can you call this resource in an iframe?
