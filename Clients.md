@@ -74,9 +74,7 @@ The [`SAML2Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-saml/src/ma
 
 ### OpenID Connect support (pac4j-oidc module)
 
-You can use the following clients for:
-
-[Any OpenID Connect provider](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/client/OidcClient.java) - [Google](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/client/GoogleOidcClient.java) - [Azure Active Directory](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/client/AzureAdClient.java)
+For the OpenID Connect support, you should use the generic [OidcClient](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/client/OidcClient.java). In some cases (when the discovery url is already known for example), you can use a specific client like for [Google](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/client/GoogleOidcClient.java) or [Azure Active Directory](https://github.com/pac4j/pac4j/blob/master/pac4j-oidc/src/main/java/org/pac4j/oidc/client/AzureAdClient.java).
 
 **Example**:
 
@@ -291,11 +289,17 @@ final OidcClient oidcClient = new OidcClient(config);
 
 The `clientId` and `secret` will be provided by the OpenID Connect provider, as well as the `discoveryUri` (to read the metadata of the identity provider).
 
-An `OidcProfile` is returned after a successful authentication (or one of its subclasses: `AzureAdProfile` or `GoogleOidcProfile`) from which you can get the ID token:
+An `OidcProfile` is returned after a successful authentication (or one of its subclasses: `AzureAdProfile` or `GoogleOidcProfile`). All the attributes returned in the ID Token will be available in the `OidcProfile` even if you can get the ID token directly via the `getIdToken()` method.
+
+You can define the flow you want to use via the `setResponseType` and `setResponseMode` methods:
 
 ```java
-Optional<DefaultIdTokenProfile> idToken = oidcProfile.getIdToken();
+// implicit flow
+config.setResponseType("id_token");
+config.setResponseMode("form_post");
 ```
+
+By default, the `response_type` is set to `code` and the `response_mode` is empty.
 
 You can define the scope to use with the `setScope` method:
 
