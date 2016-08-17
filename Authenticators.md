@@ -1,6 +1,16 @@
-The [`Authenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/authenticator/Authenticator.java) is the interface to implement to validate credentials: it works with a [`ProfileCreator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/creator/ProfileCreator.java) which is responsible for building the user profile.
+## Understanding the concept
 
-Generally, the `Authenticator` also creates the user profile during the credentials validation and saves it in the credentials, so that the default `AuthenticatorProfileCreator` defined in clients can retrieve it. So, in most cases, it's not necessary to define a `ProfileCreator`, but this is perfectly feasible.
+A [`Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/Client.java) represents an **authentication mechanism** defined by the following methods:
+
+| Method | Associated sub-component|
+|--------|-------------------------|
+| `HttpAction redirect(WebContext context) throws HttpAction` (only for indirect clients) | the redirection of the user to the identity provider can be defined via a [`RedirectActionBuilder`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/redirect/RedirectActionBuilder.java) |
+| `C getCredentials(WebContext context) throws HttpAction` | the extraction of the credentials can be done by a [`CredentialsExtractor`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/extractor/CredentialsExtractor.java) while the credentials validation is ensured by an [`Authenticator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/credentials/authenticator/Authenticator.java) |
+| `U getUserProfile(C credentials, WebContext context) throws HttpAction` | the creation of the authenticated user profile can be performed by a [`ProfileCreator`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/creator/ProfileCreator.java) |
+
+Clients are generally populated with a default `RedirectActionBuilder`, `CredentialsExtractor` and `ProfileCreator`, but an `Authenticator` must be defined for credentials validation. Other sub-components can of course be changed for different [customizations](https://github.com/pac4j/pac4j/wiki/Customizations).
+
+In fact, the `Authenticator` also creates the user profile during the credentials validation and saves it in the credentials, so that the default `AuthenticatorProfileCreator` defined in clients can retrieve it and does not need to be customized (even if this is perfectly feasible).
 
 ---
 
