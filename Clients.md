@@ -2,9 +2,11 @@
 
 A [`Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/Client.java) represents an **authentication mechanism**: it performs the login process and returns (if successful) a user profile ([`CommonProfile`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/profile/CommonProfile.java)). This interface has the following methods:
 
-- `HttpAction redirect(WebContext context) throws HttpAction`: redirects the user to the identity provider for login
-- `C getCredentials(WebContext context) throws HttpAction`: extracts the credentials from the HTTP request and validates them
-- `U getUserProfile(C credentials, WebContext context) throws HttpAction`: builds the authenticated user profile.
+| Method | Usage |
+|--------|-------|
+| `HttpAction redirect(WebContext context) throws HttpAction` | redirects the user to the identity provider for login |
+| `C getCredentials(WebContext context) throws HttpAction` | extracts the credentials from the HTTP request and validates them |
+| `U getUserProfile(C credentials, WebContext context) throws HttpAction` | builds the authenticated user profile |
 
 To define the security configuration of the application, all clients are defined in the [`Clients`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/client/Clients.java) object, then or directly in the [`Config`](https://github.com/pac4j/pac4j/blob/master/pac4j-core/src/main/java/org/pac4j/core/config/Config.java) object.
 
