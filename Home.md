@@ -12,6 +12,7 @@
 
 ### Visualize the [authentication flows](/pac4j/pac4j/wiki/Authentication-flows)
 
+### See the [big picture](/pac4j/pac4j/wiki/Big-picture)
 
 ---
 
