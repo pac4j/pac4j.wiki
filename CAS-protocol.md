@@ -14,7 +14,7 @@ The [`CasRestFormClient`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/s
 CasRestFormClient casRestClient = new CasRestFormClient(new LocalCachingAuthenticator(new CasRestAuthenticator("https://mycasserver/"), 100, 10, TimeUnit.SECONDS));
 ```
 
-==
+---
 
 After a sucessful login with a CAS server, a [`CasProfile`](https://github.com/pac4j/pac4j/blob/master/pac4j-cas/src/main/java/org/pac4j/cas/profile/CasProfile.java) is returned.
 
