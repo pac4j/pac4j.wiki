@@ -1,6 +1,6 @@
 The [`SAML2Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-saml/src/main/java/org/pac4j/saml/client/SAML2Client.java) allows to login with a SAML 2 identity provider.
 
-==
+---
 
 To integrate an application with a SAML2 Identity Provider server, you should use the `org.pac4j.saml.client.SAML2ClientConfiguration` and the `org.pac4j.saml.client.SAML2Client`.
 
