@@ -1,18 +1,20 @@
 # User Manual:
 
-### 1) Authentication mechanisms:
+### 1) [Main concepts and components](/pac4j/pac4j/wiki/Main-concepts-and-components)
+
+### 2) Authentication mechanisms:
 
 #### + [Clients](/pac4j/pac4j/wiki/Clients): [OAuth](https://github.com/pac4j/pac4j/wiki/Other-clients) - [SAML](https://github.com/pac4j/pac4j/wiki/SAML-protocol) - [CAS](https://github.com/pac4j/pac4j/wiki/CAS-protocol) - [OpenID Connect](https://github.com/pac4j/pac4j/wiki/OpenID-Connect-protocol) - [HTTP](https://github.com/pac4j/pac4j/wiki/Other-clients) - [OpenID](https://github.com/pac4j/pac4j/wiki/Other-clients) - [Google App Engine](https://github.com/pac4j/pac4j/wiki/Other-clients)
 
 #### + [Authenticators](/pac4j/pac4j/wiki/Authenticators): LDAP - SQL - JWT - MongoDB - Stormpath
 
-### 2) Authorization mechanisms: [Authorizers](/pac4j/pac4j/wiki/Authorizers)
+### 3) Authorization mechanisms: [Authorizers](/pac4j/pac4j/wiki/Authorizers)
 
-### 3) [SessionStore](/pac4j/pac4j/wiki/SessionStore) and [matchers](/pac4j/pac4j/wiki/Matchers)
+### 4) [SessionStore](/pac4j/pac4j/wiki/SessionStore) and [matchers](/pac4j/pac4j/wiki/Matchers)
 
-### 4) [Release notes](/pac4j/pac4j/wiki/Versions) / Backward compatibility
+### 5) [Release notes](/pac4j/pac4j/wiki/Versions) / Backward compatibility
 
-### 5) [Authentication flows](/pac4j/pac4j/wiki/Authentication-flows) / [Big picture](/pac4j/pac4j/wiki/Big-picture)
+### 6) [Authentication flows](/pac4j/pac4j/wiki/Authentication-flows) / [Big picture](/pac4j/pac4j/wiki/Big-picture)
 
 ---
 
