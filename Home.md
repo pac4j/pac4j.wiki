@@ -18,10 +18,10 @@
 
 # Developer manual:
 
-### Handle [customizations](/pac4j/pac4j/wiki/Customizations)
+### 1) [Customizations](/pac4j/pac4j/wiki/Customizations)
 
-### Browse the [Javadoc](http://www.pac4j.org/apidocs/pac4j/1.9.1/index.html)
+### 2) [Javadoc](http://www.pac4j.org/apidocs/pac4j/1.9.1/index.html)
 
-### [How to implement `pac4j` for a new framework / tool](/pac4j/pac4j/wiki/How-to-implement-pac4j-for-a-new-framework---tool)
+### 3) [How to implement `pac4j` for a new framework / tool](/pac4j/pac4j/wiki/How-to-implement-pac4j-for-a-new-framework---tool)
 
-### See the [release process](/pac4j/pac4j/wiki/Release-process)
+### 4) [Release process](/pac4j/pac4j/wiki/Release-process)
