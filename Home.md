@@ -1,22 +1,22 @@
-# User manual:
+# User Manual:
 
-### Available [clients](/pac4j/pac4j/wiki/Clients) for authentication: [CAS](https://github.com/pac4j/pac4j/wiki/CAS-protocol), [SAML](https://github.com/pac4j/pac4j/wiki/SAML-protocol), [OpenID Connect](https://github.com/pac4j/pac4j/wiki/OpenID-Connect-protocol), [OAuth](https://github.com/pac4j/pac4j/wiki/Other-clients), [HTTP](https://github.com/pac4j/pac4j/wiki/Other-clients), [OpenID](https://github.com/pac4j/pac4j/wiki/Other-clients), [Google App Engine](https://github.com/pac4j/pac4j/wiki/Other-clients)
+### 1) Authentication mechanisms:
 
-### Available [authenticators and profile creators](/pac4j/pac4j/wiki/Authenticators) for LDAP, SQL, JWT, MongoDB, Stormpath authentication
+#### + [Clients](/pac4j/pac4j/wiki/Clients): [OAuth](https://github.com/pac4j/pac4j/wiki/Other-clients) - [SAML](https://github.com/pac4j/pac4j/wiki/SAML-protocol) - [CAS](https://github.com/pac4j/pac4j/wiki/CAS-protocol) - [OpenID Connect](https://github.com/pac4j/pac4j/wiki/OpenID-Connect-protocol) - [HTTP](https://github.com/pac4j/pac4j/wiki/Other-clients) - [OpenID](https://github.com/pac4j/pac4j/wiki/Other-clients) - [Google App Engine](https://github.com/pac4j/pac4j/wiki/Other-clients)
 
-### Available [authorizers](/pac4j/pac4j/wiki/Authorizers) for authorization checks
+#### + [Authenticators](/pac4j/pac4j/wiki/Authenticators): LDAP - SQL - JWT - MongoDB - Stormpath
 
-### Advanced concepts: [SessionStore](/pac4j/pac4j/wiki/SessionStore) and [matchers](/pac4j/pac4j/wiki/Matchers)
+### 2) Authorization mechanisms: [Authorizers](/pac4j/pac4j/wiki/Authorizers)
 
-### See the [release notes](/pac4j/pac4j/wiki/Versions)
+### 3) [SessionStore](/pac4j/pac4j/wiki/SessionStore) and [matchers](/pac4j/pac4j/wiki/Matchers)
 
-### Visualize the [authentication flows](/pac4j/pac4j/wiki/Authentication-flows)
+### 4) [Release notes](/pac4j/pac4j/wiki/Versions) / Backward compatibility
 
-### See the [big picture](/pac4j/pac4j/wiki/Big-picture)
+### 5) [Authentication flows](/pac4j/pac4j/wiki/Authentication-flows) / [Big picture](/pac4j/pac4j/wiki/Big-picture)
 
 ---
 
-# Developer manual:
+# Developer Manual:
 
 ### 1) [Customizations](/pac4j/pac4j/wiki/Customizations)
 
