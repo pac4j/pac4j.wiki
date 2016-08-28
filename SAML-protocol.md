@@ -1,3 +1,5 @@
+### Module: `pac4j-saml`
+
 The [`SAML2Client`](https://github.com/pac4j/pac4j/blob/master/pac4j-saml/src/main/java/org/pac4j/saml/client/SAML2Client.java) allows to login with a SAML 2 identity provider.
 
 ---
